@@ -27,6 +27,7 @@ import {
   Token,
 } from "@/icons";
 import Note from "@/icons/Note";
+import { useDeleteRoomMutation } from "@/api/room/deleteRoom";
 import { useRoomDetailQuery } from "@/api/room/getRoomDetail";
 import {
   adaptUniverseDetailToCharacterDetail,
@@ -198,6 +199,7 @@ const ChattingSidebar = ({ roomId, toggleIsSidebar }: ChattingSidebarProps) => {
     (state) => state.balance?.availableBalance,
   );
   const { data: room } = useRoomDetailQuery(roomId);
+  const { mutate: deleteRoom } = useDeleteRoomMutation();
   // 채팅방 화면이 이미 받아 둔 세계관 상세를 캐시에서 그대로 쓴다.
   // 지워졌거나 운영 심사 중인 캐릭터의 방은 세계관 상세가 닫혀 있어 부르지 않는다.
   const isUniverseOpen = !room?.closed && !room?.handoverPending;
@@ -304,9 +306,14 @@ const ChattingSidebar = ({ roomId, toggleIsSidebar }: ChattingSidebarProps) => {
   });
 
   const handleConfirmLeaveChat = () => {
-    // 채팅방 나가기 확인 후 홈으로 이동
-    toggleIsSidebar();
-    router.push("/");
+    // 확인 창이 "복구할 수 없다"고 안내하므로 방을 실제로 지운다. 실패하면 방이 남아 있으니 이동하지 않고
+    // 머무른다(오류 안내는 전역 처리). 목록에서는 지우는 즉시 빠지고 실패 시 되돌아온다.
+    deleteRoom(roomId, {
+      onSuccess: () => {
+        toggleIsSidebar();
+        router.push("/");
+      },
+    });
   };
 
   const handleLeaveChat = () => {
