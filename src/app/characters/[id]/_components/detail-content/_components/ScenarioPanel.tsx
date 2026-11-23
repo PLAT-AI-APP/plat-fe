@@ -11,7 +11,7 @@ import Scenario from "@/components/chat/Scenario";
 import UserChatBubble from "@/components/chat/UserChatBubble";
 import { ArrowDown } from "@/icons";
 import { resolveAssetImageUrl } from "@/lib/file";
-import { parsePlat, segmentsToDisplayText } from "@/lib/platParse";
+import { fillUserName, parsePlat, segmentsToDisplayText } from "@/lib/platParse";
 import { cn } from "@/lib/utils";
 import { useUserDisplayName } from "@/hooks/data/useUserDisplayName";
 import { CharacterDetail, CharacterScenario } from "@/type/character";
@@ -102,7 +102,10 @@ const ScenarioPanel = ({ character }: ScenarioPanelProps) => {
             {/* 상위의 pre-wrap 이 설명 끝 줄바꿈을 빈 줄로 살려 한 줄짜리도 2줄 높이가 되므로 줄바꿈을 접는다. */}
             {selectedScenario.description && (
               <span className="body-5 line-clamp-2 whitespace-normal text-font-2">
-                {selectedScenario.description}
+                {/* 아래 본문처럼 설명도 {{user}} 를 내 이름으로 바꾼다. 비로그인이면 원문 그대로 둔다. */}
+                {userDisplayName
+                  ? fillUserName(selectedScenario.description, userDisplayName)
+                  : selectedScenario.description}
               </span>
             )}
           </span>
