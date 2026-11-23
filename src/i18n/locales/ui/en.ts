@@ -75,7 +75,6 @@ const en = {
   searchResults: {
     tabAll: "All",
     tabCharacter: "Characters",
-    tabWorld: "(Worldbook)",
     tabUser: "Users",
     tabCategory: "Category",
     followerCount: "{count} followers",

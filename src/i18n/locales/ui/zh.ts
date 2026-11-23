@@ -71,7 +71,6 @@ const zh = {
   searchResults: {
     tabAll: "全部",
     tabCharacter: "角色",
-    tabWorld: "(世界观)",
     tabUser: "用户",
     tabCategory: "分类",
     followerCount: "{count}位关注者",

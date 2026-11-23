@@ -75,7 +75,6 @@ const ja = {
   searchResults: {
     tabAll: "すべて",
     tabCharacter: "キャラクター",
-    tabWorld: "(世界観)",
     tabUser: "ユーザー",
     tabCategory: "カテゴリー",
     followerCount: "フォロワー{count}人",

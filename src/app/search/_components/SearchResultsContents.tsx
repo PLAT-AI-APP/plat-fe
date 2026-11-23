@@ -26,7 +26,7 @@ interface SearchCardGridProps {
   isLoading: boolean;
 }
 
-/** 캐릭터·세계관 결과가 같은 격자를 쓰므로 한곳에 둡니다. */
+/** 검색 결과 카드 격자. */
 const SearchCardGrid = ({ items, isLoading }: SearchCardGridProps) => (
   <CardGrid size="S">
     {isLoading
@@ -58,7 +58,7 @@ const SearchCardGrid = ({ items, isLoading }: SearchCardGridProps) => (
   </CardGrid>
 );
 
-type SearchTab = "all" | "character" | "world" | "user";
+type SearchTab = "all" | "character" | "user";
 
 interface ResultSectionProps {
   title: string;
@@ -120,12 +120,12 @@ const SearchResultsContents = ({
   // 로딩 스켈레톤에 갇히지 않도록 여기서 따로 안내합니다.
   const isTooShort = !isSearchableKeyword(initialQuery);
 
-  const characters = data?.characters;
+  // 화면의 "캐릭터"는 서버가 주는 세계관(universes) 결과를 보여 준다. 사용자가 고르는 단위가 세계관이라
+  // 서버의 characters 결과와 세계관 탭은 쓰지 않는다.
   const universes = data?.universes;
   const users = data?.users;
   const isEmpty =
     !!data &&
-    characters!.page.totalElements === 0 &&
     universes!.page.totalElements === 0 &&
     users!.page.totalElements === 0;
 
@@ -137,12 +137,10 @@ const SearchResultsContents = ({
   const tabs: { key: SearchTab; label: string }[] = [
     { key: "all", label: t("searchResults.tabAll") },
     { key: "character", label: t("searchResults.tabCharacter") },
-    { key: "world", label: t("searchResults.tabWorld") },
     { key: "user", label: t("searchResults.tabUser") },
   ];
 
   const showCharacters = activeTab === "all" || activeTab === "character";
-  const showWorlds = activeTab === "all" || activeTab === "world";
   const showUsers = activeTab === "all" || activeTab === "user";
 
   const handleQuerySubmit = (event: React.FormEvent) => {
@@ -242,18 +240,6 @@ const SearchResultsContents = ({
           {showCharacters && (
             <ResultSection
               title={t("searchResults.tabCharacter")}
-              count={characters?.page.totalElements}
-            >
-              <SearchCardGrid
-                items={characters?.content ?? []}
-                isLoading={isPending}
-              />
-            </ResultSection>
-          )}
-
-          {showWorlds && (
-            <ResultSection
-              title={t("searchResults.tabWorld")}
               count={universes?.page.totalElements}
             >
               <SearchCardGrid

@@ -71,7 +71,6 @@ const ko = {
   searchResults: {
     tabAll: "전체",
     tabCharacter: "캐릭터",
-    tabWorld: "(세계관)",
     tabUser: "유저",
     tabCategory: "카테고리",
     followerCount: "팔로워 {count}명",

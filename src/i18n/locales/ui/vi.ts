@@ -75,7 +75,6 @@ const vi = {
   searchResults: {
     tabAll: "Tất cả",
     tabCharacter: "Nhân vật",
-    tabWorld: "(Thế giới quan)",
     tabUser: "Người dùng",
     tabCategory: "Danh mục",
     followerCount: "{count} người theo dõi",

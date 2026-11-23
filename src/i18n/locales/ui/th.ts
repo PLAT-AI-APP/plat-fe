@@ -74,7 +74,6 @@ const th = {
   searchResults: {
     tabAll: "ทั้งหมด",
     tabCharacter: "ตัวละคร",
-    tabWorld: "(เวิลด์บุ๊ก)",
     tabUser: "ผู้ใช้",
     tabCategory: "หมวดหมู่",
     followerCount: "ผู้ติดตาม {count} คน",
