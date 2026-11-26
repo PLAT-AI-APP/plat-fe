@@ -320,9 +320,15 @@ export const universeHandlers = [
     const universeId = pathValue(request.url, /\/UNIVERSE\/([^/]+)$/);
     const images = universeId === "mine-rejected-image" ? mockReviewImages : [];
 
+    const isPending = universeId === "mine-pending";
+
     return HttpResponse.json({
       taskId: "1",
-      reviewStatus: images.length > 0 ? "REJECTED" : "APPROVED",
+      reviewStatus: isPending
+        ? "PENDING"
+        : images.length > 0
+          ? "REJECTED"
+          : "APPROVED",
       jobStatus: "DONE",
       scope: "IMAGE",
       reasonCode: null,

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import dayjs from "@/lib/dayjs";
 import { cn } from "@/lib/utils";
 import { useFadeInAfterLoading } from "@/hooks/common/useFadeInAfterLoading";
+import { useChatStartReviewGuard } from "@/hooks/data/useChatStartReviewGuard";
 import { useModalStore } from "@/store/useModalStore";
 import { usePreloadModalsWhenIdle } from "@/hooks/common/usePreloadModalsWhenIdle";
 import { useUniverseCommentsInfiniteQuery } from "@/api/comment/getUniverseComments";
@@ -65,6 +66,7 @@ const CharacterDetailContent = ({
   const openModal = useModalStore((state) => state.openModal);
   // 이 화면의 주 버튼인 "대화 시작" 모달을 미리 받아 둔다.
   usePreloadModalsWhenIdle(["CHATTING_START"]);
+  const guardChatStart = useChatStartReviewGuard();
   const [currentTab, setCurrentTab] = useState<CharacterDetailTab>("settings");
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   // 썸네일을 눌러 크게 보고 있는 이미지 번호. null 이면 닫혀 있다.
@@ -207,11 +209,16 @@ const CharacterDetailContent = ({
     );
   }
 
-  const openChatStartModal = () => {
-    openModal("CHATTING_START", {
+  const handleStartChat = () => {
+    void guardChatStart({
       universeId: characterId,
-      scenarioList: character.scenarios,
-      currentScenario,
+      isOwner: character.editable,
+      onAllowed: () =>
+        openModal("CHATTING_START", {
+          universeId: characterId,
+          scenarioList: character.scenarios,
+          currentScenario,
+        }),
     });
   };
 
@@ -256,7 +263,7 @@ const CharacterDetailContent = ({
           character={character}
           onSelectImage={handleSelectImage}
           onOpenMainImage={handleOpenMainImage}
-          onStartChat={openChatStartModal}
+          onStartChat={handleStartChat}
         />
 
         <main className="flex min-w-0 flex-col">
@@ -279,7 +286,7 @@ const CharacterDetailContent = ({
                 isImageCtaVisible={shouldShowImageCta}
                 onNextImage={() => moveSelectedImage("next")}
                 onPreviousImage={() => moveSelectedImage("previous")}
-                onStartChat={openChatStartModal}
+                onStartChat={handleStartChat}
                 selectedImage={selectedImage}
               />
             </section>
