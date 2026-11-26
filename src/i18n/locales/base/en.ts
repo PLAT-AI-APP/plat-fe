@@ -129,6 +129,10 @@ const en: typeof ko = {
       cancel: "Cancel",
       confirm: "Restart",
     },
+    chatRoomReviewPending: {
+      title: "Under review",
+      description: "You can't start a chat until the review is finished. Please try again once it's approved.",
+    },
     chatLeave: {
       title: "Leave this chat room?",
       description:

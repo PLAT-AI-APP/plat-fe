@@ -126,6 +126,10 @@ const vi: typeof ko = {
       cancel: "Hủy",
       confirm: "Bắt đầu lại",
     },
+    chatRoomReviewPending: {
+      title: "Đang kiểm duyệt nên chưa thể trò chuyện",
+      description: "Bạn chưa thể tạo phòng chat cho đến khi kiểm duyệt xong. Hãy thử lại sau khi được duyệt.",
+    },
     chatLeave: {
       title: "Bạn thật sự muốn rời phòng chat?",
       description: "Cuộc trò chuyện với nhân vật này sẽ không thể khôi phục.",

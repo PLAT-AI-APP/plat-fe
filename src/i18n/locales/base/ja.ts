@@ -126,6 +126,10 @@ const ja: typeof ko = {
       cancel: "キャンセル",
       confirm: "新しく始める",
     },
+    chatRoomReviewPending: {
+      title: "審査中のため会話できません",
+      description: "審査が終わるまで会話ルームを作成できません。承認されたら、もう一度お試しください。",
+    },
     chatLeave: {
       title: "本当にチャットルームを退出しますか？",
       description: "このキャラクターとのこれまでの会話は復元できません。",

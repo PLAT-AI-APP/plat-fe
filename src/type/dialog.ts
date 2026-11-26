@@ -44,6 +44,11 @@ export interface CommentDeleteDialogProps {
   onConfirm: () => void;
 }
 
+/** 검수 중인 세계관이라 대화방을 만들 수 없을 때의 안내 */
+export interface ChatRoomReviewPendingDialogProps {
+  onClose: () => void;
+}
+
 export interface ChatLeaveDialogProps {
   onClose: () => void;
   onConfirm: () => void;
@@ -183,6 +188,7 @@ export type DialogTypeMap = {
   ADULT_RELEASE_CONFIRM: DialogWithoutManagerClose<AdultReleaseConfirmDialogProps>;
   CHAT_DELETE: DialogWithoutManagerClose<ChatDeleteDialogProps>;
   CHAT_LEAVE: DialogWithoutManagerClose<ChatLeaveDialogProps>;
+  CHAT_ROOM_REVIEW_PENDING: DialogWithoutManagerClose<ChatRoomReviewPendingDialogProps>;
   CHAT_RESTART: DialogWithoutManagerClose<ChatRestartDialogProps>;
   CHAT_TURN_DELETE: DialogWithoutManagerClose<ChatTurnDeleteDialogProps>;
   CHAT_TURN_REGENERATE: DialogWithoutManagerClose<ChatTurnRegenerateDialogProps>;

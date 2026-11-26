@@ -10,8 +10,12 @@ import ScenarioSelectPopover from "../popover/ScenarioSelectPopover";
 import SmartInput from "@/components/smart-input";
 import useToggle from "@/hooks/common/useToggle";
 import { Close, Message, User } from "@/icons";
-import { usePostRoomMutation } from "@/api/room/postRoom";
+import {
+  CHAT_ROOM_REVIEW_PENDING_CODE,
+  usePostRoomMutation,
+} from "@/api/room/postRoom";
 import { useMePersonasQuery } from "@/api/persona/mePersonas";
+import { useDialogStore } from "@/store/useDialogStore";
 import { useModalStore } from "@/store/useModalStore";
 import { CharacterScenario } from "@/type/character";
 import { ChattingStartModalProps } from "@/type/modal";
@@ -33,6 +37,7 @@ const ChattingStartModal = ({
     router.prefetch("/chatting-room");
   }, [router]);
   const openModal = useModalStore((state) => state.openModal);
+  const openDialog = useDialogStore((state) => state.openDialog);
   const allowNextNavigation = useModalStore(
     (state) => state.allowNextNavigation,
   );
@@ -93,8 +98,13 @@ const ChattingStartModal = ({
           router.push(`/chatting-room?roomId=${roomId}`);
         },
         // 실패하면(토스트는 전역) 다시 누를 수 있게 푼다.
-        onError: () => {
+        onError: (error) => {
           isCreatingRef.current = false;
+          // 검수 중인 세계관은 방을 만들 수 없다. 토스트 대신 안내 창을 띄우고 시작 창은 닫는다.
+          if (error.code === CHAT_ROOM_REVIEW_PENDING_CODE) {
+            onClose();
+            openDialog("CHAT_ROOM_REVIEW_PENDING", {});
+          }
         },
       },
     );

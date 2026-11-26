@@ -15,6 +15,7 @@ const DIALOG_LOADERS = {
   CHAT_DELETE: () => import("./ChatDeleteDialog"),
   CHAT_LEAVE: () => import("./ChatLeaveDialog"),
   CHAT_RESTART: () => import("./ChatRestartDialog"),
+  CHAT_ROOM_REVIEW_PENDING: () => import("./ChatRoomReviewPendingDialog"),
   CHAT_TURN_DELETE: () => import("./ChatTurnDeleteDialog"),
   CHAT_TURN_REGENERATE: () => import("./ChatTurnRegenerateDialog"),
   COMMENT_DELETE: () => import("./CommentDeleteDialog"),

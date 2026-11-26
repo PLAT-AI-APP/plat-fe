@@ -127,6 +127,10 @@ const ko = {
       cancel: "취소하기",
       confirm: "새로하기",
     },
+    chatRoomReviewPending: {
+      title: "검수 중이라 대화할 수 없어요",
+      description: "검수가 끝나기 전에는 대화방을 만들 수 없어요. 승인되면 다시 시도해 주세요.",
+    },
     chatLeave: {
       title: "정말 채팅방을 나갈까요?",
       description: "그 동안의 캐릭터와 진행한 대화는 복구할 수 없어요",

@@ -125,6 +125,10 @@ const zh: typeof ko = {
       cancel: "取消",
       confirm: "重新开始",
     },
+    chatRoomReviewPending: {
+      title: "审核中，暂时无法对话",
+      description: "审核结束前无法创建聊天室。通过后请再试一次。",
+    },
     chatLeave: {
       title: "确定要退出聊天室吗？",
       description: "与该角色进行过的对话将无法恢复。",
