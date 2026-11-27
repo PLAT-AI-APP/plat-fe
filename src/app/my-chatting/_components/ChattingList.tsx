@@ -8,6 +8,7 @@ import { useRoomListInfiniteQuery } from "@/api/room/getRoomList";
 import { useInfiniteList } from "@/hooks/data/useInfiniteList";
 import { InfiniteQueryBoundary } from "@/components/state";
 import { resolveChatBlockedReason } from "@/lib/chatBlock";
+import { toRoomPreviewText } from "@/lib/chatText";
 import ChattingItem from "./ChattingItem";
 
 const SKELETON_ITEM_COUNT = 5;
@@ -56,7 +57,12 @@ const ChattingList = ({ searchQuery }: ChattingListProps) => {
     () =>
       normalizedSearchQuery
         ? items.filter((room) =>
-            [room.title, room.personaName, room.lastMessage].some((value) =>
+            // 마지막 메시지는 화면에 보이는 글(이름이 채워진 미리보기)로 찾는다.
+            [
+              room.title,
+              room.personaName,
+              toRoomPreviewText(room.lastMessage, room.personaName),
+            ].some((value) =>
               value?.toLowerCase().includes(normalizedSearchQuery),
             ),
           )

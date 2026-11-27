@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePrefetchUniverseDetail } from "@/api/universe/getUniverseDetail";
 import { useTranslations } from "next-intl";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { Clock, Pen } from "@/icons";
 import StatusError from "@/icons/StatusError";
 // import { useAuthStore } from "@/store/useAuthStore";
@@ -56,6 +57,9 @@ const CharacterCard = ({
   onCardClick,
 }: CharacterCardProps) => {
   const t = useTranslations("characterCard");
+  const fillViewerName = useFillViewerName();
+  // 설명에는 제작자가 적은 {{user}} 가 그대로 온다.
+  const displayDescription = fillViewerName(description);
   // 상세로 가는 카드면 포인터를 올릴 때 상세를 미리 받는다(누를 때 스켈레톤 없이 바로 뜬다).
   const prefetchUniverseDetail = usePrefetchUniverseDetail();
   const detailUniverseId = href?.match(/^\/characters\/([^/?#]+)/)?.[1];
@@ -292,7 +296,7 @@ const CharacterCard = ({
               icon={titleIcon}
             />
             <p className="body-6 line-clamp-1 text-overlay-font/70">
-              {description}
+              {displayDescription}
             </p>
           </div>
 
@@ -367,7 +371,7 @@ const CharacterCard = ({
         />
 
         <p className={cn("line-clamp-1 self-stretch", config.desc)}>
-          {description}
+          {displayDescription}
         </p>
 
         {tagList && (

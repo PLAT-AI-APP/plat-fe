@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ResourceImage from "@/components/ResourceImage";
 import { AnimatePresence, m } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { ArrowDown } from "@/icons";
 import { CharacterDetail, CharacterImageItem } from "@/type/character";
 import { cn } from "@/lib/utils";
@@ -86,6 +87,7 @@ const SettingsPanel = ({
   selectedImage,
 }: SettingsPanelProps) => {
   const t = useTranslations("characterDetail");
+  const fillViewerName = useFillViewerName();
   // 선택된 미리보기 이미지가 없다면 기존 대표 이미지를 기본 렌더링 대상으로 사용합니다.
   const currentImageUrl =
     selectedImage?.url ?? character.images.at(-1)?.url ?? character.mainImage;
@@ -175,7 +177,9 @@ const SettingsPanel = ({
 
       <section className="flex flex-col gap-4">
         <h2 className="title-3 text-font-1">{t("prologue")}</h2>
-        <ExpandableText maxHeight={400}>{character.prologue}</ExpandableText>
+        <ExpandableText maxHeight={400}>
+          {fillViewerName(character.prologue)}
+        </ExpandableText>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -191,7 +195,7 @@ const SettingsPanel = ({
           <span className="body-3 text-font-1">{character.characterName}</span>
         </div>
         <ExpandableText maxHeight={100}>
-          {character.characterDescription}
+          {fillViewerName(character.characterDescription)}
         </ExpandableText>
       </section>
     </section>

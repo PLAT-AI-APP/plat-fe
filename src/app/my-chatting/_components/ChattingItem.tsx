@@ -13,7 +13,7 @@ import MyChattingMenuPopover from "@/components/popover/MyChattingMenuPopover";
 import useToggle from "@/hooks/common/useToggle";
 import { useRelativeTimeLabel } from "@/hooks/i18n/useRelativeTimeLabel";
 import { Dots, LockLine, PinLine, User } from "@/icons";
-import { toChatPreviewText } from "@/lib/chatText";
+import { toRoomPreviewText } from "@/lib/chatText";
 import { useDialogStore } from "@/store/useDialogStore";
 import { useModalStore } from "@/store/useModalStore";
 import type { ChatBlockedReason, RoomLockReason } from "@/type/room";
@@ -67,7 +67,8 @@ const ChattingItem = ({
   const { mutate: unpinRoom, isPending: isUnpinning } = useUnpinRoomMutation();
   const isPinPending = isPinning || isUnpinning;
   const prefetchRoom = usePrefetchRoom();
-  const previewText = toChatPreviewText(lastMessage);
+  // 채팅방 안과 같게, 계정 닉네임이 아니라 이 방에서 쓰는 페르소나 이름을 채운다.
+  const previewText = toRoomPreviewText(lastMessage, personaName);
 
   const handleDeleteClick = () => {
     // 채팅 기록은 복구할 수 없으므로 삭제 전 확인을 거친다.

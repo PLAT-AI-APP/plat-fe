@@ -1,3 +1,5 @@
+import { fillUserName } from "@/lib/platParse";
+
 export interface ChatTextSegment {
   type: "text" | "action";
   value: string;
@@ -80,3 +82,14 @@ export const toChatPreviewText = (raw: string | null | undefined): string =>
     .replace(/\*/g, "")
     .replace(/\s+/g, " ")
     .trim();
+
+/** 방 목록의 미리보기. {{user}} 는 그 방에서 쓰는 이름으로 채운다. 이름이 없으면 원문 그대로 둔다. */
+export const toRoomPreviewText = (
+  raw: string | null | undefined,
+  userName: string,
+): string => {
+  const preview = toChatPreviewText(raw);
+  const name = userName.trim();
+
+  return name ? fillUserName(preview, name) : preview;
+};
