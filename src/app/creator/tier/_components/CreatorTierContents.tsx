@@ -229,8 +229,14 @@ const TierSlider = ({
                     </>
                   )}
                 </span>
-                <span className="flex min-w-0 items-baseline gap-2">
-                  <span className={cn("title-1", locked && "text-font-2")}>
+                {/* 폭이 모자라면 이름을 쪼개지 않고 달성 날짜를 다음 줄로 내린다. */}
+                <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                  <span
+                    className={cn(
+                      "title-1 whitespace-nowrap",
+                      locked && "text-font-2",
+                    )}
+                  >
                     {tier.name}
                   </span>
                   {!locked && tier.achievedAt && (

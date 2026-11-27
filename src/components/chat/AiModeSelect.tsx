@@ -98,7 +98,9 @@ const AiModelSelect = ({
   };
 
   return (
-    <nav aria-label={t("chatUI.modelSelect")} className="relative shrink-0">
+    // 좁은 화면에서 목록을 이 버튼에 맞추면 오른쪽의 다른 버튼 폭만큼 왼쪽이 화면 밖으로 나간다.
+    // sm 미만에서는 기준을 두지 않아 상위(채팅방 헤더)의 오른쪽 여백에 맞춘다.
+    <nav aria-label={t("chatUI.modelSelect")} className="shrink-0 sm:relative">
       <button
         type="button"
         id="ai-model-selector-trigger"
@@ -120,7 +122,7 @@ const AiModelSelect = ({
         <ModalLayout
           onClose={() => setIsAiModelSelect(false)}
           triggerRef={triggerRef}
-          className="right-0 top-full h-[min(500px,70dvh)] w-[min(360px,calc(100vw-2rem))] translate-y-2.5 overflow-hidden rounded-3xl border-main bg-dark px-2 py-3"
+          className="right-0 top-full h-[min(500px,70dvh)] w-[min(360px,calc(100vw-2rem))] translate-y-2.5 overflow-hidden rounded-3xl border-main bg-dark px-2 py-3 max-sm:right-4"
         >
           <ul
             id="ai-model-list"

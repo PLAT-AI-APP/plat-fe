@@ -141,8 +141,8 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
 
   return (
     <section className="flex flex-col gap-9">
-      <section className="flex items-center justify-between">
-        <div className="flex flex-col gap-1">
+      <section className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-1">
           <h3 className="title-3 text-font-1">{t("publicLabel")}</h3>
           <p className="body-6 text-font-2">{t("publicHelp")}</p>
         </div>
@@ -153,7 +153,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
           aria-checked={isPublicWatch}
           onClick={() => handleIsPublic(!isPublicWatch)}
           className={cn(
-            "relative flex h-6 w-11 items-center rounded-full bg-card p-0.5 transition-colors",
+            "relative flex h-6 w-11 shrink-0 items-center rounded-full bg-card p-0.5 transition-colors",
             isPublicWatch && "bg-brand",
           )}
         >
@@ -167,8 +167,8 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </button>
       </section>
 
-      <section className="flex items-center justify-between">
-        <div className="flex flex-col gap-1">
+      <section className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-1">
           <h3 className="title-3 text-font-1">{t("commentAllowLabel")}</h3>
           <p className="body-7 text-font-2">{t("commentAllowHelp")}</p>
         </div>
@@ -179,7 +179,8 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
           aria-checked={allowComments}
           onClick={() => handleAllowComments(!allowComments)}
           className={cn(
-            "relative h-6 w-[45px] rounded-full bg-card transition-colors",
+            // 설명이 두 줄이 되면 토글이 눌려 동그라미가 밖으로 나간다.
+            "relative h-6 w-[45px] shrink-0 rounded-full bg-card transition-colors",
             allowComments && "bg-brand",
           )}
         >
