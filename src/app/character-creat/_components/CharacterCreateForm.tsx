@@ -11,7 +11,8 @@ import { decodeScenarioContent } from "@/lib/scenarioContent";
 import { showAppToast } from "@/lib/toast";
 import { ModalLayout } from "@/components/ModalLayout";
 import SkeletonCharacterCreate from "@/components/skeleton/SkeletonCharacterCreate";
-import { Eye } from "@/icons";
+import { Close, Eye } from "@/icons";
+import IconButton from "@/components/ui/IconButton";
 import CharacterCardPreviewPanel from "./CharacterCardPreviewPanel";
 import CharacterPreview from "./CharacterPreview";
 import CreateHeader from "./CreateHeader";
@@ -562,11 +563,25 @@ const CharacterCreateForm = ({
                 onClose={() => setIsPreviewOpen(false)}
                 className="flex h-[80dvh] w-full max-w-[693px] flex-col"
               >
-                {shouldShowCardPreview ? (
-                  <CharacterCardPreviewPanel />
-                ) : (
-                  <CharacterPreview activeScenarioIndex={activeScenarioIndex} />
-                )}
+                {/* 모바일에서는 창이 화면을 다 덮어 바깥을 눌러 닫을 수 없다. */}
+                <div className="flex shrink-0 justify-end px-3 pt-3 pb-1">
+                  <IconButton
+                    size="md"
+                    aria-label={rootT("modalUi.common.close")}
+                    onClick={() => setIsPreviewOpen(false)}
+                  >
+                    <Close className="size-5" />
+                  </IconButton>
+                </div>
+                <div className="flex min-h-0 flex-1 flex-col">
+                  {shouldShowCardPreview ? (
+                    <CharacterCardPreviewPanel />
+                  ) : (
+                    <CharacterPreview
+                      activeScenarioIndex={activeScenarioIndex}
+                    />
+                  )}
+                </div>
               </ModalLayout>
             )}
           </DragDropContext>

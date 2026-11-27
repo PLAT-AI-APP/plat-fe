@@ -85,7 +85,7 @@ const PasswordReset = () => {
       onSubmit={({ data }) => onSubmit(data)}
       className="w-screen max-w-112.5 rounded-3xl border border-main bg-darker px-6 py-9"
     >
-      <header className="flex flex-col gap-1.5 pb-9">
+      <header className="flex flex-col gap-1.5 pr-8 pb-9">
         <h2 className="heading-3">{t("title")}</h2>
         <p className="body-5 text-font-2">{t("description")}</p>
       </header>

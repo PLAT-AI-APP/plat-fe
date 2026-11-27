@@ -20,6 +20,8 @@ const LoginRequiredDialog = ({
       hero={<DialogHero variant="wave" />}
       label={label}
       description={description}
+      // 모바일에서는 창이 화면을 다 덮는다. 취소가 없으면 로그인 창을 거쳐야만 벗어날 수 있다.
+      cancelFn={onClose}
       confirmText={confirmText}
       confirmFn={handleConfirm}
     />

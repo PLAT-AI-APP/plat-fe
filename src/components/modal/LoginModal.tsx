@@ -12,7 +12,8 @@ import SocialLoginButton from "@/components/auth/SocialLoginButton";
 import PasswordField from "@/components/field/PasswordField";
 import { ModalLayout } from "@/components/ModalLayout";
 import SmartInput from "@/components/smart-input";
-import { ChatFill, Google } from "@/icons";
+import IconButton from "@/components/ui/IconButton";
+import { ChatFill, Close, Google } from "@/icons";
 import useRouteEffect from "@/hooks/navigation/useRouteEffect";
 import { useTranslateText } from "@/hooks/i18n/useTranslateText";
 import { focusFirstFieldError } from "@/lib/formError";
@@ -191,13 +192,24 @@ const LoginModal = ({ onClose, triggerRef }: LoginModalProps) => {
         triggerRef={triggerRef}
         className="left-1/2 top-1/2 h-fit w-112.5 -translate-x-1/2 -translate-y-1/2 p-6 pt-9"
       >
-        <header id="login-card-header" className="pb-9">
+        <header
+          id="login-card-header"
+          className="flex items-start justify-between gap-4 pb-9"
+        >
           <h2
             id="login-welcome-title"
             className="heading-3 whitespace-pre-line text-font-1"
           >
             {t("auth.login.title")}
           </h2>
+          {/* 모바일에서는 창이 화면을 다 덮어 바깥을 눌러 닫을 수 없다. */}
+          <IconButton
+            size="xs"
+            onClick={onClose}
+            aria-label={t("modalUi.common.close")}
+          >
+            <Close className="size-3.5" />
+          </IconButton>
         </header>
 
         <section id="login-methods-area" className="flex flex-col gap-10">
