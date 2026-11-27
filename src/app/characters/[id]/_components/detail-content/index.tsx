@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import dayjs from "@/lib/dayjs";
 import { cn } from "@/lib/utils";
 import { useFadeInAfterLoading } from "@/hooks/common/useFadeInAfterLoading";
+import { usePageTitle } from "@/hooks/common/usePageTitle";
 import { useChatStartReviewGuard } from "@/hooks/data/useChatStartReviewGuard";
 import { useModalStore } from "@/store/useModalStore";
 import { usePreloadModalsWhenIdle } from "@/hooks/common/usePreloadModalsWhenIdle";
@@ -63,6 +64,13 @@ const CharacterDetailContent = ({
   );
   const commentsCount = commentsData?.pages[0]?.page.totalElements ?? 0;
   const t = useTranslations("characterDetail");
+  const pageTitleT = useTranslations("pageTitles");
+  // 탭 제목은 서버 metadata 와 같이 캐릭터 이름이다. 상세가 막혔거나 없으면 기본 문구를 보인다.
+  usePageTitle(
+    character?.characterName ||
+      character?.title ||
+      (isError ? pageTitleT("characterDetail") : undefined),
+  );
   const openModal = useModalStore((state) => state.openModal);
   // 이 화면의 주 버튼인 "대화 시작" 모달을 미리 받아 둔다.
   usePreloadModalsWhenIdle(["CHATTING_START"]);
