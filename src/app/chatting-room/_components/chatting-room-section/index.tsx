@@ -20,6 +20,7 @@ import SkeletonChatMessages from "@/components/skeleton/SkeletonChatMessages";
 import { ErrorState } from "@/components/state";
 import AdultGate from "@/components/adult/AdultGate";
 import { isAdultRestrictedError } from "@/lib/adultAccess";
+import { resolveChatBlockedReason } from "@/lib/chatBlock";
 import { useChatTurn } from "@/hooks/chat/useChatTurn";
 import { useStoredChatModel } from "@/hooks/chat/useStoredChatModel";
 import { useIntersectionObserver } from "@/hooks/dom/useIntersectionObserver";
@@ -30,9 +31,15 @@ import { useNovelView } from "@/store/useChatViewStore";
 import { useDialogStore } from "@/store/useDialogStore";
 import { useModalStore } from "@/store/useModalStore";
 import { AIModelType, ChatMessageType } from "@/type/chat";
-import type { RoomMessage } from "@/type/room";
+import type { ChatBlockedReason, RoomMessage } from "@/type/room";
 import ChattingRoomHeader from "./ChattingRoomHeader";
 import ChattingRoomNotice from "./ChattingRoomNotice";
+
+const BLOCKED_NOTICE_KEY = {
+  CLOSED: "chatRoom.closedNotice",
+  MODERATED: "chatRoom.moderatedNotice",
+  REVIEW_PENDING: "chatRoom.reviewPendingNotice",
+} as const satisfies Record<ChatBlockedReason, string>;
 
 interface ChattingRoomSectionProps {
   roomId: string;
@@ -80,9 +87,10 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
   } = useRoomDetailQuery(roomId);
   // 유저가 이 캐릭터에서 보기를 바꾼 적이 없으면 제작자가 정한 기본 보기를 따른다.
   const { isNovelView } = useNovelView(room?.universeId, room?.defaultViewMode);
-  // 캐릭터(세계관)가 지워졌거나 운영 심사 중인 방은 세계관 상세가 닫혀 있어 부르지 않는다(404).
+  // 대화가 막혔거나 운영 심사 중인 방은 세계관 상세가 닫혀 있을 수 있어 부르지 않는다(404).
   // 이름은 방에 남긴 스냅샷을, 캐릭터 ID·프로필은 방 응답의 값을 쓴다.
   const isClosed = room?.closed === true;
+  const blockedReason = resolveChatBlockedReason(isClosed, room?.chatBlockedReason);
   // {{user}} 와 소설형 내 말의 이름은 계정 닉네임이 아니라 이 방에서 쓰는 페르소나 이름이다.
   // 불러오는 동안이나 지워진 페르소나면 비워 두어, 아래 화면이 닉네임으로 대신한다.
   const roomPersonaId = room?.personaId;
@@ -365,7 +373,7 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
               onSuggestionSelect={handleSuggestionSelect}
               onDeleteMessage={isBusy ? undefined : handleDeleteMessage}
               onRetryMessage={isBusy || !canSend || isClosed ? undefined : handleRetryMessage}
-              // 지워진 캐릭터의 답은 신고할 대상이 사라졌다.
+              // 닫힌 방은 신고도 막힌다.
               onReportMessage={isClosed ? undefined : handleReportMessage}
             />
           )}
@@ -373,12 +381,12 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
 
         {/* 메시지 목록이 px-4 를 쓰므로 입력창도 같은 여백을 써야 줄이 맞는다. */}
         <div className="shrink-0 bg-dark px-4 py-4">
-          {isClosed ? (
+          {blockedReason ? (
             <p
               role="status"
               className="body-4 rounded-xl bg-darkest px-4 py-4 text-center text-font-2"
             >
-              {t("chatRoom.closedNotice")}
+              {t(BLOCKED_NOTICE_KEY[blockedReason])}
             </p>
           ) : (
             <>

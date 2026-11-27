@@ -2,6 +2,8 @@ const ko = {
   chatRoom: {
     closedNotice:
       "캐릭터가 삭제되어 더 이상 대화할 수 없어요. 지난 대화는 계속 볼 수 있어요.",
+    reviewPendingNotice: "캐릭터가 검수 중이라 지금은 대화할 수 없어요. 승인되면 이어서 대화할 수 있어요.",
+    moderatedNotice: "운영 제한 또는 검수 반려로 지금은 대화할 수 없어요. 지난 대화는 계속 볼 수 있어요.",
     handoverPendingLabel: "운영 심사 중",
     handoverPendingNotice: "대화는 그대로 이어갈 수 있어요",
     generatedNotice: "AI가 생성한 대화예요. 실제 인물·사실과 다를 수 있어요.",

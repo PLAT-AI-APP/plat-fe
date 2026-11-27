@@ -4,6 +4,8 @@ const vi: typeof ko = {
   chatRoom: {
     closedNotice:
       "Nhân vật đã bị xóa nên bạn không thể trò chuyện tiếp. Bạn vẫn xem được cuộc trò chuyện trước đó.",
+    reviewPendingNotice: "Nhân vật đang được kiểm duyệt nên hiện chưa thể trò chuyện. Sau khi được duyệt, bạn có thể trò chuyện tiếp.",
+    moderatedNotice: "Nhân vật bị hạn chế hoặc không được duyệt nên hiện chưa thể trò chuyện. Bạn vẫn xem được cuộc trò chuyện trước đó.",
     handoverPendingLabel: "Đang kiểm duyệt",
     handoverPendingNotice: "Bạn vẫn có thể tiếp tục trò chuyện",
     generatedNotice: "Cuộc trò chuyện do AI tạo ra và có thể không đúng với người thật hoặc sự thật.",

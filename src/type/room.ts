@@ -11,6 +11,9 @@ export const toRoomLanguage = (locale: AppLocale): RoomLanguage =>
 /** 채팅방 목록에서 내용을 가린 이유. 성인인증이 만료된 성인 세계관 방이다. */
 export type RoomLockReason = "ADULT_VERIFICATION_REQUIRED";
 
+/** 대화가 막힌 이유. CLOSED 는 삭제·비활성, MODERATED 는 운영 제한 또는 검수 반려, REVIEW_PENDING 은 검수 대기다. */
+export type ChatBlockedReason = "CLOSED" | "MODERATED" | "REVIEW_PENDING";
+
 /** 채팅방 목록의 한 줄 */
 export interface ThumbnailRoom {
   roomId: string;
@@ -24,8 +27,10 @@ export interface ThumbnailRoom {
   isPinned: boolean;
   /** 방을 열 때 남긴 캐릭터 이름. locked 면 null. */
   characterName: string | null;
-  /** 캐릭터(세계관)가 지워진 방. 대화는 볼 수 있고 새 대화만 막힌다. */
+  /** 대화가 막힌 방. 대화는 볼 수 있고 새 대화만 막힌다. 이유는 chatBlockedReason 이 말한다. */
   isClosed: boolean;
+  /** 열린 방은 null. 서버가 아직 주지 않으면 없다. */
+  chatBlockedReason?: ChatBlockedReason | null;
   /**
    * 내용을 가린 방. 목록에는 남지만 title·characterName·thumbnailUrl·lastMessage 가 null 로 오고,
    * 들어가면 403 ADULT_CONTENT_RESTRICTED 다. 다시 성인인증하면 풀린다.
@@ -67,8 +72,10 @@ export interface Room {
   userNote: string;
   /** 방을 열 때 남긴 캐릭터 이름. 캐릭터가 지워져도 이 이름을 보여 준다. */
   characterName: string;
-  /** 캐릭터(세계관)가 지워진 방. 대화는 볼 수 있고 새 대화·다시 만들기·신고는 막힌다. */
+  /** 대화가 막힌 방. 대화는 볼 수 있고 새 대화·다시 만들기·신고는 막힌다. 이유는 chatBlockedReason 이 말한다. */
   closed: boolean;
+  /** 열린 방은 null. 서버가 아직 주지 않으면 없다. */
+  chatBlockedReason?: ChatBlockedReason | null;
   /** 채팅 요청에 쓰는 세계관 안 캐릭터 ID. 닫힌 방은 null. */
   universeCharacterId: string | null;
   /** 캐릭터 프로필 이미지(정사각 140px). 세계관 상세를 부르지 못하는 방(운영 심사 중)도 이 값으로 그린다. */

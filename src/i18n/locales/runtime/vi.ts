@@ -357,6 +357,8 @@ const vi: typeof en = {
   },
   myChatting: {
     closedBadge: "Đã kết thúc",
+    reviewPendingBadge: "Đang kiểm duyệt",
+    moderatedBadge: "Bị hạn chế",
     searchPlaceholder: "Tìm theo nội dung chat, nhân vật hoặc tên persona",
     clearSearch: "Xóa từ khóa tìm kiếm",
     openMenu: "Mở menu trò chuyện",

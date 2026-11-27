@@ -4,6 +4,8 @@ const ja: typeof ko = {
   chatRoom: {
     closedNotice:
       "キャラクターが削除されたため、これ以上会話できません。これまでの会話は引き続き見られます。",
+    reviewPendingNotice: "キャラクターが審査中のため、今は会話できません。承認されると会話を続けられます。",
+    moderatedNotice: "利用制限または審査の差し戻しにより、今は会話できません。これまでの会話は引き続き見られます。",
     handoverPendingLabel: "運営審査中",
     handoverPendingNotice: "会話はそのまま続けられます",
     generatedNotice: "AIが生成した会話です。実在の人物や事実と異なる場合があります。",

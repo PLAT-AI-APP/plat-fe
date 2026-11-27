@@ -348,6 +348,8 @@ const zh: typeof en = {
   },
   myChatting: {
     closedBadge: "已结束",
+    reviewPendingBadge: "审核中",
+    moderatedBadge: "使用受限",
     searchPlaceholder: "按聊天内容、角色或人设名称搜索",
     clearSearch: "清除搜索词",
     openMenu: "打开聊天菜单",

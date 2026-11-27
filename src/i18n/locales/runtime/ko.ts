@@ -351,6 +351,8 @@ const ko: typeof en = {
   },
   myChatting: {
     closedBadge: "대화 종료",
+    reviewPendingBadge: "검수 중",
+    moderatedBadge: "이용 제한",
     searchPlaceholder: "채팅 내용, 캐릭터, 페르소나 이름으로 찾아보세요",
     clearSearch: "검색어 지우기",
     openMenu: "채팅방 메뉴 열기",

@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useRoomListInfiniteQuery } from "@/api/room/getRoomList";
 import { useInfiniteList } from "@/hooks/data/useInfiniteList";
 import { InfiniteQueryBoundary } from "@/components/state";
+import { resolveChatBlockedReason } from "@/lib/chatBlock";
 import ChattingItem from "./ChattingItem";
 
 const SKELETON_ITEM_COUNT = 5;
@@ -93,7 +94,10 @@ const ChattingList = ({ searchQuery }: ChattingListProps) => {
                     lastMessage={room.lastMessage}
                     lastUsedAt={room.lastUsedAt}
                     isPinned={room.isPinned}
-                    isClosed={room.isClosed}
+                    blockedReason={resolveChatBlockedReason(
+                      room.isClosed,
+                      room.chatBlockedReason,
+                    )}
                     locked={room.locked ?? null}
                   />
 

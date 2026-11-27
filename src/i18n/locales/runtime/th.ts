@@ -353,6 +353,8 @@ const th: typeof en = {
   },
   myChatting: {
     closedBadge: "สิ้นสุดแล้ว",
+    reviewPendingBadge: "กำลังตรวจสอบ",
+    moderatedBadge: "ถูกจำกัด",
     searchPlaceholder: "ค้นหาด้วยเนื้อหาแชต ตัวละคร หรือชื่อเพอร์โซนา",
     clearSearch: "ล้างคำค้นหา",
     openMenu: "เปิดเมนูแชต",

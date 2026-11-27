@@ -359,6 +359,8 @@ const en = {
   },
   myChatting: {
     closedBadge: "Ended",
+    reviewPendingBadge: "In review",
+    moderatedBadge: "Restricted",
     searchPlaceholder: "Search by chat, character, or persona name",
     clearSearch: "Clear search",
     openMenu: "Open chat menu",

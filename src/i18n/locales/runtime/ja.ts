@@ -350,6 +350,8 @@ const ja: typeof en = {
   },
   myChatting: {
     closedBadge: "会話終了",
+    reviewPendingBadge: "審査中",
+    moderatedBadge: "利用制限",
     searchPlaceholder: "チャット内容、キャラクター、ペルソナ名で検索",
     clearSearch: "検索語を消去",
     openMenu: "チャットメニューを開く",
