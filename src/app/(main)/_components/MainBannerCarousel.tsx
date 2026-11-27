@@ -29,8 +29,10 @@ const DRAG_START_PX = 6;
  * 평소에는 바깥 칸을 투명하게 두고, 끄는 동안에만 드러내서 손가락을 따라 다음 장들이 줄지어 들어오게 한다.
  *
  * 장은 늘 펼친 폭(--center)으로 그려 두고 **위치(translate)와 잘라 보이는 폭(clip-path)만** 바꾼다. 폭을
- * 바꾸면 매 프레임 레이아웃을 다시 계산해 끊기지만, 둘 다 합성 단계에서 끝나 부드럽다. 접힌 장은 왼쪽 끝
- * --side 만큼만 보이고, 펼쳐질 때 그 창이 오른쪽으로 열린다.
+ * 바꾸면 매 프레임 레이아웃을 다시 계산해 끊기지만, 둘 다 합성 단계에서 끝나 부드럽다. 접힌 장은 --side
+ * 폭의 창으로만 보이고, 펼쳐질 때 그 창이 오른쪽으로 열린다. 창에는 장의 **오른쪽 끝**이 보이도록 안쪽
+ * 내용을 그만큼 왼쪽으로 밀어 두며(FOLDED_CONTENT_SHIFT), 창과 같은 곡선으로 움직여 펼치는 동안에도
+ * 오른쪽 끝부터 드러난다.
  *
  * 장마다 끝없이 늘어나는 순번 k 를 키로 쓰고 칸은 k - 현재 순번으로 정한다. 그래서 넘길 때 같은 요소가 칸만
  * 바꿔 움직인다 — 왼쪽은 흐려지며 빠지고, 가운데는 접히며 왼쪽으로, 오른쪽은 펴지며 가운데로 온다.
@@ -38,6 +40,8 @@ const DRAG_START_PX = 6;
 const FOLDED_CLIP =
   "inset(0 calc(var(--center) - var(--side)) 0 0 round var(--radius))";
 const OPEN_CLIP = "inset(0 0px 0 0 round var(--radius))";
+/** 접힌 장의 안쪽 내용을 미는 거리. 잘라 보이는 폭만큼만 남기고 왼쪽으로 보낸다. */
+const FOLDED_CONTENT_SHIFT = "translateX(calc(var(--side) - var(--center)))";
 /** 접힌 장 하나가 차지하는 간격(접힌 폭 + 틈). */
 const STEP = "(var(--side) + var(--gap))";
 
@@ -370,35 +374,47 @@ export function MainBannerCarousel() {
                 Math.abs(slot) >= 2 && !isDragging && "pointer-events-none",
               )}
             >
-              {isCenter ? (
-                link ? (
-                  <Link
-                    href={link.href}
-                    className="block h-full w-full"
-                    aria-label={banner.title}
-                    draggable={false}
-                    {...(link.external && {
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    })}
+              {/* 가운데와 옆을 오갈 때 안쪽 요소(링크↔버튼)는 새로 만들어진다. 전환이 이어지도록 그대로 남는 이 겹을 민다. */}
+              <div
+                style={{
+                  transform: isCenter
+                    ? "translateX(0px)"
+                    : FOLDED_CONTENT_SHIFT,
+                }}
+                className="h-full w-full transition-transform duration-850 ease-(--ease-banner) motion-reduce:transition-none"
+              >
+                {isCenter ? (
+                  link ? (
+                    <Link
+                      href={link.href}
+                      className="block h-full w-full"
+                      aria-label={banner.title}
+                      draggable={false}
+                      {...(link.external && {
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      })}
+                    >
+                      {card}
+                    </Link>
+                  ) : (
+                    card
+                  )
+                ) : (
+                  // 화살표 대신 접힌 장 자체가 넘기는 버튼이다. 올리면 살짝 밝아져 누를 수 있다는 걸 알린다.
+                  <button
+                    type="button"
+                    tabIndex={Math.abs(slot) >= 2 ? -1 : undefined}
+                    onClick={() => move(slot)}
+                    className="block h-full w-full cursor-pointer transition-[filter] duration-300 hover:brightness-125 focus-visible:brightness-125 focus-visible:outline-none"
+                    aria-label={
+                      slot < 0 ? t("previousBanner") : t("nextBanner")
+                    }
                   >
                     {card}
-                  </Link>
-                ) : (
-                  card
-                )
-              ) : (
-                // 화살표 대신 접힌 장 자체가 넘기는 버튼이다. 올리면 살짝 밝아져 누를 수 있다는 걸 알린다.
-                <button
-                  type="button"
-                  tabIndex={Math.abs(slot) >= 2 ? -1 : undefined}
-                  onClick={() => move(slot)}
-                  className="block h-full w-full cursor-pointer transition-[filter] duration-300 hover:brightness-125 focus-visible:brightness-125 focus-visible:outline-none"
-                  aria-label={slot < 0 ? t("previousBanner") : t("nextBanner")}
-                >
-                  {card}
-                </button>
-              )}
+                  </button>
+                )}
+              </div>
             </div>
           );
         })}
