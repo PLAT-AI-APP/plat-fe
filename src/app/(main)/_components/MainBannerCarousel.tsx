@@ -17,6 +17,10 @@ import { cn } from "@/lib/utils";
 import EventBanner from "./banner-templates/EventBanner";
 
 const AUTOPLAY_MS = 5000;
+/** 넘김 전환 시간. 클래스의 duration-850 과 맞춘다. */
+const SLIDE_MS = 850;
+/** 전환이 끝나기 전에 전환 클래스를 걷으면 끝 위치로 튀므로 두는 여유. */
+const SLIDE_SETTLE_MS = 50;
 /** 이만큼 밀면 넘긴다. */
 const SWIPE_PX = 60;
 /** 짧게 튕겨도 이 속도(px/ms)를 넘으면 넘긴다. */
@@ -36,6 +40,9 @@ const DRAG_START_PX = 6;
  *
  * 장마다 끝없이 늘어나는 순번 k 를 키로 쓰고 칸은 k - 현재 순번으로 정한다. 그래서 넘길 때 같은 요소가 칸만
  * 바꿔 움직인다 — 왼쪽은 흐려지며 빠지고, 가운데는 접히며 왼쪽으로, 오른쪽은 펴지며 가운데로 온다.
+ *
+ * 전환은 **넘기는 동안에만** 켠다. 위치와 잘라 보이는 폭이 cqw 라서 항상 켜 두면 창 폭을 바꿀 때도 전환이 걸려
+ * 배너가 폭을 한 박자 늦게 따라온다.
  */
 const FOLDED_CLIP =
   "inset(0 calc(var(--center) - var(--side)) 0 0 round var(--radius))";
@@ -96,6 +103,12 @@ interface Drag {
   scale: number;
 }
 
+/** 진행 중인 넘김. */
+interface Slide {
+  /** 넘기기 직전에 트랙이 끌려 있던 거리(px). 끌지 않고 넘겼으면 0. */
+  fromX: number;
+}
+
 /**
  * 메인 최상단 캐러셀. 가운데 한 장을 펼치고 앞뒤 장을 양옆에 접어(배경만 흐리게) 보여 준다.
  * 끝이 없다 — 5장 중 5번째가 가운데면 4·5·1 이 나온다. 움직임은 iOS 시트처럼 부드럽게 출발해 길게 감속하는
@@ -118,6 +131,8 @@ export function MainBannerCarousel() {
   const [isDragging, setIsDragging] = useState(false);
   // 지금 놓으면 펼쳐질 칸. 끄는 동안 그 장만 밝히고 나머지는 살짝 어둡게 해 어디로 갈지 알린다.
   const [targetSlot, setTargetSlot] = useState(0);
+  // 값이 있는 동안만 장에 전환을 건다.
+  const [slide, setSlide] = useState<Slide | null>(null);
   const drag = useRef<Drag | null>(null);
   // 끌어서 넘긴 직후 따라오는 click 이 가운데 장 링크를 열지 않게 표시해 둔다.
   const didDrag = useRef(false);
@@ -127,10 +142,19 @@ export function MainBannerCarousel() {
   const sectionRef = useRef<HTMLElement>(null);
   const sideProbeRef = useRef<HTMLDivElement>(null);
   const stepProbeRef = useRef<HTMLDivElement>(null);
-  const move = useCallback(
-    (step: number) => setPosition((current) => current + step),
-    [],
-  );
+  const move = useCallback((step: number, fromX = 0) => {
+    setSlide({ fromX });
+    setPosition((current) => current + step);
+  }, []);
+
+  useEffect(() => {
+    if (!slide) return;
+    const timer = window.setTimeout(
+      () => setSlide(null),
+      SLIDE_MS + SLIDE_SETTLE_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [slide]);
 
   // 넘길 때마다 타이머를 새로 건다 — 손으로 넘긴 직후 곧바로 또 넘어가지 않게 position 을 의존성에 둔다.
   useEffect(() => {
@@ -268,7 +292,8 @@ export function MainBannerCarousel() {
 
     const target = pickTarget(deltaX, g, speed);
     setTargetSlot(0);
-    if (target !== 0) move(target);
+    if (target !== 0) move(target, dragX);
+    else setSlide({ fromX: dragX });
     // 놓은 자리에서 새 칸(또는 제자리)으로 이어서 미끄러진다.
     setDragX(0);
   };
@@ -340,6 +365,13 @@ export function MainBannerCarousel() {
           const banner = banners[mod(k, count)];
           const isCenter = slot === 0;
           const link = resolveBannerLink(banner.linkUrl);
+          /*
+           * 끝 장까지 끌어 넘기면(두 장뿐이면 넘길 때마다) 양옆 칸의 장이 새로 만들어진다. 그대로 두면 아직 끌려
+           * 있는 트랙을 따라 화면을 가로질러 제자리로 가므로, 그 칸의 바깥(화면 밖)에서 들어오게 한다. 트랙이
+           * 돌아오는 만큼(fromX)을 미리 빼 두면 두 전환이 합쳐져 바깥에서 곧장 들어온다. starting: 은 새로 만들어진
+           * 요소에만 적용되어 이미 있던 장에는 영향이 없다.
+           */
+          const isEdgeSlot = Math.abs(slot) === 1;
 
           const card = (
             <EventBanner
@@ -359,13 +391,20 @@ export function MainBannerCarousel() {
               style={{
                 ...slotStyle(slot),
                 ...(isDragging ? { opacity: 1 } : null),
+                ...(slide && isEdgeSlot
+                  ? ({
+                      "--enter-x": `calc(${slot} * ${STEP} - ${slide.fromX}px)`,
+                    } as CSSProperties)
+                  : null),
               }}
               className={cn(
                 "absolute top-0 left-0 h-full w-(--center) overflow-hidden bg-scrim will-change-transform",
                 // 끄는 동안에는 장이 움직이지 않으니 전환을 끈다 — 대기 장이 서서히가 아니라 곧바로 보인다.
-                isDragging
-                  ? "transition-[filter] duration-200"
-                  : "transition-[transform,clip-path,opacity,filter] duration-850 ease-(--ease-banner) motion-reduce:transition-none",
+                isDragging && "transition-[filter] duration-200",
+                !isDragging &&
+                  slide &&
+                  "transition-[transform,translate,clip-path,opacity,filter] duration-850 ease-(--ease-banner) motion-reduce:transition-none",
+                slide && isEdgeSlot && "starting:[translate:var(--enter-x)]",
                 // 끄는 동안 놓으면 펼쳐질 장만 밝게, 나머지는 한 톤 어둡게.
                 isDragging &&
                   (slot === targetSlot
@@ -381,7 +420,11 @@ export function MainBannerCarousel() {
                     ? "translateX(0px)"
                     : FOLDED_CONTENT_SHIFT,
                 }}
-                className="h-full w-full transition-transform duration-850 ease-(--ease-banner) motion-reduce:transition-none"
+                className={cn(
+                  "h-full w-full",
+                  slide &&
+                    "transition-transform duration-850 ease-(--ease-banner) motion-reduce:transition-none",
+                )}
               >
                 {isCenter ? (
                   link ? (
