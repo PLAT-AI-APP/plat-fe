@@ -9,6 +9,8 @@ export type Provider = "KAKAO" | "GOOGLE" | "EMAIL";
 export interface UserInfo {
   id: string;
   nickname: string;
+  /** 기본 페르소나의 현재 이름. 세계관·캐릭터 글의 {{user}} 를 채운다. 기본 페르소나가 없으면 null. */
+  defaultPersonaName?: string | null;
   bio: string;
   profileImage: string;
   birth: string;
@@ -75,6 +77,8 @@ export const useUserStore = create<UserState>()(
           ? {
               id: state.user.id,
               nickname: state.user.nickname,
+              // 없으면 새로고침 직후 {{user}} 자리에 닉네임이 보였다가 바뀐다.
+              defaultPersonaName: state.user.defaultPersonaName,
               profileImage: state.user.profileImage,
             }
           : null,

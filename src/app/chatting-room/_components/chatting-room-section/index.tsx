@@ -7,7 +7,8 @@ import { isRoomFresh } from "@/lib/freshRoom";
 import { useTranslations } from "next-intl";
 import { useChatModelsQuery } from "@/api/chat/getChatModels";
 import { useDeleteRoomMessageMutation } from "@/api/room/deleteRoomMessage";
-import { useDetailPersonaQuery } from "@/api/persona/detailPersons";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
+import { useRoomPersonaName } from "@/hooks/data/useRoomPersonaName";
 import { useRoomDetailQuery } from "@/api/room/getRoomDetail";
 import {
   isMessageAtOrAfter,
@@ -92,12 +93,9 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
   const isClosed = room?.closed === true;
   const blockedReason = resolveChatBlockedReason(isClosed, room?.chatBlockedReason);
   // {{user}} 와 소설형 내 말의 이름은 계정 닉네임이 아니라 이 방에서 쓰는 페르소나 이름이다.
-  // 불러오는 동안이나 지워진 페르소나면 비워 두어, 아래 화면이 닉네임으로 대신한다.
-  const roomPersonaId = room?.personaId;
-  const { data: roomPersona } = useDetailPersonaQuery(roomPersonaId ?? "", {
-    enabled: Boolean(roomPersonaId),
-  });
-  const userName = roomPersona?.name?.trim() || undefined;
+  // 불러오는 동안이나 지워진 페르소나면 비워 두어, 아래 화면이 기본 표시 이름으로 대신한다.
+  const userName = useRoomPersonaName(room?.personaId);
+  const fillRoomText = useFillViewerName(userName);
   const isHandoverPending = room?.handoverPending === true;
   const isUniverseOpen = !isClosed && !isHandoverPending;
   const {
@@ -109,7 +107,9 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
   );
   // 방을 받기 전에는 세계관 쿼리가 꺼져 있어 isLoading 이 false 이므로, 데이터 유무로 판단한다.
   const isCharacterLoading = isUniverseOpen && !universe && !isUniverseError;
-  const characterName = universe?.character.name ?? room?.characterName ?? "";
+  const characterName = fillRoomText(
+    universe?.character.name ?? room?.characterName ?? "",
+  );
   const openModal = useModalStore((state) => state.openModal);
   // 신고 모달은 목록 밖에서 열리므로 함수가 매 렌더 바뀌면 메시지 행이 전부 다시 그려진다.
   const handleReportMessage = useCallback(
@@ -342,7 +342,7 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
             // 세계관 상세가 닫힌 방은 제목을 링크로 두지 않는다.
             universeId={isUniverseOpen ? room?.universeId : undefined}
             // 눌러서 가는 곳이 세계관 상세라 세계관 제목을 보인다. 못 받았으면 캐릭터 이름으로 대신한다.
-            title={universe?.title ?? characterName}
+            title={universe ? fillRoomText(universe.title) : characterName}
             models={models}
             currentAi={currentAi}
             isCharacterLoading={isCharacterLoading}

@@ -3,6 +3,7 @@ import type { UserInfo } from "@/store/useUserStore";
 import { endpoint, pathValue } from "../utils";
 import { mockVerificationFields } from "./verification";
 import { mockReviewImages } from "./universe";
+import { mockDefaultPersonaName } from "./persona";
 
 interface MockUserProfileResponse {
   id: string;
@@ -180,6 +181,7 @@ export const userHandlers = [
   http.get(endpoint("/users/me"), async () => {
     return HttpResponse.json({
       ...mockUser,
+      defaultPersonaName: mockDefaultPersonaName(),
       ...mockVerificationFields(),
       profileImageReview: {
         status: "REJECTED",

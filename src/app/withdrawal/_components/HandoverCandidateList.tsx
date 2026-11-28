@@ -9,6 +9,7 @@ import { cn, formatWithCommas } from "@/lib/utils";
 import type { WithdrawalCandidate, WithdrawalChoice } from "@/type/withdrawal";
 import CharacterShortcut from "./CharacterShortcut";
 import ClearInputButton from "@/components/ui/ClearInputButton";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 
 /** 처음 보이는 줄 수와 "더 보기" 한 번에 늘어나는 줄 수. 수백 개여도 한 화면이 길어지지 않게 한다. */
 const PAGE_SIZE = 10;
@@ -96,9 +97,17 @@ const HandoverCandidateList = ({
   const [filterSnapshot, setFilterSnapshot] = useState<Set<string> | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const fillViewerName = useFillViewerName();
+  // 검색도 화면에 보이는 제목으로 찾도록 여기서 {{user}} 를 채운다.
   const sorted = useMemo(
-    () => [...candidates].sort((a, b) => b.otherRoomCount - a.otherRoomCount),
-    [candidates],
+    () =>
+      candidates
+        .map((candidate) => ({
+          ...candidate,
+          title: fillViewerName(candidate.title),
+        }))
+        .sort((a, b) => b.otherRoomCount - a.otherRoomCount),
+    [candidates, fillViewerName],
   );
 
   const counts = {

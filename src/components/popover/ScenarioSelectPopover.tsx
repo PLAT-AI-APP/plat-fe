@@ -3,6 +3,7 @@ import { PopoverLayout } from "./layout";
 import { cn } from "@/lib/utils";
 import Check from "@/icons/Check";
 import { CharacterScenario } from "@/type/character";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 
 interface ScenarioSelectPopoverProps {
   onClose: () => void;
@@ -25,6 +26,8 @@ const ScenarioSelectPopover = ({
   currentScenario,
   matchTriggerWidth = false,
 }: ScenarioSelectPopoverProps) => {
+  const fillViewerName = useFillViewerName();
+
   return (
     <PopoverLayout
       triggerRef={triggerRef}
@@ -53,7 +56,7 @@ const ScenarioSelectPopover = ({
                   isActive && "bg-btn-hover/50 text-font-1",
                 )}
               >
-                {scenario.name}
+                {fillViewerName(scenario.name)}
                 {isActive && <Check className="h-4 w-4 text-brand" />}
               </button>
             </li>

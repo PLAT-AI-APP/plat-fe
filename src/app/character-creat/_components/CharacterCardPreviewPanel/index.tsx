@@ -2,19 +2,23 @@
 
 import { useTranslations } from "next-intl";
 import { useFormContext, useWatch } from "react-hook-form";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { CharacterCreateFormValues } from "@/schema/character.schema";
 import PreviewCard from "./_components/PreviewCard";
 
 const CharacterCardPreviewPanel = () => {
   const t = useTranslations("characterCreate.cardPreview");
   const { control } = useFormContext<CharacterCreateFormValues>();
+  const fillViewerName = useFillViewerName();
   const title = useWatch({ control, name: "title" });
   const description = useWatch({ control, name: "characterIntroduce" });
   const image = useWatch({ control, name: "representativeImage" });
 
   // 카드 미리보기는 프로필 탭에서 입력한 값이 홈/목록 카드에 어떻게 보이는지 즉시 보여줍니다.
-  const previewTitle = title?.trim() || t("titleFallback");
-  const previewDescription = description?.trim() || t("descriptionFallback");
+  const previewTitle = fillViewerName(title?.trim() || t("titleFallback"));
+  const previewDescription = fillViewerName(
+    description?.trim() || t("descriptionFallback"),
+  );
   const previewCreatorName = t("creatorFallback");
 
   return (

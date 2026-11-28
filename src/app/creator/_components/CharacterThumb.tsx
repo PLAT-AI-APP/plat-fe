@@ -1,6 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import type { EarningUniverseLabel } from "@/type/earning";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 
 /** 캐릭터 썸네일. 이미지가 없거나 지워진 캐릭터는 이름 첫 글자를 둔다. 서버가 80px 로 준다. */
 const CharacterThumb = ({
@@ -10,6 +11,7 @@ const CharacterThumb = ({
   label: EarningUniverseLabel;
   size?: number;
 }) => {
+  const fillViewerName = useFillViewerName();
   if (label.imageUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -35,7 +37,7 @@ const CharacterThumb = ({
       )}
       style={{ width: size, height: size }}
     >
-      {label.title?.slice(0, 1) ?? "?"}
+      {fillViewerName(label.title ?? "?").slice(0, 1)}
     </span>
   );
 };

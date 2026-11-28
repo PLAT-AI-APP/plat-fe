@@ -9,6 +9,7 @@ import { ModalLayout } from "../ModalLayout";
 import ScenarioSelectPopover from "../popover/ScenarioSelectPopover";
 import SmartInput from "@/components/smart-input";
 import useToggle from "@/hooks/common/useToggle";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { Close, Message, User } from "@/icons";
 import {
   CHAT_ROOM_REVIEW_PENDING_CODE,
@@ -42,6 +43,7 @@ const ChattingStartModal = ({
     (state) => state.allowNextNavigation,
   );
   const { data: personas } = useMePersonasQuery();
+  const fillViewerName = useFillViewerName();
   const { mutate: createRoom, isPending } = usePostRoomMutation();
 
   const [localScenario, setLocalScenario] = useState(currentScenario);
@@ -147,7 +149,7 @@ const ChattingStartModal = ({
           isOpen={isScenarioOpen}
           toggleIsOpen={toggleScenario}
           ref={scenarioTriggerRef as unknown as React.Ref<HTMLInputElement>}
-          value={localScenario?.name}
+          value={localScenario && fillViewerName(localScenario.name)}
           disabled
           modalComponents={
             <ScenarioSelectPopover

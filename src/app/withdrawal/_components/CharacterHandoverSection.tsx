@@ -13,6 +13,7 @@ import {
   type WithdrawalChoice,
   type WithdrawalPreview,
 } from "@/type/withdrawal";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import CharacterShortcut from "./CharacterShortcut";
 import HandoverCandidateList from "./HandoverCandidateList";
 import HandoverConsentCard from "./HandoverConsentCard";
@@ -57,6 +58,7 @@ const CharacterHandoverSection = ({
   onToggleAdult,
 }: CharacterHandoverSectionProps) => {
   const t = useTranslations("withdrawalPage.characters");
+  const fillViewerName = useFillViewerName();
   const reduceMotion = useReducedMotion();
   const [isDeletionsOpen, setIsDeletionsOpen] = useState<boolean | null>(null);
 
@@ -165,7 +167,7 @@ const CharacterHandoverSection = ({
                   key={deletion.universeId}
                   className="flex items-center justify-between gap-3 py-3"
                 >
-                  <span className="body-5 truncate text-font-1">{deletion.title}</span>
+                  <span className="body-5 truncate text-font-1">{fillViewerName(deletion.title)}</span>
                   <span className="flex shrink-0 items-center gap-1.5">
                     {isKnownReason(deletion.reason) && (
                       <span className="body-8 rounded-full border border-main px-2.5 py-1 text-font-2">
@@ -174,7 +176,7 @@ const CharacterHandoverSection = ({
                     )}
                     <CharacterShortcut
                       universeId={deletion.universeId}
-                      title={deletion.title}
+                      title={fillViewerName(deletion.title)}
                       reason={deletion.reason}
                     />
                   </span>

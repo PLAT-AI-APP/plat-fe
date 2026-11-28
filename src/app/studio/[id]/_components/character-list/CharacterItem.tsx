@@ -14,6 +14,7 @@ import { ChatFill, Dots } from "@/icons";
 import { formatStatCount } from "@/lib/utils";
 import { showAppToast } from "@/lib/toast";
 import { useLocaleStore } from "@/store/useLocaleStore";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 
 interface CharacterItemProps {
   chatCount: number;
@@ -32,10 +33,13 @@ const CharacterItem = ({
   isPublic,
   tagList,
   thumbnail,
-  title,
-  description,
+  title: rawTitle,
+  description: rawDescription,
   onDeleted,
 }: CharacterItemProps) => {
+  const fillViewerName = useFillViewerName();
+  const title = fillViewerName(rawTitle);
+  const description = fillViewerName(rawDescription);
   const t = useTranslations();
   const locale = useLocaleStore((state) => state.locale);
   const selectorT = useTranslations("selector");

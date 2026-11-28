@@ -11,6 +11,7 @@ import { useEarningUniversesQuery } from "@/api/earning/getEarningUniverses";
 import type { EarningUniverseRow, UniverseEarningSort } from "@/type/earning";
 import CharacterThumb from "../_components/CharacterThumb";
 import ClearInputButton from "@/components/ui/ClearInputButton";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 
 /** 서버가 정렬 기준대로 한 쪽에 20개씩 준다. */
 const PAGE_SIZE = 20;
@@ -127,6 +128,7 @@ const SortArrow = ({ desc }: { desc: boolean }) => (
  */
 const CharacterEarningList = () => {
   const t = useTranslations("earnings");
+  const fillViewerName = useFillViewerName();
   const [sortKey, setSortKey] = useState<UniverseEarningSort>("TOTAL");
   const [desc, setDesc] = useState(true);
   // 입력 중에는 찾지 않고, 엔터 · 검색 버튼을 눌렀을 때만 서버에 묻는다.
@@ -282,7 +284,7 @@ const CharacterEarningList = () => {
                           !row.active && "text-font-2",
                         )}
                       >
-                        {row.title ?? t("characters.deleted")}
+                        {fillViewerName(row.title ?? t("characters.deleted"))}
                       </span>
                     </span>
                     {COLUMNS.map((column) => (

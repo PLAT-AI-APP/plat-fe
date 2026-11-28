@@ -14,6 +14,7 @@ import { toImageVariantUrl } from "@/lib/file";
 import { showAppToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import type { WithdrawalCompleteDialogProps } from "@/type/dialog";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import Dialog from "./Dialog";
 
 /** 클립보드는 https·권한이 있어야 쓸 수 있다. 못 쓰면 false. */
@@ -71,12 +72,17 @@ const ProgressStep = ({
 const WithdrawalCompleteDialog = ({
   onClose,
   onConfirm,
-  handovers = [],
+  handovers: rawHandovers = [],
   copyMailRequested = false,
   consent = null,
 }: WithdrawalCompleteDialogProps) => {
   const t = useTranslations();
   const reduceMotion = useReducedMotion();
+  const fillViewerName = useFillViewerName();
+  const handovers = rawHandovers.map((handover) => ({
+    ...handover,
+    title: fillViewerName(handover.title),
+  }));
 
   const handleConfirm = () => {
     onClose();

@@ -11,6 +11,7 @@ import { usePinRoomMutation, useUnpinRoomMutation } from "@/api/room/patchRoomPi
 import { usePrefetchRoom } from "@/api/room/usePrefetchRoom";
 import MyChattingMenuPopover from "@/components/popover/MyChattingMenuPopover";
 import useToggle from "@/hooks/common/useToggle";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { useRelativeTimeLabel } from "@/hooks/i18n/useRelativeTimeLabel";
 import { Dots, LockLine, PinLine, User } from "@/icons";
 import { toRoomPreviewText } from "@/lib/chatText";
@@ -57,7 +58,11 @@ const ChattingItem = ({
   const lockT = useTranslations("adultVerification.room");
   const openModal = useModalStore((state) => state.openModal);
   const isLocked = locked !== null;
-  const displayTitle = isLocked ? lockT("lockedTitle") : (title ?? "");
+  // 제목의 {{user}} 도 채팅방 안과 같게 이 방의 페르소나 이름으로 채운다.
+  const fillRoomText = useFillViewerName(personaName.trim());
+  const displayTitle = isLocked
+    ? lockT("lockedTitle")
+    : fillRoomText(title ?? "");
   const getRelativeTime = useRelativeTimeLabel();
   const { close, isOpen, toggle } = useToggle();
   const triggerRef = useRef<HTMLSpanElement>(null);

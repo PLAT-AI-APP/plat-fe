@@ -23,6 +23,10 @@ let mockPersonas: Persona[] = [
   },
 ];
 
+/** GET /users/me 의 defaultPersonaName. */
+export const mockDefaultPersonaName = () =>
+  mockPersonas.find((persona) => persona.isDefault)?.name ?? null;
+
 const personaNotFound = () =>
   HttpResponse.json(
     { code: "PERSONA_NOT_FOUND", message: "존재하지 않는 페르소나입니다." },

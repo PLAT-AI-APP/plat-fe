@@ -7,6 +7,7 @@ import dayjs from "@/lib/dayjs";
 import { cn } from "@/lib/utils";
 import { ArrowDown } from "@/icons";
 import type { MyReportItem as MyReportItemType, ReportCaseStatus } from "@/type/report";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 
 /**
  * 상태 배지의 색. 접수됨은 아직 진행 중이라는 정보색, 조치 완료는 신고가 받아들여졌다는 성공색,
@@ -31,6 +32,7 @@ interface MyReportItemProps {
 const MyReportItem = ({ item, defaultOpen = false }: MyReportItemProps) => {
   const t = useTranslations("myReports");
   const reportT = useTranslations("report");
+  const fillViewerName = useFillViewerName();
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const itemRef = useRef<HTMLLIElement>(null);
 
@@ -79,9 +81,12 @@ const MyReportItem = ({ item, defaultOpen = false }: MyReportItemProps) => {
         </div>
 
         <div className="flex w-full min-w-0 flex-col gap-1">
-          <strong className="title-5 truncate text-font-1">{item.target.title}</strong>
+          <strong className="title-5 truncate text-font-1">{fillViewerName(item.target.title)}</strong>
           <p className="body-6 line-clamp-2 break-all text-font-2">
-            {item.target.excerpt}
+            {/* 댓글 본문은 이용자가 쓴 글이라 그대로 둔다. */}
+            {item.targetType === "COMMENT"
+              ? item.target.excerpt
+              : fillViewerName(item.target.excerpt)}
           </p>
         </div>
 
