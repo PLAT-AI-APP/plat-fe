@@ -36,7 +36,7 @@ const Profile = () => {
         <SmartInput
           label={t("titleLabel")}
           required
-          maxLength={20}
+          maxLength={40}
           placeholder={t("titlePlaceholder")}
           placeholderClassName="placeholder:text-font-2"
           counterClassName="text-font-disabled"
@@ -49,7 +49,10 @@ const Profile = () => {
         <SmartInput
           label={t("introduceLabel")}
           required
-          maxLength={20}
+          maxLength={200}
+          type="textarea"
+          minLine={3}
+          maxLine={5}
           placeholder={t("introducePlaceholder")}
           placeholderClassName="placeholder:text-font-2"
           counterClassName="text-font-disabled"

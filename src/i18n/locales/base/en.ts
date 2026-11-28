@@ -376,12 +376,12 @@ const en: typeof ko = {
       representativeImageRequired: "Please upload a representative image.",
       characterProfileImageRequired: "Please upload a character profile image.",
       characterTitleRequired: "Please enter a title.",
-      characterTitleMaxLength: "Titles can be up to 20 characters long",
+      characterTitleMaxLength: "Titles can be up to 40 characters long",
       characterNameRequired: "Please enter the character name.",
       characterNameMaxLength: "Character names can be up to 20 characters long",
       characterIntroduceRequired: "Please enter a character introduction.",
       characterIntroduceMaxLength:
-        "One-line intro can be up to 20 characters long",
+        "One-line intro can be up to 200 characters long",
       characterDetailSettingRequired:
         "Please enter the character detail settings.",
       characterDetailSettingMaxLength:

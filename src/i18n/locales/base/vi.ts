@@ -370,12 +370,12 @@ const vi: typeof ko = {
       representativeImageRequired: "Vui lòng đăng ảnh đại diện",
       characterProfileImageRequired: "Vui lòng tải lên ảnh hồ sơ nhân vật",
       characterTitleRequired: "Vui lòng nhập tiêu đề",
-      characterTitleMaxLength: "Tiêu đề có thể dài tối đa 20 ký tự",
+      characterTitleMaxLength: "Tiêu đề có thể dài tối đa 40 ký tự",
       characterNameRequired: "Vui lòng nhập tên nhân vật",
       characterNameMaxLength: "Tên nhân vật có thể dài tối đa 20 ký tự",
       characterIntroduceRequired: "Vui lòng nhập phần giới thiệu nhân vật",
       characterIntroduceMaxLength:
-        "Phần giới thiệu một dòng có thể dài tối đa 20 ký tự",
+        "Phần giới thiệu một dòng có thể dài tối đa 200 ký tự",
       characterDetailSettingRequired:
         "Vui lòng nhập thiết lập chi tiết nhân vật",
       characterDetailSettingMaxLength:
