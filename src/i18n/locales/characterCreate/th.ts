@@ -205,7 +205,8 @@ const th: typeof ko = {
     },
     cardPreview: {
       cardPreview: "ตัวอย่างการ์ด",
-      openPreview: "ดูตัวอย่าง",
+      openCardPreview: "ตัวอย่างการ์ด",
+      openScenarioEditor: "เขียนสถานการณ์",
       closePreview: "ปิดตัวอย่าง",
       detailPreview: "ตัวอย่างรายละเอียด",
       cardOne: "การ์ดตัวละคร 1",

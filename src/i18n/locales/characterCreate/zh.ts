@@ -194,7 +194,8 @@ const zh: typeof ko = {
     },
     cardPreview: {
       cardPreview: "卡片预览",
-      openPreview: "查看预览",
+      openCardPreview: "卡片预览",
+      openScenarioEditor: "编写场景",
       closePreview: "关闭预览",
       detailPreview: "详情预览",
       cardOne: "角色卡片 1",

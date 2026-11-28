@@ -11,7 +11,7 @@ import { decodeScenarioContent } from "@/lib/scenarioContent";
 import { showAppToast } from "@/lib/toast";
 import { ModalLayout } from "@/components/ModalLayout";
 import SkeletonCharacterCreate from "@/components/skeleton/SkeletonCharacterCreate";
-import { Close, Eye } from "@/icons";
+import { Close, Eye, Pen } from "@/icons";
 import IconButton from "@/components/ui/IconButton";
 import CharacterCardPreviewPanel from "./CharacterCardPreviewPanel";
 import CharacterPreview from "./CharacterPreview";
@@ -257,6 +257,12 @@ const CharacterCreateForm = ({
     currentTabId === "profile" ||
     currentTabId === "details" ||
     currentTabId === "settings";
+  // 좁은 화면에서 패널을 여는 버튼. 에셋·시나리오 탭의 패널은 보기만 하는 창이 아니라 시나리오를 입력하는 창이라,
+  // 눌러 보기 전에 알 수 있게 열리는 창에 맞춰 이름과 아이콘을 바꾼다.
+  const PanelButtonIcon = shouldShowCardPreview ? Eye : Pen;
+  const panelButtonLabel = shouldShowCardPreview
+    ? t("cardPreview.openCardPreview")
+    : t("cardPreview.openScenarioEditor");
   const {
     formState: { isDirty },
     reset,
@@ -553,8 +559,8 @@ const CharacterCreateForm = ({
               onClick={() => setIsPreviewOpen(true)}
               className="fixed bottom-6 right-6 z-10 flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-on-brand shadow-card-heavy transition-opacity hover:opacity-90 lg:hidden"
             >
-              <Eye className="size-5" aria-hidden="true" />
-              {t("cardPreview.openPreview")}
+              <PanelButtonIcon className="size-5" aria-hidden="true" />
+              {panelButtonLabel}
             </button>
 
             {isPreviewOpen && (

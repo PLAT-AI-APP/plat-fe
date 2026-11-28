@@ -201,7 +201,8 @@ const ko = {
     },
     cardPreview: {
       cardPreview: "카드 미리보기",
-      openPreview: "미리보기 보기",
+      openCardPreview: "카드 미리보기",
+      openScenarioEditor: "시나리오 작성",
       closePreview: "미리보기 닫기",
       detailPreview: "상세 미리보기",
       cardOne: "캐릭터 카드 1",

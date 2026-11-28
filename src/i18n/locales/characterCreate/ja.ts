@@ -206,7 +206,8 @@ const ja: typeof ko = {
     },
     cardPreview: {
       cardPreview: "カードプレビュー",
-      openPreview: "プレビューを見る",
+      openCardPreview: "カードプレビュー",
+      openScenarioEditor: "シナリオを作成",
       closePreview: "プレビューを閉じる",
       detailPreview: "詳細プレビュー",
       cardOne: "キャラクターカード 1",

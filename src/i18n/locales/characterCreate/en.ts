@@ -206,7 +206,8 @@ const en: typeof ko = {
     },
     cardPreview: {
       cardPreview: "Card preview",
-      openPreview: "Show preview",
+      openCardPreview: "Card preview",
+      openScenarioEditor: "Write scenario",
       closePreview: "Close preview",
       detailPreview: "Detail preview",
       cardOne: "Character card 1",

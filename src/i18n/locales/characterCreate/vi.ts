@@ -206,7 +206,8 @@ const vi: typeof ko = {
     },
     cardPreview: {
       cardPreview: "Xem trước thẻ",
-      openPreview: "Xem bản xem trước",
+      openCardPreview: "Xem trước thẻ",
+      openScenarioEditor: "Viết kịch bản",
       closePreview: "Đóng bản xem trước",
       detailPreview: "Xem trước chi tiết",
       cardOne: "Thẻ nhân vật 1",
