@@ -191,6 +191,7 @@ const MessageRow = memo(
               characterName={message.characterName || ""}
               profileImage={message.profileImage || ""}
               isStreaming={message.isStreaming}
+              isAnswerComplete={message.isAnswerComplete}
               isEditMode={isEditable}
               isNovelView={isNovelView}
               userName={userName}
@@ -244,6 +245,7 @@ const MessageRow = memo(
           previous.message.characterName === next.message.characterName &&
           previous.message.profileImage === next.message.profileImage &&
           previous.message.isStreaming === next.message.isStreaming &&
+          previous.message.isAnswerComplete === next.message.isAnswerComplete &&
           previous.message.isScenario === next.message.isScenario));
 
     return (

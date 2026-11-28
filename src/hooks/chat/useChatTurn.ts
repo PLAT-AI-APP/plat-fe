@@ -16,7 +16,7 @@ import {
 import { roomQueryKeys } from "@/api/room/queryKeys";
 import { getApiErrorMessage, isAppError } from "@/lib/apiError";
 import { parseRecommendations } from "@/lib/chatRecommendations";
-import { createTextReveal } from "@/lib/textReveal";
+import { createBlockReveal } from "@/lib/blockReveal";
 import { showAppToast } from "@/lib/toast";
 import { useDialogStore } from "@/store/useDialogStore";
 import type { ChatMessageType, ChatStartResponse } from "@/type/chat";
@@ -59,6 +59,8 @@ interface ChatTurnState {
   assistantContent: string;
   /** 응답 글자를 아직 받거나 화면에 내보내는 중인지 */
   isStreaming: boolean;
+  /** 받은 답을 화면에 모두 내보냈다. 마지막 블록이 나타나는 동안은 isStreaming 이 아직 true 다. */
+  isAnswerComplete?: boolean;
   /** 저장 확인을 끝내 못 해 보이던 대로 남겨 둔 턴. 다음 서버 메시지가 반영되거나 잠시 뒤 거둔다. */
   isUnsynced?: boolean;
 }
@@ -263,9 +265,9 @@ export const useChatTurn = ({
       let hasStarted = false;
       let receivedText = "";
       let hasFailed = false;
-      // 토큰이 뭉쳐서 와도 응답이 툭 나타나지 않도록 화면에는 조금씩 이어 보여 준다.
-      const reveal = createTextReveal((text) => {
-        updateTurn(chatTurnId, { assistantContent: text });
+      // 첫 시나리오처럼 보이도록, 받은 글은 블록이 다 올 때마다 하나씩 차례로 내보낸다.
+      const reveal = createBlockReveal((text, isAnswerComplete) => {
+        updateTurn(chatTurnId, { assistantContent: text, isAnswerComplete });
       });
 
       // 답변을 다 보여 주고 입력을 풀어 저장 확인으로 넘어가는 마무리. 한 번만 한다.
@@ -274,7 +276,7 @@ export const useChatTurn = ({
       let finishing: Promise<void> | null = null;
       const finishAnswer = () => {
         finishing ??= (async () => {
-          // 받은 글자를 화면에 다 내보낸 뒤에 임시 말풍선을 서버 이력으로 바꿔야 끝에서 툭 튀지 않는다.
+          // 마지막 블록까지 다 나타난 뒤에 임시 말풍선을 서버 이력으로 바꿔야 끝에서 툭 튀지 않는다.
           await reveal.finish();
           if (abortController.signal.aborted) return;
 
@@ -362,7 +364,11 @@ export const useChatTurn = ({
 
         if (hasStarted && receivedText) {
           // 받다 만 응답이 서버에 저장됐을 수 있다. 확인되면 이력으로 바꾸고, 아니면 보이던 대로 둔다.
-          updateTurn(chatTurnId, { isStreaming: false });
+          // 덜 온 마지막 블록은 아직 안 내보냈으므로, 받은 데까지 모두 보인다.
+          updateTurn(chatTurnId, {
+            isStreaming: false,
+            assistantContent: receivedText,
+          });
           void settleTurn(chatTurnId, true, replacesMessageId);
           return;
         }
@@ -554,6 +560,7 @@ export const useChatTurn = ({
             profileImage,
             content: turn.assistantContent,
             isStreaming: turn.isStreaming,
+            isAnswerComplete: turn.isAnswerComplete,
           });
         }
 

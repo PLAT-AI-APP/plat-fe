@@ -31,6 +31,8 @@ interface ChatContentBlockProps {
   profileImage: string;
   /** 스트림으로 받는 중인 응답. 반쯤 온 블록을 미리 닫아 그리고, 삭제·다시하기 버튼은 숨긴다. */
   isStreaming?: boolean;
+  /** 받는 중이지만 더 나올 블록이 없다. 다음 블록을 기다리는 표시를 거둔다. */
+  isAnswerComplete?: boolean;
   isEditMode?: boolean;
   /** 소설로 보기. 프로필·말풍선·나레이션 아이콘 없이 글만 이어서 보여 준다. */
   isNovelView?: boolean;
@@ -55,15 +57,8 @@ interface TypingIndicatorProps {
 
 const TYPING_DOTS = [0, 1, 2] as const;
 
-/** 첫 글자가 오기 전, 캐릭터가 답장을 쓰고 있다는 표시. 전송 후 빈 화면이다가 응답이 툭 나타나지 않게 한다. */
-const TypingIndicator = ({
-  characterName,
-  profileImage,
-  isNovelView,
-}: TypingIndicatorProps) => {
-  const t = useTranslations();
-
-  const dots = TYPING_DOTS.map((dot) => (
+const TypingDots = () =>
+  TYPING_DOTS.map((dot) => (
     <m.span
       key={dot}
       aria-hidden
@@ -72,6 +67,14 @@ const TypingIndicator = ({
       transition={{ duration: 1.2, repeat: Infinity, delay: dot * 0.2 }}
     />
   ));
+
+/** 첫 글자가 오기 전, 캐릭터가 답장을 쓰고 있다는 표시. 전송 후 빈 화면이다가 응답이 툭 나타나지 않게 한다. */
+const TypingIndicator = ({
+  characterName,
+  profileImage,
+  isNovelView,
+}: TypingIndicatorProps) => {
+  const t = useTranslations();
 
   // 소설로 보기에서는 프로필·말풍선 없이 `이름 | ···` 한 줄로 보여 준다.
   if (isNovelView) {
@@ -84,7 +87,7 @@ const TypingIndicator = ({
         className="body-4 flex h-6 items-center gap-1 text-speech"
       >
         {characterName && <span>{characterName} |</span>}
-        {dots}
+        <TypingDots />
       </m.article>
     );
   }
@@ -114,7 +117,7 @@ const TypingIndicator = ({
       <div className="body-5 min-w-0">
         <span className="body-6 mb-1.5 block text-font-1">{characterName}</span>
         <div className="flex h-9 w-fit items-center gap-1 rounded-[0px_16px_16px_16px] bg-card px-3">
-          {dots}
+          <TypingDots />
         </div>
       </div>
     </m.article>
@@ -126,6 +129,7 @@ const ChatContentBlock = ({
   characterName,
   profileImage,
   isStreaming = false,
+  isAnswerComplete = false,
   isEditMode = false,
   isNovelView = false,
   userName,
@@ -157,7 +161,7 @@ const ChatContentBlock = ({
   });
 
   // 같은 메시지가 가상화로 다시 마운트돼도 이전 파싱 결과를 재사용한다.
-  // 받는 중인 응답은 글자마다 원문이 바뀌어 캐시 대신 마지막 블록을 미리 닫아 파싱한다.
+  // 받는 중인 응답은 블록이 올 때마다 원문이 바뀌어 캐시를 쓰지 않는다.
   const blocks = useMemo(
     () =>
       splitInlineImages(
@@ -197,7 +201,14 @@ const ChatContentBlock = ({
   }
 
   return (
-    <div className={cn("group flex w-full flex-col", isNovelView ? "gap-5" : "gap-6")}>
+    <div
+      className={cn(
+        "group flex w-full flex-col",
+        isNovelView ? "gap-5" : "gap-6",
+        // 새로 붙는 블록만 첫 시나리오와 같은 모습으로 나타난다. 이미 있던 블록은 다시 움직이지 않는다.
+        isStreaming && "chat-block-reveal",
+      )}
+    >
       {blocks.map((block, index) => {
         if (block.type === "DIALOGUE") {
           return (
@@ -290,6 +301,17 @@ const ChatContentBlock = ({
 
         return null;
       })}
+
+      {/* 다음 블록은 다 와야 나타나므로, 그동안 아직 쓰는 중임을 알린다. */}
+      {isStreaming && !isAnswerComplete && (
+        <div
+          role="status"
+          aria-label={t("chatUI.characterTyping", { name: characterName })}
+          className={cn("-mt-2 flex h-4 items-center gap-1", !isNovelView && "pl-11")}
+        >
+          <TypingDots />
+        </div>
+      )}
 
       {isEditMode && !isStreaming && (
         <div className={cn("-mt-4 flex gap-1", !isNovelView && "pl-11")}>

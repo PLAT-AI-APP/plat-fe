@@ -124,5 +124,5 @@ const CharacterChat = ({
   );
 };
 
-// 스트리밍 중에는 응답 블록 전체가 프레임마다 다시 그려진다. 글이 그대로인 앞 블록은 건너뛴다.
+// 스트리밍 중에는 블록이 붙을 때마다 응답 전체가 다시 그려진다. 글이 그대로인 앞 블록은 건너뛴다.
 export default React.memo(CharacterChat);
