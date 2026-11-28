@@ -19,7 +19,7 @@ const NotificationContents = () => {
   );
 
   return (
-    <section className="mx-auto flex w-full max-w-155 flex-col gap-9">
+    <section className="flex w-full max-w-155 self-center flex-col gap-9">
       <header>
         <h1 className="heading-2">{t("notification.title")}</h1>
       </header>

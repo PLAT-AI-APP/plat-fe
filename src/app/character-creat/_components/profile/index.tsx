@@ -22,7 +22,7 @@ const Profile = () => {
   });
 
   return (
-    <section className="flex flex-col">
+    <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-5">
         <RepresentativeImage />
 
@@ -32,7 +32,7 @@ const Profile = () => {
         </div>
       </div>
 
-      <div id="character-basic-info" className="mt-6 flex flex-col gap-6">
+      <div id="character-basic-info" className="flex flex-col gap-6">
         <SmartInput
           label={t("titleLabel")}
           required

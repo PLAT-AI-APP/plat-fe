@@ -114,8 +114,8 @@ const TypingIndicator = ({
         <span className="size-9 shrink-0 rounded-full bg-card" aria-hidden />
       )}
 
-      <div className="body-5 min-w-0">
-        <span className="body-6 mb-1.5 block text-font-1">{characterName}</span>
+      <div className="body-5 flex min-w-0 flex-col gap-1.5">
+        <span className="body-6 block text-font-1">{characterName}</span>
         <div className="flex h-9 w-fit items-center gap-1 rounded-[0px_16px_16px_16px] bg-card px-3">
           <TypingDots />
         </div>

@@ -229,9 +229,9 @@ const TagAddModal = ({ onClose }: TagAddModalProps) => {
           )}
 
           {matchedTags.length > 0 && (
-            <section>
+            <section className="flex flex-col gap-3">
               <h3 className="body-5 text-font-2">{t("matchedSearch")}</h3>
-              <ul className="mt-3 flex flex-wrap content-start gap-x-2 gap-y-2">
+              <ul className="flex flex-wrap content-start gap-x-2 gap-y-2">
                 {matchedTags.map((tag) => {
                   const isSelected = localSelectedNames.some(
                     (name) => name.id === tag.id,
@@ -267,7 +267,7 @@ const TagAddModal = ({ onClose }: TagAddModalProps) => {
             ).length;
 
             return (
-              <section key={folder.title}>
+              <section key={folder.title} className="flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={() => toggleFolderOpen(folder.title)}
@@ -294,7 +294,7 @@ const TagAddModal = ({ onClose }: TagAddModalProps) => {
                 </button>
 
                 {isOpen && (
-                  <ul className="mt-3 flex flex-wrap content-start gap-x-2 gap-y-2">
+                  <ul className="flex flex-wrap content-start gap-x-2 gap-y-2">
                     {folder.tags.map((tag) => {
                       const isSelected = localSelectedNames.some(
                         (name) => name.id === tag.id,

@@ -151,7 +151,7 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
         <p className="body-6 text-font-2">{t("guide")}</p>
       </header>
 
-      <div id="asset-management-container" className="mt-5 flex flex-col">
+      <div id="asset-management-container" className="mt-5 flex flex-col gap-2">
         <Droppable droppableId="asset-list-droppable">
           {(provided) => (
             <div
@@ -178,7 +178,7 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
         <button
           type="button"
           onClick={addAsset}
-          className="body-5 mt-2 flex h-[45px] items-center justify-center gap-2 rounded-xl bg-darkest text-font-2 hover:bg-card"
+          className="body-5 flex h-[45px] items-center justify-center gap-2 rounded-xl bg-darkest text-font-2 hover:bg-card"
         >
           <Plus className="size-4" />
           {t("add")}

@@ -77,7 +77,7 @@ const ChattingRoomHeader = ({
         )}
       </div>
 
-      <div className="ml-auto flex shrink-0 items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {currentAi ? (
           <AiModelSelect
             models={models}

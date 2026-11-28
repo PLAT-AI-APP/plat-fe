@@ -54,7 +54,7 @@ const RepresentativeImage = () => {
   });
 
   return (
-    <section>
+    <section className="flex flex-col gap-3">
       <header className="flex flex-col gap-1 pb-3">
         <div className="title-3 flex items-center gap-1">
           <span>{t("label")}</span>
@@ -65,7 +65,7 @@ const RepresentativeImage = () => {
 
       <div
         id="image-upload-wrapper"
-        className="mt-3 flex h-[175px] w-[138px] flex-col justify-end"
+        className="flex h-[175px] w-[138px] flex-col justify-end"
       >
         <input
           id="representative-image"
@@ -137,7 +137,6 @@ const RepresentativeImage = () => {
         <SlotReviewNotice
           image={reviewImage}
           onReplace={() => document.getElementById("representative-image")?.click()}
-          className="mt-3"
         />
       )}
 

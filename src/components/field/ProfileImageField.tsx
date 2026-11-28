@@ -116,7 +116,7 @@ const ProfileImageField = ({ name = "profileImg" }: ProfileImageFieldProps) => {
 
   return (
     <>
-      <div id="profile-image-section" className="relative w-fit h-fit mx-auto">
+      <div id="profile-image-section" className="relative size-fit self-center">
         <input
           id="profile-image-select"
           onChange={handleImageChange}

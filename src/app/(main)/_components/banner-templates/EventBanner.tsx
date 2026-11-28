@@ -89,7 +89,7 @@ const EventBanner = ({
         모바일은 좌우 화살표(left-4 + 32px)와 겹치지 않게 본문 여백 안쪽에 둔다.
       */}
         <div className="absolute inset-0 flex items-end">
-          <div className="content-shell pb-6 md:max-w-none md:px-0 md:pb-12">
+          <div className="content-x w-full pb-6 md:px-0 md:pb-12">
             <div className="flex max-w-[560px] flex-col gap-1 pl-10 text-overlay-font md:pl-12">
               {badges.length > 0 && (
                 <ul className="mb-1 flex flex-wrap gap-1.5">

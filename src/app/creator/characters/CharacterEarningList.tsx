@@ -179,11 +179,11 @@ const CharacterEarningList = () => {
         {t("center.title")}
       </Link>
 
-      <h1 className="heading-2">
+      <h1 className="heading-2 flex items-baseline gap-2">
         {t("characters.title")}
         {/* 검색 중에는 찾은 수라 전체 캐릭터 수로 읽히지 않게 숨긴다. */}
         {data && !query && (
-          <span className="title-3 ml-2 text-font-2 tabular-nums">
+          <span className="title-3 text-font-2 tabular-nums">
             {formatWithCommas(data.page.totalElements)}
           </span>
         )}

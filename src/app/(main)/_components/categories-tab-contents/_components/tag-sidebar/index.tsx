@@ -149,8 +149,8 @@ const TagSidebar = ({
       </div>
 
       {/* 선택 태그 영역: 현재 선택된 태그를 모아 보여주고 개별/전체 해제가 가능합니다. */}
-      <section className="border-y border-main px-5 pb-8 pt-6">
-        <header className="mb-3 flex h-[21px] items-center justify-between">
+      <section className="flex flex-col gap-3 border-y border-main px-5 pb-8 pt-6">
+        <header className="flex h-[21px] items-center justify-between">
           <h2 className="title-6 text-font-2">{t("selectedTags")}</h2>
           <button
             type="button"

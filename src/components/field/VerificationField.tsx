@@ -120,27 +120,28 @@ const VerificationRow = ({
       </div>
 
       {active && (
-        <div className="flex items-center gap-3">
-          <div
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-darkest"
-            role="progressbar"
-            aria-label={t("field.remaining")}
-            aria-valuemin={0}
-            aria-valuemax={VALIDITY_DAYS}
-            aria-valuenow={daysLeft}
-          >
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
             <div
-              className={cn("h-full rounded-full transition-[width] duration-slow", BAR_CLASS[status])}
-              style={{ width: `${Math.max(remaining * 100, 4)}%` }}
-            />
+              className="h-1.5 flex-1 overflow-hidden rounded-full bg-darkest"
+              role="progressbar"
+              aria-label={t("field.remaining")}
+              aria-valuemin={0}
+              aria-valuemax={VALIDITY_DAYS}
+              aria-valuenow={daysLeft}
+            >
+              <div
+                className={cn("h-full rounded-full transition-[width] duration-slow", BAR_CLASS[status])}
+                style={{ width: `${Math.max(remaining * 100, 4)}%` }}
+              />
+            </div>
+            <span className={cn("body-8 shrink-0 font-semibold", status === "renewSoon" ? "text-warning" : "text-font-2")}>
+              {t("field.daysLeft", { days: daysLeft })}
+            </span>
           </div>
-          <span className={cn("body-8 shrink-0 font-semibold", status === "renewSoon" ? "text-warning" : "text-font-2")}>
-            {t("field.daysLeft", { days: daysLeft })}
-          </span>
+          {status === "renewSoon" && <p className="body-7 text-warning">{t("field.renewNotice")}</p>}
         </div>
       )}
-
-      {status === "renewSoon" && <p className="body-7 -mt-1 text-warning">{t("field.renewNotice")}</p>}
 
       {/* 휴대폰 번호는 본인 명의 번호로만 둔다. 바꾸려면 본인인증을 다시 하고, 그 번호로 바뀐다. */}
       {kind === "identity" && status !== "unverified" && (

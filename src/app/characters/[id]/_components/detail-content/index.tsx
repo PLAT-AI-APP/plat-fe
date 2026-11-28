@@ -283,7 +283,7 @@ const CharacterDetailContent = ({
           onStartChat={handleStartChat}
         />
 
-        <main className="flex min-w-0 flex-col">
+        <main className="flex min-w-0 flex-col gap-6">
           <div className="sticky top-(--header-height) z-[1] bg-dark">
             <DetailTabs
               commentsCount={commentsCount}
@@ -292,7 +292,7 @@ const CharacterDetailContent = ({
             />
           </div>
 
-          <div className="mt-6 flex flex-col gap-8">
+          <div className="flex flex-col gap-8">
             <section
               ref={settingsRef}
               id="character-detail-settings"

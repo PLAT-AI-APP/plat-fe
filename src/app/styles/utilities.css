@@ -51,11 +51,13 @@
  * 때문에 실제 카드 영역이 여백만큼 줄어든다. 1200px 를 기준으로 역산한 카드 폭
  * (S 186.67 / M 227.2)과 열 계약(CARD_COLUMNS_CLASS)이 그만큼 어긋나 6열이 5열로 떨어진다.
  * 그래서 여백을 max-width 위에 더해, content box 가 정확히 --content-max-width 가 되게 한다.
+ *
+ * 가운데 정렬은 align-self 로 하므로 부모는 flex-col 이어야 한다.
  */
 @utility content-shell {
   width: 100%;
   max-width: calc(var(--content-max-width) + 2 * var(--content-margin-x));
-  margin-inline: auto;
+  align-self: center;
   padding-inline: var(--content-margin-x);
 }
 

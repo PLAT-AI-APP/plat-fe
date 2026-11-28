@@ -27,11 +27,11 @@ const PageViewport = ({
         // 이 요소는 스크롤하지 않는다(문서가 스크롤한다, base.css 참고). 가로 넘침만 자른다.
         // overflow-x:hidden 이면 스크롤 컨테이너가 되어 안쪽 sticky 가 이 요소에 붙어 버리므로
         // 스크롤 컨테이너를 만들지 않는 clip 을 쓴다.
-        "relative min-w-0 w-full mx-auto",
+        "relative flex w-full min-w-0 flex-col",
         isHeaderHidden ? "min-h-0 overflow-hidden" : "overflow-x-clip",
         !isHomePath && !isChattingRoomPath && "content-x",
         // 화면 높이에 고정하는 화면: 배너 띠를 뺀 나머지 높이를 본문이 쓰고, 넘치면 안에서 스크롤한다.
-        isFixedHeight && "flex h-full min-h-0 flex-col overflow-hidden",
+        isFixedHeight && "h-full min-h-0 overflow-hidden",
       )}
     >
       {/*

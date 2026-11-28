@@ -277,51 +277,53 @@ const WithdrawalContents = () => {
           />
         </div>
 
-        {/* 캐릭터를 정해야 하는 탈퇴라면, 탈퇴 버튼이 왜 꺼져 있는지 남은 할 일을 하나씩 알린다. */}
-        {nextStep && (
-          <p
-            role="status"
-            className={cn(
-              "body-6 -mb-8 flex items-center justify-center gap-1.5 text-center",
-              blocker?.isError ? "text-danger" : "text-font-2",
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className={cn("size-1.5 shrink-0 rounded-full", blocker?.isError ? "bg-danger" : "bg-brand")}
-            />
-            {nextStep}
-          </p>
-        )}
-
-        <div className="flex w-full gap-4">
-          <button
-            type="button"
-            className="title-3 flex h-13 flex-1 items-center justify-center rounded-xl bg-card text-font-1 transition-colors hover:bg-card-hover"
-            onClick={() => router.back()}
-          >
-            {t("withdrawalPage.back")}
-          </button>
-
-          {/* 꺼진 버튼은 눌리지 않으므로 감싼 칸이 누름을 받아 남은 할 일로 안내한다. */}
-          <div
-            className="flex flex-1"
-            onClick={!canSubmit && !isPending ? handleBlockedSubmit : undefined}
-          >
-            <ActiveButton
-              type="button"
-              isActive={canSubmit}
-              text={
-                isPending
-                  ? t("withdrawalPage.submitPending")
-                  : t("withdrawalPage.submit")
-              }
-              onClick={openConfirmDialog}
+        <div className="flex w-full flex-col gap-4">
+          {/* 캐릭터를 정해야 하는 탈퇴라면, 탈퇴 버튼이 왜 꺼져 있는지 남은 할 일을 하나씩 알린다. */}
+          {nextStep && (
+            <p
+              role="status"
               className={cn(
-                "h-13 flex-1 rounded-xl",
-                !canSubmit && "text-font-disabled",
+                "body-6 flex items-center justify-center gap-1.5 text-center",
+                blocker?.isError ? "text-danger" : "text-font-2",
               )}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className={cn("size-1.5 shrink-0 rounded-full", blocker?.isError ? "bg-danger" : "bg-brand")}
+              />
+              {nextStep}
+            </p>
+          )}
+
+          <div className="flex w-full gap-4">
+            <button
+              type="button"
+              className="title-3 flex h-13 flex-1 items-center justify-center rounded-xl bg-card text-font-1 transition-colors hover:bg-card-hover"
+              onClick={() => router.back()}
+            >
+              {t("withdrawalPage.back")}
+            </button>
+
+            {/* 꺼진 버튼은 눌리지 않으므로 감싼 칸이 누름을 받아 남은 할 일로 안내한다. */}
+            <div
+              className="flex flex-1"
+              onClick={!canSubmit && !isPending ? handleBlockedSubmit : undefined}
+            >
+              <ActiveButton
+                type="button"
+                isActive={canSubmit}
+                text={
+                  isPending
+                    ? t("withdrawalPage.submitPending")
+                    : t("withdrawalPage.submit")
+                }
+                onClick={openConfirmDialog}
+                className={cn(
+                  "h-13 flex-1 rounded-xl",
+                  !canSubmit && "text-font-disabled",
+                )}
+              />
+            </div>
           </div>
         </div>
       </div>

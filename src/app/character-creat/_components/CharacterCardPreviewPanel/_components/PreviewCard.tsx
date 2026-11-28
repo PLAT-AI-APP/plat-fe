@@ -1,5 +1,5 @@
 import { ChatFill } from "@/icons";
-import { formatStatCount } from "@/lib/utils";
+import { cn, formatStatCount } from "@/lib/utils";
 import { useLocaleStore } from "@/store/useLocaleStore";
 import PreviewImage from "./PreviewImage";
 
@@ -26,7 +26,7 @@ const PreviewCard = ({
   const isSmall = size === "S";
 
   return (
-    <article className="flex flex-col items-start">
+    <article className={cn("flex flex-col items-start", isSmall && "gap-2")}>
       <div
         className={
           isSmall
@@ -40,7 +40,7 @@ const PreviewCard = ({
       <div
         className={
           isSmall
-            ? "mt-2 flex w-[187px] flex-col items-start gap-0.5"
+            ? "flex w-[187px] flex-col items-start gap-0.5"
             : "flex w-[227px] flex-col items-start gap-0.5 rounded-b-2xl bg-darkest px-4 py-5"
         }
       >

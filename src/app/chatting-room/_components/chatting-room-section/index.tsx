@@ -380,7 +380,7 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
         </div>
 
         {/* 메시지 목록이 px-4 를 쓰므로 입력창도 같은 여백을 써야 줄이 맞는다. */}
-        <div className="shrink-0 bg-dark px-4 py-4">
+        <div className="flex shrink-0 flex-col bg-dark px-4 py-4">
           {blockedReason ? (
             <p
               role="status"
@@ -393,7 +393,7 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
               {isHandoverPending && (
                 <p
                   role="status"
-                  className="body-7 mx-auto mb-3 flex w-fit max-w-full items-center gap-2 rounded-full border border-info/25 bg-info-bg py-1.5 pr-3.5 pl-3"
+                  className="body-7 mb-3 flex w-fit max-w-full self-center items-center gap-2 rounded-full border border-info/25 bg-info-bg py-1.5 pr-3.5 pl-3"
                 >
                   {/* 운영 심사가 진행 중이라는 살아 있는 표시 */}
                   <span aria-hidden="true" className="relative flex size-2 shrink-0">

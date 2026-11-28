@@ -156,7 +156,7 @@ const QnaWriteContents = ({ initialCategory, redemptionNo }: QnaWriteContentsPro
   };
 
   return (
-    <section className="mx-auto flex w-full max-w-155 flex-col gap-6 pt-5">
+    <section className="flex w-full max-w-155 self-center flex-col gap-6 pt-5">
       <CustomerServiceHeader />
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">

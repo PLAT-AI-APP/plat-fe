@@ -33,7 +33,7 @@ const StudioContents = ({ id }: StudioContentsProps) => {
   };
 
   return (
-    <section className="@container mx-auto w-full max-w-175 pt-6">
+    <section className="@container w-full max-w-175 self-center pt-6">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-3 rounded-3xl border border-main bg-darker p-5">

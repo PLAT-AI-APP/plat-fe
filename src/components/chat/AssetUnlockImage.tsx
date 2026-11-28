@@ -171,7 +171,7 @@ const AssetUnlockImage = ({
   const opened = phase === "open" || revealed;
 
   return (
-    <div className="mx-auto flex w-fit flex-col items-center gap-3">
+    <div className="flex w-fit flex-col self-center items-center gap-3">
       <div className="relative">
         <div className="relative overflow-hidden rounded-2xl">
           <m.div

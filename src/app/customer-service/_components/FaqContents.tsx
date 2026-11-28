@@ -27,7 +27,7 @@ const FaqContents = () => {
   );
 
   return (
-    <section className="mx-auto flex w-full max-w-155 flex-col gap-6 pt-5">
+    <section className="flex w-full max-w-155 self-center flex-col gap-6 pt-5">
       <CustomerServiceHeader />
 
       <div className="flex flex-wrap gap-2">

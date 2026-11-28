@@ -90,10 +90,10 @@ const CharacterChat = ({
         />
       )}
 
-      <div id="chat-bubble-container" className="body-4 min-w-0">
+      <div id="chat-bubble-container" className="body-4 flex min-w-0 flex-col gap-1.5">
         {/* 이름은 세계관 상세가 도착해야 채워진다. 비어 있어도 한 줄 높이를 잡아 두어, 나중에 채워질 때
             말풍선이 아래로 밀리지 않게 한다. */}
-        <span className="body-6 mb-1.5 block min-h-[1lh] text-font-1">
+        <span className="body-6 block min-h-[1lh] text-font-1">
           {CharacterName}
         </span>
         <div

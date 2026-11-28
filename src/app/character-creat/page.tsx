@@ -21,7 +21,7 @@ const CharacterCreatPage = async ({
   return (
     <section
       id="character-create-main"
-      className="mx-auto flex min-h-0 w-full max-w-(--content-max-width) min-w-0 flex-1 flex-col px-0 py-4"
+      className="flex min-h-0 w-full self-center max-w-(--content-max-width) min-w-0 flex-1 flex-col px-0 py-4"
     >
       <CharacterCreateForm universeId={universeId} reviewFocus={reviewFocus} />
     </section>

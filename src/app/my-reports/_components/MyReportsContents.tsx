@@ -50,7 +50,7 @@ const MyReportsContents = () => {
   const pinnedReport = !isFocusedInList ? focusedReport : undefined;
 
   return (
-    <section className="max-w-135 w-full mx-auto pt-5">
+    <section className="w-full max-w-135 self-center pt-5">
       <PageTitle messageKey="pageTitles.myReports" />
 
       <InfiniteQueryBoundary

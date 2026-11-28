@@ -82,14 +82,14 @@ const ProductListItem = ({
         aria-busy={disabled || undefined}
         onClick={() => onPurchase(product)}
         className={cn(
-          "relative w-full cursor-pointer rounded-2xl px-5 py-4 text-left transition-colors disabled:cursor-wait disabled:opacity-60",
+          "relative flex w-full cursor-pointer flex-col gap-3 rounded-2xl px-5 py-4 text-left transition-colors disabled:cursor-wait disabled:opacity-60",
           product.firstPurchaseOnly
             ? "first-charge-card"
             : "border border-main hover:bg-btn-hover",
         )}
       >
         {product.firstPurchaseOnly && (
-          <div className="mb-3 flex items-center justify-between">
+          <div className="flex items-center justify-between">
             <span className="first-charge-sheen inline-flex items-center gap-1 rounded-full bg-brand-opacity px-2.5 py-1 title-7 leading-none text-brand-dark">
               <Sparkle className="h-3 w-3" />
               {t("tokenCharge.badges.firstCharge")}
@@ -285,7 +285,7 @@ const TokenChargeContents = () => {
   };
 
   return (
-    <section className="mx-auto w-full max-w-160 pt-5">
+    <section className="w-full max-w-160 self-center pt-5">
       <PageTitle messageKey="tokenCharge.title" />
 
       {isLoggedIn && (

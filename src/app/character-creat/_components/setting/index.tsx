@@ -305,7 +305,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </div>
       </section>
 
-      <form>
+      <form className="flex flex-col gap-2">
         <section className="flex flex-col gap-2">
           <h3 className="title-3 text-font-1">
             {t("tagLabel", { count: tagList.length })}{" "}
@@ -324,7 +324,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
           </button>
         </section>
 
-        <div className="body-7 mt-2 flex items-center justify-between gap-3 text-font-2">
+        <div className="body-7 flex items-center justify-between gap-3 text-font-2">
           <span className="shrink-0">
             {t("selectedTagCount", { count: tagList.length })}
           </span>

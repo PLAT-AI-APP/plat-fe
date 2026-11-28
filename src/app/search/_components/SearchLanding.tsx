@@ -156,7 +156,7 @@ const SearchLanding = () => {
   };
 
   return (
-    <section className="@container mx-auto flex w-full max-w-(--content-max-width) flex-col gap-10 pt-5 pb-20">
+    <section className="@container flex w-full self-center max-w-(--content-max-width) flex-col gap-10 pt-5 pb-20">
       <PageTitle messageKey="pageTitles.search" />
 
       <SearchQueryBar

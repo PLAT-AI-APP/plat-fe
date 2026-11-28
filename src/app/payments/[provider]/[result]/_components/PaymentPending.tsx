@@ -325,7 +325,7 @@ const PaymentPending = ({ phase, actions }: PaymentPendingProps) => {
       </div>
 
       {/* 문구 */}
-      <div role="status" className="mt-2 flex flex-col items-center">
+      <div role="status" className="mt-2 flex flex-col items-center gap-3">
         <h2 className="heading-2 text-font-0">
           {t(config.title)}
           {working && <BouncingDots />}
@@ -334,7 +334,7 @@ const PaymentPending = ({ phase, actions }: PaymentPendingProps) => {
         <AnimatePresence mode="wait" initial={false}>
           <m.p
             key={phase}
-            className="body-4 mt-3 max-w-80 text-font-2 break-keep"
+            className="body-4 max-w-80 text-font-2 break-keep"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
