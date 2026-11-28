@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import type { RefObject } from "react";
 import { SearchBar } from "./SearchBar";
 import AdultToggle from "./AdultToggle";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import Profile from "./Profile";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -111,7 +112,7 @@ const Header = ({ handleFoldToggle, foldToggleRef }: HeaderProps) => {
           </div>
 
           {/* 19 토글. 목록에 성인 콘텐츠를 섞을지만 정한다. */}
-          <AdultToggle />
+          {ADULT_FEATURE_ENABLED && <AdultToggle />}
 
           {/* <LanguageSelector /> */}
 

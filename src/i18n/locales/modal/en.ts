@@ -238,6 +238,8 @@ const en: typeof ko = {
       backToApp: "Back to where you were",
     },
     gate: {
+      unavailableTitle: "This content isn't available",
+      unavailableDescription: "This content can't be viewed right now.",
       home: "Go home",
       title: "This is adult content",
       loginDescription: "Log in and complete age verification to view it.",

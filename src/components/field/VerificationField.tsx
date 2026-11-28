@@ -4,7 +4,11 @@ import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
 import dayjs from "@/lib/dayjs";
-import { getVerificationStatus, type VerificationStatus } from "@/lib/adultAccess";
+import {
+  ADULT_FEATURE_ENABLED,
+  getVerificationStatus,
+  type VerificationStatus,
+} from "@/lib/adultAccess";
 import { cn } from "@/lib/utils";
 import { useModalStore } from "@/store/useModalStore";
 import { useUserStore } from "@/store/useUserStore";
@@ -172,7 +176,7 @@ const VerificationField = () => {
 
   return (
     <section className="flex flex-col gap-2.5">
-      <h3 className="title-5 text-font-1">{t("title")}</h3>
+      <h3 className="title-5 text-font-1">{ADULT_FEATURE_ENABLED ? t("title") : t("identity")}</h3>
       <VerificationRow
         kind="identity"
         label={t("identity")}
@@ -180,13 +184,15 @@ const VerificationField = () => {
         verifiedUntil={user?.identityVerifiedUntil}
         phone={user?.identityVerifiedPhone}
       />
-      <VerificationRow
-        kind="adult"
-        label={t("adult")}
-        verifiedAt={user?.adultVerifiedAt}
-        verifiedUntil={user?.adultVerifiedUntil}
-        unverifiedHint={t("adultMinorNotice")}
-      />
+      {ADULT_FEATURE_ENABLED && (
+        <VerificationRow
+          kind="adult"
+          label={t("adult")}
+          verifiedAt={user?.adultVerifiedAt}
+          verifiedUntil={user?.adultVerifiedUntil}
+          unverifiedHint={t("adultMinorNotice")}
+        />
+      )}
     </section>
   );
 };

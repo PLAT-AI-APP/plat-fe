@@ -8,6 +8,7 @@ import { IDENTITY_VERIFICATION_NOT_FOUND } from "@/api/verification/types";
 import AdultEmblem from "@/components/adult/AdultEmblem";
 import Button from "@/components/ui/Button";
 import { toSafeReturnPath } from "@/lib/safePath";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import { useAuthStore } from "@/store/useAuthStore";
 
 /**
@@ -21,7 +22,7 @@ const IdentityVerificationCompleteContents = () => {
   const searchParams = useSearchParams();
   const verificationId = searchParams.get("identityVerificationId") ?? "";
   const isFailed = !verificationId || searchParams.get("code") !== null;
-  const isIdentityOnly = searchParams.get("purpose") === "identity";
+  const isIdentityOnly = !ADULT_FEATURE_ENABLED || searchParams.get("purpose") === "identity";
   const returnTo = toSafeReturnPath(searchParams.get("returnTo"));
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn && state.isAuthReady);
 

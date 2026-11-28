@@ -5,6 +5,7 @@ import AdultEmblem from "@/components/adult/AdultEmblem";
 import Button from "@/components/ui/Button";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { useAdultUnlock } from "@/hooks/data/useAdultUnlock";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -37,6 +38,27 @@ const AdultGate = ({ title, description, backHref = "/", backLabel, className }:
       ? t("toggleDescription")
       : t("verifyDescription");
   const actionLabel = !isLoggedIn ? t("login") : isVerified ? t("enableToggle") : t("verify");
+
+  // 성인 기능을 꺼 둔 동안엔 인증·토글을 권하지 않고 볼 수 없다는 안내와 돌아갈 버튼만 둔다.
+  if (!ADULT_FEATURE_ENABLED) {
+    return (
+      <section
+        className={cn(
+          "flex w-full flex-col items-center justify-center px-5 py-16 text-center",
+          className,
+        )}
+      >
+        <AdultEmblem size="md" mark="identity" badge="locked" />
+        <h2 className="heading-3 mt-4 text-font-0">{t("unavailableTitle")}</h2>
+        <p className="body-5 mt-2 max-w-90 text-font-2 break-keep">{t("unavailableDescription")}</p>
+        <div className="mt-8 flex w-full max-w-72 flex-col gap-2.5">
+          <ButtonLink href={backHref} variant="secondary" size="lg" fullWidth>
+            {backLabel ?? t("home")}
+          </ButtonLink>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
