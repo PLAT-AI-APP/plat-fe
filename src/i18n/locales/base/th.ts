@@ -368,12 +368,12 @@ const th: typeof ko = {
       representativeImageRequired: "กรุณาอัปโหลดรูปตัวแทน",
       characterProfileImageRequired: "กรุณาอัปโหลดรูปโปรไฟล์ตัวละคร",
       characterTitleRequired: "กรุณากรอกชื่อเรื่อง",
-      characterTitleMaxLength: "ชื่อเรื่องสามารถกรอกได้สูงสุด 20 ตัวอักษร",
+      characterTitleMaxLength: "ชื่อเรื่องสามารถกรอกได้สูงสุด 40 ตัวอักษร",
       characterNameRequired: "กรุณากรอกชื่อตัวละคร",
       characterNameMaxLength: "ชื่อตัวละครสามารถกรอกได้สูงสุด 20 ตัวอักษร",
       characterIntroduceRequired: "กรุณากรอกคำแนะนำตัวละคร",
       characterIntroduceMaxLength:
-        "แนะนำสั้น ๆ สามารถกรอกได้สูงสุด 20 ตัวอักษร",
+        "แนะนำสั้น ๆ สามารถกรอกได้สูงสุด 200 ตัวอักษร",
       characterDetailSettingRequired: "กรุณากรอกรายละเอียดตัวละคร",
       characterDetailSettingMaxLength:
         "รายละเอียดสามารถกรอกได้สูงสุด 2000 ตัวอักษร",

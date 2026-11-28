@@ -33,7 +33,7 @@ export const characterCreateSchema = z.object({
   title: z
     .string()
     .min(1, FIELD_ERROR_MESSAGES.characterTitleRequired)
-    .max(20, FIELD_ERROR_MESSAGES.characterTitleMaxLength),
+    .max(40, FIELD_ERROR_MESSAGES.characterTitleMaxLength),
   name: z
     .string()
     .min(1, FIELD_ERROR_MESSAGES.characterNameRequired)
@@ -41,7 +41,7 @@ export const characterCreateSchema = z.object({
   characterIntroduce: z
     .string()
     .min(1, FIELD_ERROR_MESSAGES.characterIntroduceRequired)
-    .max(20, FIELD_ERROR_MESSAGES.characterIntroduceMaxLength),
+    .max(200, FIELD_ERROR_MESSAGES.characterIntroduceMaxLength),
   // 프롤로그 소개는 긴 도입부 설명을 받을 수 있어 한 줄 소개와 별도 길이로 검증합니다.
   profileSituationDescription: z
     .string()

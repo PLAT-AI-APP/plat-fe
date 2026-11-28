@@ -234,6 +234,8 @@ const th: typeof ko = {
       backToApp: "กลับไปหน้าเดิม",
     },
     gate: {
+      unavailableTitle: "ไม่สามารถดูเนื้อหานี้ได้",
+      unavailableDescription: "ขณะนี้ยังไม่สามารถใช้งานเนื้อหานี้ได้",
       home: "ไปหน้าแรก",
       title: "เนื้อหาสำหรับผู้ใหญ่",
       loginDescription: "เข้าสู่ระบบและยืนยันอายุให้เสร็จเพื่อดูเนื้อหานี้",

@@ -17,7 +17,7 @@ import { useHashtagListQuery } from "@/api/hashtag/getHashtagList";
 import Button from "@/components/ui/Button";
 import { useAdultAccess, useAdultVerified } from "@/hooks/data/useAdultAccess";
 import { useAdultUnlock } from "@/hooks/data/useAdultUnlock";
-import { isVerificationValid } from "@/lib/adultAccess";
+import { ADULT_FEATURE_ENABLED, isVerificationValid } from "@/lib/adultAccess";
 import { showAppToast } from "@/lib/toast";
 import { useModalStore } from "@/store/useModalStore";
 import { useUserStore } from "@/store/useUserStore";
@@ -194,54 +194,56 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </button>
       </section>
 
-      <section className="flex flex-col gap-2">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="title-3 flex items-center gap-1.5 text-font-1">
-              {adultT("label")}
-              <AdultBadge />
-            </span>
-            <p className="body-7 text-font-2">{adultT("help")}</p>
-          </div>
-
-          <Switch
-            size="label"
-            tone="danger"
-            checked={isAdult}
-            label={adultT("label")}
-            disabled={isAdultToggleDisabled}
-            onChange={handleAdult}
-            themeIcon={false}
-            className="mt-1 disabled:cursor-not-allowed"
-            thumbContent={
-              <span aria-hidden="true" className="text-[11px] font-extrabold leading-none tracking-[-0.04em]">
-                19
+      {ADULT_FEATURE_ENABLED && (
+        <section className="flex flex-col gap-2">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="title-3 flex items-center gap-1.5 text-font-1">
+                {adultT("label")}
+                <AdultBadge />
               </span>
-            }
-          />
-        </div>
+              <p className="body-7 text-font-2">{adultT("help")}</p>
+            </div>
 
-        {/* 성인이던 세계관의 분류를 풀면 일반 목록에 바로 섞이지 않도록 검수 대기로 돌아간다. */}
-        {isEditMode && wasAdult && !isAdult && (
-          <p
-            role="note"
-            className="body-7 rounded-xl border border-main px-4 py-3 text-font-1"
-          >
-            {adultT("releaseNotice")}
-          </p>
-        )}
-
-        {!isAdultAccessible && (
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-darkest px-4 py-3">
-            <p className="body-7 text-font-2">
-              {isAdultVerified ? adultT("requiresToggle") : adultT("requiresVerification")}
-            </p>
-            <Button size="sm" variant="brandSoft" onClick={unlockAdult}>
-              {isAdultVerified ? adultT("enableToggle") : adultT("verify")}
-            </Button>
+            <Switch
+              size="label"
+              tone="danger"
+              checked={isAdult}
+              label={adultT("label")}
+              disabled={isAdultToggleDisabled}
+              onChange={handleAdult}
+              themeIcon={false}
+              className="mt-1 disabled:cursor-not-allowed"
+              thumbContent={
+                <span aria-hidden="true" className="text-[11px] font-extrabold leading-none tracking-[-0.04em]">
+                  19
+                </span>
+              }
+            />
           </div>
-        )}
-      </section>
+
+          {/* 성인이던 세계관의 분류를 풀면 일반 목록에 바로 섞이지 않도록 검수 대기로 돌아간다. */}
+          {isEditMode && wasAdult && !isAdult && (
+            <p
+              role="note"
+              className="body-7 rounded-xl border border-main px-4 py-3 text-font-1"
+            >
+              {adultT("releaseNotice")}
+            </p>
+          )}
+
+          {!isAdultAccessible && (
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-darkest px-4 py-3">
+              <p className="body-7 text-font-2">
+                {isAdultVerified ? adultT("requiresToggle") : adultT("requiresVerification")}
+              </p>
+              <Button size="sm" variant="brandSoft" onClick={unlockAdult}>
+                {isAdultVerified ? adultT("enableToggle") : adultT("verify")}
+              </Button>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">

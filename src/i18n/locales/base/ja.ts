@@ -369,11 +369,11 @@ const ja: typeof ko = {
       characterProfileImageRequired:
         "キャラクタープロフィール画像を登録してください",
       characterTitleRequired: "タイトルを入力してください",
-      characterTitleMaxLength: "タイトルは最大20文字まで入力できます",
+      characterTitleMaxLength: "タイトルは最大40文字まで入力できます",
       characterNameRequired: "キャラクター名を入力してください",
       characterNameMaxLength: "キャラクター名は最大20文字まで入力できます",
       characterIntroduceRequired: "キャラクター紹介を入力してください",
-      characterIntroduceMaxLength: "一言紹介は最大20文字まで入力できます",
+      characterIntroduceMaxLength: "一言紹介は最大200文字まで入力できます",
       characterDetailSettingRequired: "キャラクター詳細設定を入力してください",
       characterDetailSettingMaxLength: "詳細設定は最大2000文字まで入力できます",
       assetNameRequired: "アセット名を入力してください",

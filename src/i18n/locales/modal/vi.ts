@@ -239,6 +239,8 @@ const vi: typeof ko = {
       backToApp: "Quay lại trang trước",
     },
     gate: {
+      unavailableTitle: "Không thể xem nội dung này",
+      unavailableDescription: "Hiện tại bạn không thể xem nội dung này.",
       home: "Về trang chủ",
       title: "Đây là nội dung người lớn",
       loginDescription: "Đăng nhập và hoàn tất xác minh độ tuổi để xem.",
