@@ -29,6 +29,7 @@ const en: typeof ko = {
       submitEdit: "Save",
     },
     profileEdit: {
+      changeImage: "Change profile photo",
       title: "Edit profile",
       optionalInfoNotice:
         "Birth date and gender are optional. If entered, they're used for personalized content recommendations whether or not you've verified your identity, and are deleted as soon as you clear them.",

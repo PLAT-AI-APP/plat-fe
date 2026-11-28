@@ -516,13 +516,19 @@ const CreateHeader = ({
           onLeave={leaveToPublished}
         />
       )}
-      <h1 className="title-1 flex items-center gap-2 whitespace-nowrap">
-        <ArrowLineLeft
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
           onClick={() => handleSafeBack("/")}
-          className="h-6 w-6 cursor-pointer text-font-2"
-        />
-        {isEditMode ? t("headerTitleEdit") : t("headerTitle")}
-      </h1>
+          aria-label={t("back")}
+          className="flex size-6 items-center justify-center text-font-2"
+        >
+          <ArrowLineLeft className="h-6 w-6" />
+        </button>
+        <h1 className="title-1 whitespace-nowrap">
+          {isEditMode ? t("headerTitleEdit") : t("headerTitle")}
+        </h1>
+      </div>
 
       <div className="body-5 flex gap-4 whitespace-nowrap">
         {!isEditMode && (

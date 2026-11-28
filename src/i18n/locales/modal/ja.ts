@@ -29,6 +29,7 @@ const ja: typeof ko = {
       submitEdit: "保存する",
     },
     profileEdit: {
+      changeImage: "プロフィール写真を変更",
       title: "プロフィール修正",
       optionalInfoNotice:
         "生年月日・性別は任意項目です。入力すると本人認証の有無にかかわらずおすすめコンテンツに使われ、消すとすぐに削除されます。",

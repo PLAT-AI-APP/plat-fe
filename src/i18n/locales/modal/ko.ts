@@ -26,6 +26,7 @@ const ko = {
       submitEdit: "저장하기",
     },
     profileEdit: {
+      changeImage: "프로필 사진 바꾸기",
       title: "프로필 수정",
       optionalInfoNotice:
         "생년월일·성별은 선택 항목이에요. 입력하면 본인인증 여부와 관계없이 맞춤 콘텐츠 추천에 쓰이고, 지우면 바로 삭제돼요.",

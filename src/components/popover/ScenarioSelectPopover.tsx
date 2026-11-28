@@ -44,8 +44,7 @@ const ScenarioSelectPopover = ({
             <li key={scenario.scenarioId}>
               <button
                 type="button"
-                role="option"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={(e) => {
                   e.stopPropagation();
                   handleCurrentScenario(scenario);

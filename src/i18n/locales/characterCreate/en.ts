@@ -2,6 +2,7 @@ import type ko from "./ko";
 
 const en: typeof ko = {
   characterCreate: {
+    back: "Go back",
     pageTitle: "Create Character",
     headerTitle: "Create Character",
     headerTitleEdit: "Edit Character",
@@ -53,6 +54,7 @@ const en: typeof ko = {
         "Violent, hateful, or sexually explicit expressions and images may be permanently restricted under the policy.",
     },
     representativeImage: {
+      delete: "Delete cover image",
       label: "Representative image",
       guide:
         "Up to 5MB. Only jpg, png, and webp files with a 1:1.3 ratio are allowed.",
@@ -64,6 +66,8 @@ const en: typeof ko = {
       uploadFailed: "Failed to upload the image. Please try again.",
     },
     details: {
+      uploadProfileImage: "Upload character profile image",
+      deleteProfileImage: "Delete character profile image",
       profileImageLabel: "Character profile",
       profileImagePreviewAlt: "Character profile image preview",
       nameLabel: "Character name",
@@ -109,6 +113,7 @@ const en: typeof ko = {
       deleteButton: "Delete",
     },
     asset: {
+      uploadImage: "Upload asset image",
       header: "Assets ({count}/50)",
       guide: "Add situation-specific assets up to 5MB.",
       add: "Add image",
@@ -137,6 +142,7 @@ const en: typeof ko = {
       uploadFailed: "Failed to upload the asset image. Please try again.",
     },
     scenario: {
+      removeScenario: "Delete {name}",
       title: "Create scenario",
       guide: "You can create and manage up to 5 scenarios.",
       addLimitAlert: "You can add up to 5 scenarios.",

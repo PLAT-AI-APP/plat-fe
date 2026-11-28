@@ -2,6 +2,7 @@
 
 import { useHashtagListQuery } from "@/api/hashtag/getHashtagList";
 import { useAdultMode } from "@/hooks/data/useAdultAccess";
+import { useFocusTrap } from "@/hooks/dom/useFocusTrap";
 import { EmptyState, ErrorState } from "@/components/state";
 import {
   HASHTAG_CATEGORY_FOLDER_TITLE_KEYS,
@@ -12,7 +13,15 @@ import { showAppToast } from "@/lib/toast";
 import { SPRING_SOFT, TRANSITION } from "@/constants/motion";
 import { AnimatePresence, m } from "framer-motion";
 import { useTranslations } from "next-intl";
-import React, { Dispatch, SetStateAction, useMemo, useState } from "react";
+import React, {
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { TagFolder, TagOption, TagPill } from "./TagFolder";
 import ClearInputButton from "@/components/ui/ClearInputButton";
 
@@ -52,6 +61,18 @@ const TagSidebar = ({
   // 검색어는 사이드바 내부 UI 상태로 관리합니다.
   // 선택 태그는 CategoriesTabContents에서 내려받아 결과 영역과 같은 기준으로 공유합니다.
   const [query, setQuery] = useState("");
+  const drawerRef = useRef<HTMLElement>(null);
+  // 트랩은 onEscape 가 바뀌면 다시 걸리며 돌아갈 자리를 잃으므로 참조를 고정한다.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  const handleEscape = useCallback(() => onCloseRef.current?.(), []);
+  useFocusTrap({
+    containerRef: drawerRef,
+    enabled: isOverlay && isOpen,
+    onEscape: handleEscape,
+  });
   const tagFolders = useMemo(() => {
     const apiTags = (hashtagList?.tags ?? []).filter(
       (tag) => adultMode || !tag.isAdult,
@@ -221,6 +242,10 @@ const TagSidebar = ({
               aria-hidden
             />
             <m.aside
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("selectedTags")}
               initial={{ x: 300 }}
               animate={{ x: 0 }}
               exit={{ x: 300 }}

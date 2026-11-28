@@ -275,7 +275,9 @@ const TierSlider = ({
             disabled={disabled}
             onClick={() => go(viewIndex + dir)}
             className={cn(
-              "absolute top-1/2 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-main bg-dark text-font-1 shadow-popover transition-opacity sm:flex",
+              "absolute top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-main bg-dark text-font-1 shadow-popover transition-opacity",
+              // 좁은 화면은 밀어서 넘기므로 숨기되, 키보드로 옮겨 오면 보인다.
+              "max-sm:pointer-events-none max-sm:opacity-0 max-sm:focus-visible:opacity-100",
               dir < 0 ? "left-0" : "right-0",
               disabled && "pointer-events-none opacity-0",
             )}

@@ -305,26 +305,38 @@ const SmartInput = forwardRef<
           )}
 
           {isModal && (
-            <div
-              ref={ref as React.Ref<HTMLDivElement>}
-              onClick={toggleIsOpen}
-              style={{ paddingLeft: `${paddingLeft}px` }}
-              className={cn(
-                "relative flex cursor-pointer items-center justify-between rounded-xl border bg-darkest px-4 py-3 body-5",
-                hasError ? "border-font-accents" : "border-main",
-                inputBoxClassName,
-              )}
-            >
-              <span className={cn(!value && "text-font-disabled")}>
-                {value || translateText(placeholder)}
-              </span>
-              {modalActionLabel ? (
-                <span className="body-7 shrink-0 rounded bg-card px-3 py-1 text-font-2">
-                  {translateText(modalActionLabel)}
+            // 팝오버는 버튼 안에 둘 수 없어(버튼 중첩) 형제로 두고, 이 상자를 기준 자리로 삼는다.
+            <div className="relative">
+              <button
+                type="button"
+                ref={ref as unknown as React.Ref<HTMLButtonElement>}
+                onClick={toggleIsOpen}
+                aria-label={[
+                  label && translateText(label),
+                  value || translateText(placeholder),
+                  modalActionLabel && translateText(modalActionLabel),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+                aria-expanded={modalComponents ? Boolean(isOpen) : undefined}
+                style={{ paddingLeft: `${paddingLeft}px` }}
+                className={cn(
+                  "flex w-full cursor-pointer items-center justify-between rounded-xl border bg-darkest px-4 py-3 text-left body-5",
+                  hasError ? "border-font-accents" : "border-main",
+                  inputBoxClassName,
+                )}
+              >
+                <span className={cn(!value && "text-font-disabled")}>
+                  {value || translateText(placeholder)}
                 </span>
-              ) : (
-                renderRightIcon()
-              )}
+                {modalActionLabel ? (
+                  <span className="body-7 shrink-0 rounded bg-card px-3 py-1 text-font-2">
+                    {translateText(modalActionLabel)}
+                  </span>
+                ) : (
+                  renderRightIcon()
+                )}
+              </button>
               {isOpen && modalComponents}
             </div>
           )}

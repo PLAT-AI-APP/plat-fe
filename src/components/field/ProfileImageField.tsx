@@ -116,30 +116,34 @@ const ProfileImageField = ({ name = "profileImg" }: ProfileImageFieldProps) => {
 
   return (
     <>
-      <div id="profile-image-section" className="relative size-fit self-center">
-        <input
-          id="profile-image-select"
-          onChange={handleImageChange}
-          className="hidden"
-          accept=".jpg,.jpeg,.png,.webp"
-          type="file"
+      <input
+        id="profile-image-select"
+        onChange={handleImageChange}
+        className="hidden"
+        accept=".jpg,.jpeg,.png,.webp"
+        type="file"
+      />
+      <button
+        type="button"
+        id="profile-image-section"
+        aria-label={t("modalUi.profileEdit.changeImage")}
+        onClick={() => document.getElementById("profile-image-select")?.click()}
+        className="relative size-fit cursor-pointer self-center rounded-full"
+      >
+        <ResourceImage
+          src={(profileImg as string) || "/p1.png"}
+          alt={t("profilePopover.profileImageAlt")}
+          width={80}
+          height={80}
+          className={cn(
+            "avatar-img w-20 h-20",
+            reviewTone && REVIEW_RING_CLASS[reviewTone],
+          )}
         />
-        <label htmlFor="profile-image-select" className="cursor-pointer">
-          <ResourceImage
-            src={(profileImg as string) || "/p1.png"}
-            alt={t("profilePopover.profileImageAlt")}
-            width={80}
-            height={80}
-            className={cn(
-              "avatar-img w-20 h-20",
-              reviewTone && REVIEW_RING_CLASS[reviewTone],
-            )}
-          />
-          <span className="absolute bottom-0 right-0 bg-main flex items-center justify-center w-7.5 h-7.5 rounded-full">
-            <CameraFill className="w-4.5 h-4.5" />
-          </span>
-        </label>
-      </div>
+        <span className="absolute bottom-0 right-0 bg-main flex items-center justify-center w-7.5 h-7.5 rounded-full">
+          <CameraFill className="w-4.5 h-4.5" />
+        </span>
+      </button>
       {renderReviewNotice()}
     </>
   );

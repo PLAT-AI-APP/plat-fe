@@ -73,11 +73,14 @@ const ProfileEditForm = ({ onClose }: ProfileEditModalProps) => {
     >
       <header className="flex items-center justify-between pb-8">
         <h2 className="title-1">{t("title")}</h2>
-        <Close
+        <button
+          type="button"
           onClick={onClose}
           aria-label={commonT("close")}
-          className="h-5 w-5 cursor-pointer"
-        />
+          className="flex size-5 items-center justify-center"
+        >
+          <Close className="h-5 w-5" />
+        </button>
       </header>
 
       {/* 스크롤은 배경 모달(ModalLayout)이 이미 처리합니다 — 여기서 또 걸면 이중 스크롤이 생깁니다. */}

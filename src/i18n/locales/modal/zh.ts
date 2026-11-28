@@ -28,6 +28,7 @@ const zh: typeof ko = {
       submitEdit: "保存",
     },
     profileEdit: {
+      changeImage: "更换头像",
       title: "编辑个人资料",
       optionalInfoNotice:
         "出生日期和性别为选填项。填写后无论是否完成身份验证都会用于个性化内容推荐，清空后立即删除。",

@@ -2,6 +2,7 @@ import type ko from "./ko";
 
 const zh: typeof ko = {
   characterCreate: {
+    back: "返回",
     pageTitle: "创建角色",
     headerTitle: "创建角色",
     headerTitleEdit: "编辑角色",
@@ -52,6 +53,7 @@ const zh: typeof ko = {
         "暴力、仇恨、性描写等表达及图片可能会根据规定受到永久限制。",
     },
     representativeImage: {
+      delete: "删除代表图片",
       label: "代表图片",
       guide: "最大 5MB，仅支持 1:1.3 比例的 jpg、png、webp 文件。",
       previewAlt: "代表图片预览",
@@ -62,6 +64,8 @@ const zh: typeof ko = {
       uploadFailed: "图片上传失败。请重试。",
     },
     details: {
+      uploadProfileImage: "上传角色头像",
+      deleteProfileImage: "删除角色头像",
       profileImageLabel: "角色资料",
       profileImagePreviewAlt: "角色资料图片预览",
       nameLabel: "角色名称",
@@ -104,6 +108,7 @@ const zh: typeof ko = {
       deleteButton: "删除",
     },
     asset: {
+      uploadImage: "上传素材图片",
       header: "素材注册 ({count}/50)",
       guide: "添加最大 5MB、符合场景的素材。",
       add: "添加图片",
@@ -130,6 +135,7 @@ const zh: typeof ko = {
       uploadFailed: "素材图片上传失败。请重试。",
     },
     scenario: {
+      removeScenario: "删除{name}",
       title: "场景制作",
       guide: "场景最多可创建并管理 5 个。",
       addLimitAlert: "最多可添加 5 个场景。",

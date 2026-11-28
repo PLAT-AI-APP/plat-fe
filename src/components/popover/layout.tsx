@@ -1,10 +1,17 @@
 "use client";
 
 import { m } from "framer-motion";
-import { useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { TRANSITION_FAST, popVariants } from "@/constants/motion";
 import { useClickAway } from "@/hooks/dom/useClickAway";
+import { useFocusTrap } from "@/hooks/dom/useFocusTrap";
 import { cn } from "@/lib/utils";
 
 interface PopoverLayoutProps {
@@ -45,6 +52,20 @@ export const PopoverLayout = ({
   // 팝오버와 트리거 바깥을 누를 때만 닫아 내부 버튼 클릭은 안전하게 유지합니다.
   useClickAway(popoverRef, onClose, triggerRef);
 
+  // 트랩은 onEscape 가 바뀌면 다시 걸리며 돌아갈 자리를 잃으므로 참조를 고정한다.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  const handleEscape = useCallback(() => onCloseRef.current(), []);
+
+  // 포털로 그리면 DOM 순서가 트리거와 떨어져 Tab 으로 들어올 수 없다. 열리면 안으로 옮기고 닫히면 트리거로 돌려준다.
+  useFocusTrap({
+    containerRef: popoverRef,
+    enabled: matchTriggerWidth && triggerRect !== null,
+    onEscape: handleEscape,
+  });
+
   // 페인트 전에 위치를 구해야 트리거 자리에서 한 프레임 어긋나 보이지 않습니다.
   useLayoutEffect(() => {
     if (!matchTriggerWidth || !triggerRef.current) return;
@@ -70,6 +91,8 @@ export const PopoverLayout = ({
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         event.stopPropagation();
+        // 포커스를 쥔 항목이 사라지면 body 로 떨어지므로 열었던 자리로 돌려놓는다.
+        triggerRef.current?.focus();
         onClose();
       }}
       style={

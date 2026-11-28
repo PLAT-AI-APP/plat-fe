@@ -2,6 +2,7 @@ import type ko from "./ko";
 
 const ja: typeof ko = {
   characterCreate: {
+    back: "戻る",
     pageTitle: "キャラクター作成",
     headerTitle: "キャラクター作成",
     headerTitleEdit: "キャラクター編集",
@@ -53,6 +54,7 @@ const ja: typeof ko = {
         "暴力、嫌悪、性的描写などの表現および画像は、規定により永久的に制限される場合があります。",
     },
     representativeImage: {
+      delete: "代表画像を削除",
       label: "代表画像",
       guide: "最大5MB、1:1.3比率のjpg、png、webpファイルのみ使用できます。",
       previewAlt: "代表画像プレビュー",
@@ -64,6 +66,8 @@ const ja: typeof ko = {
         "画像のアップロードに失敗しました。もう一度お試しください。",
     },
     details: {
+      uploadProfileImage: "キャラクターのプロフィール画像をアップロード",
+      deleteProfileImage: "キャラクターのプロフィール画像を削除",
       profileImageLabel: "キャラクタープロフィール",
       profileImagePreviewAlt: "キャラクタープロフィール画像プレビュー",
       nameLabel: "キャラクター名",
@@ -109,6 +113,7 @@ const ja: typeof ko = {
       deleteButton: "削除する",
     },
     asset: {
+      uploadImage: "アセット画像をアップロード",
       header: "アセット登録 ({count}/50)",
       guide: "最大5MBの状況に合うアセットを追加してみましょう。",
       add: "画像を追加",
@@ -138,6 +143,7 @@ const ja: typeof ko = {
         "アセット画像のアップロードに失敗しました。もう一度お試しください。",
     },
     scenario: {
+      removeScenario: "{name}を削除",
       title: "シナリオ制作",
       guide: "シナリオは最大5個まで作成・管理できます。",
       addLimitAlert: "最大 5 個まで追加できます。",

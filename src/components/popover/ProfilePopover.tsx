@@ -308,22 +308,25 @@ const ProfilePopover = ({ onClose, triggerRef }: ProfilePopoverProps) => {
                     >
                       <ul className="flex flex-col gap-1 p-2.5">
                         {tendencyArray.map(({ color, name, value }) => (
-                          <li
-                            key={value}
-                            onClick={() => handleCurrentTendency(value)}
-                            className="body-6 flex cursor-pointer justify-between rounded-xl px-2.5 py-2 transition-colors duration-200 ease-in-out hover:bg-btn-hover"
-                          >
-                            <div className="flex items-center gap-2">
-                              <div
-                                className="size-2.5 rounded-full"
-                                style={{ backgroundColor: color }}
-                              />
-                              {name}
-                            </div>
+                          <li key={value}>
+                            <button
+                              type="button"
+                              aria-pressed={currentTendency === value}
+                              onClick={() => handleCurrentTendency(value)}
+                              className="body-6 flex w-full cursor-pointer justify-between rounded-xl px-2.5 py-2 text-left transition-colors duration-200 ease-in-out hover:bg-btn-hover"
+                            >
+                              <span className="flex items-center gap-2">
+                                <span
+                                  className="size-2.5 rounded-full"
+                                  style={{ backgroundColor: color }}
+                                />
+                                {name}
+                              </span>
 
-                            {currentTendency === value && (
-                              <Check className="size-[18px] text-brand" />
-                            )}
+                              {currentTendency === value && (
+                                <Check className="size-[18px] text-brand" />
+                              )}
+                            </button>
                           </li>
                         ))}
                       </ul>

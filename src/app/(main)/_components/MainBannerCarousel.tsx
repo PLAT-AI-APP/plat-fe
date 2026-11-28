@@ -330,6 +330,15 @@ export function MainBannerCarousel() {
       )}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onFocus={(event) => {
+        // 마우스로 눌러 생긴 포커스는 빼야, 누른 뒤 마우스를 치우면 다시 넘어간다.
+        if (event.target.matches(":focus-visible")) setIsPaused(true);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}

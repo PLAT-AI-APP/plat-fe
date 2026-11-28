@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 import SmartInput from "@/components/smart-input";
@@ -58,9 +58,7 @@ const Scenario = ({
     });
   };
 
-  const removeScenario = (e: React.MouseEvent, index: number) => {
-    e.stopPropagation();
-
+  const removeScenario = (index: number) => {
     if (fields.length <= 1) {
       showAppToast("warning", t("minRequiredAlert"));
       return;
@@ -72,10 +70,20 @@ const Scenario = ({
       setActiveScenarioIndex(activeScenarioIndex - 1);
     }
 
+    shouldFocusSelectedRef.current = true;
     remove(index);
   };
 
   const scrollRef = useRef<HTMLUListElement>(null);
+  // 지우면 누른 버튼이 사라져 포커스가 body 로 떨어진다. 대신 새로 선택된 칩으로 옮긴다.
+  const shouldFocusSelectedRef = useRef(false);
+  useEffect(() => {
+    if (!shouldFocusSelectedRef.current) return;
+    shouldFocusSelectedRef.current = false;
+    scrollRef.current
+      ?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+      ?.focus();
+  }, [fields.length]);
   const [isDrag, setIsDrag] = useState(false);
   const [startX, setStartX] = useState(0);
 
@@ -115,28 +123,45 @@ const Scenario = ({
             isDrag ? "cursor-grabbing" : "cursor-grab",
           )}
         >
-          {fields.map(({ id }, i) => (
-            <li
-              key={id}
-              onClick={() => !isDrag && selectScenario(i)}
-              className={cn(
-                "body-5 flex h-8 shrink-0 items-center rounded-full bg-card px-3 text-font-2",
-                activeScenarioIndex === i
-                  ? "bg-brand/10 text-brand-dark"
-                  : "hover:bg-card-hover",
-              )}
-            >
-              <div className="flex items-center gap-1">
-                {scenarios[i]?.name || t("fallbackName", { index: i + 1 })}
-                {activeScenarioIndex === i && (
-                  <Close
-                    onClick={(e) => removeScenario(e, i)}
-                    className="h-3 w-3 text-brand-dark"
-                  />
+          {fields.map(({ id }, i) => {
+            const isSelected = activeScenarioIndex === i;
+            const name =
+              scenarios[i]?.name || t("fallbackName", { index: i + 1 });
+
+            return (
+              <li
+                key={id}
+                className={cn(
+                  "body-5 flex h-8 shrink-0 items-center rounded-full bg-card text-font-2",
+                  isSelected
+                    ? "bg-brand/10 text-brand-dark"
+                    : "hover:bg-card-hover",
                 )}
-              </div>
-            </li>
-          ))}
+              >
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => !isDrag && selectScenario(i)}
+                  className={cn(
+                    "focus-ring-inset flex h-full cursor-pointer items-center rounded-full pl-3",
+                    isSelected ? "pr-1" : "pr-3",
+                  )}
+                >
+                  {name}
+                </button>
+                {isSelected && (
+                  <button
+                    type="button"
+                    aria-label={t("removeScenario", { name })}
+                    onClick={() => removeScenario(i)}
+                    className="focus-ring-inset flex h-full cursor-pointer items-center rounded-full pr-3"
+                  >
+                    <Close className="h-3 w-3 text-brand-dark" />
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <button
           type="button"

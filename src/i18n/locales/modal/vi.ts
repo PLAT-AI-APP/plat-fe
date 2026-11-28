@@ -30,6 +30,7 @@ const vi: typeof ko = {
       submitEdit: "Lưu",
     },
     profileEdit: {
+      changeImage: "Đổi ảnh hồ sơ",
       title: "Chỉnh sửa hồ sơ",
       optionalInfoNotice:
         "Ngày sinh và giới tính là mục tùy chọn. Nếu nhập, chúng được dùng để gợi ý nội dung phù hợp dù bạn đã xác minh danh tính hay chưa, và bị xóa ngay khi bạn xóa đi.",
