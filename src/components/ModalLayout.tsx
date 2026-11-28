@@ -11,8 +11,14 @@ import {
 import { createPortal } from "react-dom";
 import { useClickAway } from "@/hooks/dom/useClickAway";
 import { useFocusTrap } from "@/hooks/dom/useFocusTrap";
+import { useBottomSheetDrag } from "@/hooks/dom/useBottomSheetDrag";
+import { useMediaQuery } from "@/hooks/dom/useMediaQuery";
 import { cn } from "@/lib/utils";
-import { TRANSITION_FAST, popVariants } from "@/constants/motion";
+import {
+  TRANSITION_FAST,
+  TRANSITION_SLOW,
+  popVariants,
+} from "@/constants/motion";
 
 /*
  * 여러 ModalLayout이 스택으로 동시에 떠 있을 때(ModalManager) esc 한 번에
@@ -76,6 +82,16 @@ const modalContentMotion = popVariants;
 
 const modalTransition = TRANSITION_FAST;
 
+/** 좁은 화면의 바텀시트. 아래에서 올라오고 아래로 내려간다. */
+const sheetMotion = {
+  initial: { y: "100%" },
+  animate: { y: 0 },
+  exit: { y: "100%" },
+};
+
+/** tailwind 의 max-sm 과 같은 경계 */
+const SHEET_MEDIA_QUERY = "(max-width: 639.98px)";
+
 export const ModalLayout = ({
   children,
   onClose,
@@ -90,6 +106,10 @@ export const ModalLayout = ({
   const stackIndex =
     stackIndexProp ?? (hasBackground ? (contextStackIndex ?? 0) : 0);
   const modalRef = useRef<HTMLDivElement>(null);
+  const sheetHandleRef = useRef<HTMLDivElement>(null);
+  const isNarrow = useMediaQuery(SHEET_MEDIA_QUERY);
+  // 배경 없는 팝오버는 좁은 화면에서도 여는 버튼 옆에 뜬다.
+  const isSheet = hasBackground && isNarrow;
   const overlayZIndex = 100 + stackIndex * 2;
   const modalZIndex = overlayZIndex + 1;
 
@@ -114,14 +134,14 @@ export const ModalLayout = ({
    * 호출부가 자기 max-w/max-h 를 주면 cn(tailwind-merge)이 그쪽을 살린다.
    * 고정 h-[...] 를 준 모달도 max-height 가 상한으로 작동해 함께 해결된다.
    * dvh 를 쓰는 이유는 모바일 주소창이 접혔다 펴질 때 vh 가 따라오지 않아서다.
-   * 모바일 폭(sm 미만)에서는 위 계약 대신 화면 전체를 채운다(아래 max-sm:*).
+   * 모바일 폭(sm 미만)에서는 가운데에 뜨는 대신 아래에 붙는 바텀시트가 된다(아래 max-sm:*).
    */
   const modalPositionClass = hasBackground
     ? cn(
         "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-h-[90dvh] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain",
-        // 모바일 폭에서는 떠 있는 카드 대신 화면 전체를 쓴다. 좁은 화면에서 모서리 여백과 둥근 테두리는
-        // 쓸 수 있는 폭만 줄인다. 호출부가 준 w-/h-/max-* 보다 뒤에 와서 이기도록 변형 접두사를 쓴다.
-        "max-sm:inset-0 max-sm:translate-x-0 max-sm:translate-y-0 max-sm:h-dvh max-sm:max-h-dvh max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:border-0",
+        // 모바일 폭에서는 아래에 붙여 폭을 다 쓰고 높이는 내용만큼만 쓴다. 위를 남겨 두어야 손가락으로 올려 펼칠 수 있다.
+        // 호출부가 준 위치·w-/max-* 보다 뒤에 와서 이기도록 변형 접두사를 쓴다. 높이를 정한 모달은 max-h 안에서 따른다.
+        "max-sm:top-auto max-sm:right-0 max-sm:bottom-0 max-sm:left-0 max-sm:translate-x-0 max-sm:translate-y-0 max-sm:w-full max-sm:max-w-none max-sm:max-h-[85dvh] max-sm:rounded-t-3xl max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0",
       )
     : "absolute right-0 top-full translate-y-2.5";
 
@@ -133,6 +153,13 @@ export const ModalLayout = ({
   useFocusTrap({
     containerRef: modalRef,
     enabled: isClient && hasBackground,
+  });
+
+  useBottomSheetDrag({
+    sheetRef: modalRef,
+    handleRef: sheetHandleRef,
+    enabled: isClient && isSheet,
+    onClose,
   });
 
   useEffect(() => {
@@ -180,8 +207,8 @@ export const ModalLayout = ({
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        {...modalContentMotion}
-        transition={modalTransition}
+        {...(isSheet ? sheetMotion : modalContentMotion)}
+        transition={isSheet ? TRANSITION_SLOW : modalTransition}
         style={{ zIndex: modalZIndex }}
         onClick={(event) => event.stopPropagation()}
         onMouseDown={(event) => event.stopPropagation()}
@@ -196,6 +223,21 @@ export const ModalLayout = ({
           className,
         )}
       >
+        {isSheet && (
+          // 높이 0 인 sticky 라 안의 배치를 밀지 않고, 시트를 스크롤해도 맨 위에 남는다.
+          <div
+            aria-hidden="true"
+            className="sticky top-0 z-20 h-0 w-full shrink-0 self-stretch bg-inherit"
+          >
+            <div
+              ref={sheetHandleRef}
+              data-sheet-handle=""
+              className="absolute inset-x-0 top-[calc(-1*var(--sheet-padding-top,0px))] flex h-5 cursor-grab touch-none items-center justify-center bg-inherit active:cursor-grabbing"
+            >
+              <span className="h-1 w-10 rounded-full bg-font-disabled/60" />
+            </div>
+          </div>
+        )}
         {children}
       </m.div>
     </>

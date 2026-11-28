@@ -202,7 +202,7 @@ const LoginModal = ({ onClose, triggerRef }: LoginModalProps) => {
           >
             {t("auth.login.title")}
           </h2>
-          {/* 모바일에서는 창이 화면을 다 덮어 바깥을 눌러 닫을 수 없다. */}
+          {/* 좁은 화면에서도 끌어 내리지 않고 바로 닫을 수 있게 둔다. */}
           <IconButton
             size="xs"
             onClick={onClose}

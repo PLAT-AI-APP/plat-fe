@@ -569,8 +569,8 @@ const CharacterCreateForm = ({
                 onClose={() => setIsPreviewOpen(false)}
                 className="flex h-[80dvh] w-full max-w-[693px] flex-col"
               >
-                {/* 모바일에서는 창이 화면을 다 덮어 바깥을 눌러 닫을 수 없다. */}
-                <div className="flex shrink-0 justify-end px-3 pt-3 pb-1">
+                {/* 좁은 화면의 바텀시트에서는 위 20px 를 손잡이가 쓴다. */}
+                <div className="flex shrink-0 justify-end px-3 pt-3 pb-1 max-sm:pt-6">
                   <IconButton
                     size="md"
                     aria-label={rootT("modalUi.common.close")}

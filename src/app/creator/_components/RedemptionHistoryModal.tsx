@@ -377,7 +377,7 @@ const RedemptionHistoryModal = ({ onClose }: RedemptionHistoryModalProps) => {
       onClose={onClose}
       className="flex h-[min(80dvh,640px)] w-[calc(100%-32px)] max-w-110 flex-col overflow-hidden p-0"
     >
-      <header className="flex items-center justify-between gap-2 border-b border-main px-5 py-4">
+      <header className="flex items-center justify-between gap-2 border-b border-main px-5 py-4 max-sm:pt-6">
         <div className="flex items-center gap-1">
           {selected && (
             <IconButton
