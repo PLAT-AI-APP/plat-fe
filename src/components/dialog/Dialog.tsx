@@ -37,6 +37,7 @@ const Dialog = ({
   return (
     <ModalLayout
       hasBackground
+      isAlwaysCentered
       onClose={onClose}
       className="w-[385px] max-w-[calc(100vw-40px)] overflow-hidden rounded-3xl bg-dark px-6 pb-6 pt-8"
     >
