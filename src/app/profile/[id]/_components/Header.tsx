@@ -24,6 +24,7 @@ import { cn, formatWithCommas } from "@/lib/utils";
 import { useModalStore } from "@/store/useModalStore";
 import { usePreloadModalsWhenIdle } from "@/hooks/common/usePreloadModalsWhenIdle";
 import { useUserStore } from "@/store/useUserStore";
+import { resolveApiImageUrl } from "@/lib/file";
 
 interface HeaderProps {
   userId: string;
@@ -118,6 +119,11 @@ const Header = ({ userId, profile }: HeaderProps) => {
   const fadeInClassName = useFadeInAfterLoading(isProfileLoading);
   const nickname = profile?.nickname || t("profile.defaultName");
   const bio = profile?.bio ?? "";
+  // 공개 프로필은 검수 중인 사진을 본인에게도 숨긴다. 내 프로필은 방금 바꾼 사진이 바로 보이게
+  // 내 정보(/users/me)의 사진을 쓴다. 다른 사람에게는 승인 전까지 기본 이미지다.
+  const profileImageUrl = isOwnProfile
+    ? resolveApiImageUrl(user?.profileImage)
+    : profile?.profileImageUrl;
   const chatCount = 0;
 
   // 서버가 알려 준 실제 팔로우 여부. 비로그인이면 묻지 않으므로 "팔로우 안 함"으로 본다.
@@ -201,7 +207,7 @@ const Header = ({ userId, profile }: HeaderProps) => {
                   </span>
                 )}
                 <ResourceImage
-                  src={profile.profileImageUrl || "/p1.png"}
+                  src={profileImageUrl || "/p1.png"}
                   alt={t("profilePopover.profileImageAlt")}
                   width={68}
                   height={68}
