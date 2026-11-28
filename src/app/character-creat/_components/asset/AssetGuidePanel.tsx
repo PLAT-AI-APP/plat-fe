@@ -29,12 +29,10 @@ const AssetGuidePanel = () => {
       </header>
 
       <div className="flex items-center gap-4">
-        <div className="flex h-[90px] w-[132px] shrink-0 items-center justify-center rounded-xl bg-card">
-          <div className="flex size-full items-center justify-center gap-2">
-            <span className="size-1.5 rounded-full bg-font-2" />
-            <span className="size-1.5 rounded-full bg-font-2" />
-            <span className="size-1.5 rounded-full bg-font-2" />
-          </div>
+        <div className="flex h-[90px] w-[132px] shrink-0 items-center justify-center gap-2 rounded-xl bg-card">
+          <span className="size-1.5 rounded-full bg-font-2" />
+          <span className="size-1.5 rounded-full bg-font-2" />
+          <span className="size-1.5 rounded-full bg-font-2" />
         </div>
 
         <div className="flex min-w-0 flex-col gap-2">

@@ -41,27 +41,30 @@ const AddLanguageModal = ({ onClose }: AddLanguageModalProps) => {
           const isSelected = selectedCodes.includes(code);
 
           return (
-            <li
-              key={code}
-              onClick={() => toggleLanguage(code)}
-              className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-lg p-2",
-                !isSelected && "hover:bg-btn-hover",
-              )}
-            >
-              <div
+            <li key={code}>
+              <button
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => toggleLanguage(code)}
                 className={cn(
-                  "flex h-5 w-5 items-center justify-center rounded border border-font-disabled",
-                  isSelected && "bg-font-1",
+                  "flex w-full cursor-pointer items-center gap-3 rounded-lg p-2 text-left",
+                  !isSelected && "hover:bg-btn-hover",
                 )}
               >
-                <Check className="h-3.5 w-3.5 text-font-disabled" />
-              </div>
+                <span
+                  className={cn(
+                    "flex h-5 w-5 items-center justify-center rounded border border-font-disabled",
+                    isSelected && "bg-font-1",
+                  )}
+                >
+                  <Check className="h-3.5 w-3.5 text-font-disabled" />
+                </span>
 
-              <div className="flex min-w-0 flex-1 items-center gap-1">
-                <span className="body-5 whitespace-nowrap">{name}</span>
-                <span className="body-7 text-font-2">{eng}</span>
-              </div>
+                <span className="flex min-w-0 flex-1 items-center gap-1">
+                  <span className="body-5 whitespace-nowrap">{name}</span>
+                  <span className="body-7 text-font-2">{eng}</span>
+                </span>
+              </button>
             </li>
           );
         })}

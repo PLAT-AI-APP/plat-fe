@@ -232,14 +232,14 @@ export default function ProfileContent({ id }: { id: string }) {
   // 헤더 자리만이 아니라 페이지 전체를 실패 표시로 바꾼다.
   if (isProfileError) {
     return (
-      <article className="flex w-full max-w-(--content-max-width) self-center flex-col pt-6 pb-10">
+      <div className="flex w-full max-w-(--content-max-width) self-center flex-col pt-6 pb-10">
         <ErrorState error={profileError} onRetry={refetchProfile} />
-      </article>
+      </div>
     );
   }
 
   return (
-    <article className="flex w-full max-w-(--content-max-width) self-center flex-col gap-10 pt-6 pb-10">
+    <div className="flex w-full max-w-(--content-max-width) self-center flex-col gap-10 pt-6 pb-10">
       <Header userId={id} profile={profile} />
 
       <section
@@ -334,6 +334,6 @@ export default function ProfileContent({ id }: { id: string }) {
           )}
         </section>
       </section>
-    </article>
+    </div>
   );
 }

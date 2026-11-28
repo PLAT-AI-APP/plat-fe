@@ -82,14 +82,14 @@ const RepresentativeImage = () => {
           className="group relative flex justify-end w-[120px] h-full cursor-pointer flex-col gap-0 rounded-xl"
         >
           {/* 안내 문구가 말하는 대로 1:1.13 이다. aspect-square 는 w/h 에 덮여 아무 일도 하지 않으면서 정사각형처럼 읽혔다. */}
-          <div
+          <span
             className={cn(
               "relative flex h-[157px] w-[120px] items-center justify-center rounded-xl bg-card",
               reviewImage && REVIEW_RING_CLASS[reviewImage.status],
             )}
           >
             {reviewImage && <ImageReviewMark image={reviewImage} variant="pill" />}
-            <div className="relative flex size-full items-center justify-center overflow-hidden rounded-xl">
+            <span className="relative flex size-full items-center justify-center overflow-hidden rounded-xl">
               {preview ? (
                 <ResourceImage
                   src={preview}
@@ -107,7 +107,7 @@ const RepresentativeImage = () => {
                 isUploading={isUploading}
                 label={uploadingLabel}
               />
-            </div>
+            </span>
 
             <span
               onClick={(e) => {
@@ -129,7 +129,7 @@ const RepresentativeImage = () => {
                 <Plus className="size-4" />
               )}
             </span>
-          </div>
+          </span>
         </label>
       </div>
 

@@ -80,7 +80,7 @@ const CharacterProfileImage = () => {
         )}
       >
         {reviewImage && <ImageReviewMark image={reviewImage} variant="pill" />}
-        <div className="relative flex size-full items-center justify-center overflow-hidden rounded-xl">
+        <span className="relative flex size-full items-center justify-center overflow-hidden rounded-xl">
           {preview ? (
             <ResourceImage
               src={preview}
@@ -98,7 +98,7 @@ const CharacterProfileImage = () => {
             isUploading={isUploading}
             label={uploadingLabel}
           />
-        </div>
+        </span>
 
         <span
           onClick={(e) => {

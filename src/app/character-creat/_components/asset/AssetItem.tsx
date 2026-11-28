@@ -173,7 +173,7 @@ const AssetItem = ({ id, index, remove }: AssetItemProps) => {
             <Dots className="w-5.75 text-font-disabled" />
           </div>
 
-          <article className="flex justify-between gap-3">
+          <div className="flex justify-between gap-3">
             <div className="flex min-w-0 flex-1 gap-3">
               <label
                 htmlFor={`asset-image-${index}`}
@@ -244,7 +244,7 @@ const AssetItem = ({ id, index, remove }: AssetItemProps) => {
                 <ArrowDown className="h-4 w-4" />
               </button>
             </div>
-          </article>
+          </div>
 
           {reviewImage && (
             <SlotReviewNotice

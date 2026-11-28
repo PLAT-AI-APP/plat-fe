@@ -41,7 +41,7 @@ const OfficialTabContents = () => {
   const isEmpty = !isPending && !isError && items.length === 0;
 
   return (
-    <article className="flex w-full flex-col gap-5 pt-5">
+    <div className="flex w-full flex-col gap-5 pt-5">
       <div className="flex w-full items-center justify-between">
         <h2 className="title-2 text-font-1">{t("title")}</h2>
         <FilterDropdown
@@ -76,7 +76,7 @@ const OfficialTabContents = () => {
           onRetry={refetch}
         />
       )}
-    </article>
+    </div>
   );
 };
 

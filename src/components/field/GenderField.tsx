@@ -12,11 +12,7 @@ const GenderField = () => {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-2">
-      <div className="flex flex-col gap-1">
-        <div className="title-5 flex items-center gap-1">
-          <span>{t("fieldsExtra.genderLabel")}</span>
-        </div>
-      </div>
+      <span className="title-5">{t("fieldsExtra.genderLabel")}</span>
 
       <div className="flex gap-2">
         {(["MALE", "FEMALE"] as const).map((g) => (

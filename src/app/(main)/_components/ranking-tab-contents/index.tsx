@@ -43,7 +43,7 @@ const RankingTabContents = () => {
   const items = data?.content ?? [];
 
   return (
-    <article className="flex w-full flex-col gap-5 pt-5">
+    <div className="flex w-full flex-col gap-5 pt-5">
       <RankingHeader sort={sort} onSortChange={handleSortChange} />
 
       <QueryStateBoundary
@@ -88,7 +88,7 @@ const RankingTabContents = () => {
           ))}
         </CardGrid>
       </QueryStateBoundary>
-    </article>
+    </div>
   );
 };
 

@@ -369,10 +369,10 @@ const TagAddModal = ({ onClose }: TagAddModalProps) => {
             onClick={() => openModal("TAG_SUGGESTIONS", {})}
             className="flex flex-1 items-center justify-between rounded-xl bg-card p-3 body-7 text-font-2 hover:bg-card-hover"
           >
-            <div className="flex items-center gap-2">
+            <span className="flex items-center gap-2">
               <Megaphone className="h-4 w-4" />
               <span className="body-7">{t("request")}</span>
-            </div>
+            </span>
             <ArrowRight className="h-3 w-3" />
           </button>
         </footer>

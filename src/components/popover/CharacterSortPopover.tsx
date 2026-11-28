@@ -33,26 +33,27 @@ const CharacterSortPopover = ({
   return (
     <PopoverLayout onClose={onClose} triggerRef={triggerRef}>
       <nav>
-        <ul className="flex flex-col gap-1 text-nowrap" role="listbox">
+        <ul className="flex flex-col gap-1 text-nowrap">
           {CHARACTER_SORT_OPTIONS.map((option) => {
             const isSelected = value === option;
 
             return (
-              <li
-                key={option}
-                role="option"
-                aria-selected={isSelected}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleSort(option);
-                }}
-                className={cn(
-                  "menu-item body-5 w-33.5 cursor-pointer justify-between",
-                  isSelected && "title-5 text-brand",
-                )}
-              >
-                {t(`profile.sort.${option}`)}
-                {isSelected && <Check className="size-4 text-brand" />}
+              <li key={option}>
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleSort(option);
+                  }}
+                  className={cn(
+                    "menu-item body-5 w-33.5 cursor-pointer justify-between",
+                    isSelected && "title-5 text-brand",
+                  )}
+                >
+                  {t(`profile.sort.${option}`)}
+                  {isSelected && <Check className="size-4 text-brand" />}
+                </button>
               </li>
             );
           })}

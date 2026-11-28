@@ -145,9 +145,7 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
   return (
     <section className="flex flex-col">
       <header className="flex flex-col">
-        <div className="title-3 flex items-center gap-1">
-          <span>{t("header", { count: fields.length })}</span>
-        </div>
+        <h3 className="title-3">{t("header", { count: fields.length })}</h3>
         <p className="body-6 text-font-2">{t("guide")}</p>
       </header>
 

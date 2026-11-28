@@ -25,58 +25,56 @@ const AiModelListItem = ({ model, onSelect }: AiModelListItemProps) => {
       <button
         type="button"
         onClick={() => onSelect(model)}
-        className="flex w-full items-center overflow-hidden rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-btn-hover"
+        className="flex w-full min-w-0 flex-col gap-1 overflow-hidden rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-btn-hover"
       >
-        <article className="flex w-full min-w-0 flex-col gap-1">
-          <header className="flex w-full gap-3">
-            <Image
-              src={model.icon}
-              alt=""
-              width={40}
-              height={40}
-              className="size-10 shrink-0 rounded-full object-contain"
-            />
+        <span className="flex w-full gap-3">
+          <Image
+            src={model.icon}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 shrink-0 rounded-full object-contain"
+          />
 
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <div className="flex min-w-0 items-center gap-2">
-                <p className="body-5 truncate text-font-1">{model.label}</p>
-                {model.discountRate && (
-                  <span className="caption-2 shrink-0 rounded-lg border border-brand bg-brand-opacity px-1.5 py-0.5 text-brand">
-                    {model.discountRate}%
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="body-5 truncate text-font-1">{model.label}</span>
+              {model.discountRate && (
+                <span className="caption-2 shrink-0 rounded-lg border border-brand bg-brand-opacity px-1.5 py-0.5 text-brand">
+                  {model.discountRate}%
+                </span>
+              )}
+            </span>
+
+            {model.price !== undefined && (
+              <span className="flex items-center gap-1 whitespace-nowrap">
+                {model.originalPrice && (
+                  <span className="body-3 text-font-disabled line-through">
+                    {t("chatUI.modelPrice", { price: model.originalPrice })}
                   </span>
                 )}
-              </div>
-
-              {model.price !== undefined && (
-                <div className="flex items-center gap-1 whitespace-nowrap">
-                  {model.originalPrice && (
-                    <span className="body-3 text-font-disabled line-through">
-                      {t("chatUI.modelPrice", { price: model.originalPrice })}
-                    </span>
-                  )}
-                  <span className="title-3 text-brand">
-                    {model.price === 0
-                      ? t("chatUI.free")
-                      : t("chatUI.modelPrice", { price: model.price })}
+                <span className="title-3 text-brand">
+                  {model.price === 0
+                    ? t("chatUI.free")
+                    : t("chatUI.modelPrice", { price: model.price })}
+                </span>
+                {model.price > 0 && (
+                  <span className="body-7 text-font-2">
+                    / {model.unit ?? t("chatUI.perChat")}
                   </span>
-                  {model.price > 0 && (
-                    <span className="body-7 text-font-2">
-                      / {model.unit ?? t("chatUI.perChat")}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-          </header>
+                )}
+              </span>
+            )}
+          </span>
+        </span>
 
-          {(model.descriptionKey || model.description) && (
-            <p className="body-7 w-full text-font-2">
-              {model.descriptionKey
-                ? t(`chatUI.${model.descriptionKey}`)
-                : model.description}
-            </p>
-          )}
-        </article>
+        {(model.descriptionKey || model.description) && (
+          <span className="body-7 w-full text-font-2">
+            {model.descriptionKey
+              ? t(`chatUI.${model.descriptionKey}`)
+              : model.description}
+          </span>
+        )}
       </button>
     </li>
   );

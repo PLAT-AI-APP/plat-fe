@@ -50,7 +50,7 @@ const HomeContents = () => {
   const isCategories = currentTab === "categories";
 
   return (
-    <article
+    <div
       id="home-container"
       className={cn(
         "w-full min-h-[calc(100dvh-var(--header-height))] flex",
@@ -119,9 +119,7 @@ const HomeContents = () => {
             </Suspense>
           </div>
 
-          <div className="shrink-0 w-full">
-            <Footer />
-          </div>
+          <Footer />
         </div>
       </section>
 
@@ -140,7 +138,7 @@ const HomeContents = () => {
           />
         </>
       )}
-    </article>
+    </div>
   );
 };
 

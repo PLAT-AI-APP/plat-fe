@@ -106,9 +106,7 @@ const Header = ({ handleFoldToggle, foldToggleRef }: HeaderProps) => {
             </Link>
           )}
 
-          <div className="shrink-0">
-            <SearchBar />
-          </div>
+          <SearchBar />
 
           {/* 19 토글. 목록에 성인 콘텐츠를 섞을지만 정한다. */}
           <AdultToggle />

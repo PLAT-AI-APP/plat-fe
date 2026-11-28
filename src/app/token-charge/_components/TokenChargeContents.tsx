@@ -89,7 +89,7 @@ const ProductListItem = ({
         )}
       >
         {product.firstPurchaseOnly && (
-          <div className="flex items-center justify-between">
+          <span className="flex items-center justify-between">
             <span className="first-charge-sheen inline-flex items-center gap-1 rounded-full bg-brand-opacity px-2.5 py-1 title-7 leading-none text-brand-dark">
               <Sparkle className="h-3 w-3" />
               {t("tokenCharge.badges.firstCharge")}
@@ -99,12 +99,12 @@ const ProductListItem = ({
                 ? t("tokenCharge.firstChargeIdentityRequired")
                 : t("tokenCharge.firstChargeOnce")}
             </span>
-          </div>
+          </span>
         )}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <span className="flex items-center justify-between">
+          <span className="flex items-center gap-3">
             <Token className="h-8 w-8" />
-            <div className="flex items-center gap-2">
+            <span className="flex items-center gap-2">
               <span className="body-3 flex gap-1">
                 <span>{formatWithCommas(credits.base)}</span>
                 <span>{t("tokenCharge.noteUnit")}</span>
@@ -116,16 +116,14 @@ const ProductListItem = ({
                   {t("tokenCharge.bonusNoteUnit")}
                 </span>
               )}
-            </div>
-          </div>
+            </span>
+          </span>
 
-          <div className="flex items-center gap-1.5">
-            <span className="title-3">
+          <span className="title-3">
               {formatWithCommas(displayPrice)}
               {t("tokenCharge.priceUnit")}
-            </span>
-          </div>
-        </div>
+          </span>
+        </span>
       </button>
     </li>
   );

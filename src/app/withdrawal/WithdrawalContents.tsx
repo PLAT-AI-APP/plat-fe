@@ -218,22 +218,20 @@ const WithdrawalContents = () => {
             </header>
 
             <div className="flex w-full flex-col gap-2">
-              <div className="rounded-3xl border border-main bg-darkest px-5 py-5">
-                <ul className="body-5 flex flex-col gap-2.5 text-font-2">
-                  {[
-                    ...notices,
-                    `${t("withdrawalPage.notices.creationsDeleted")}\n${t("withdrawalPage.notices.chatsReadOnly")}`,
-                  ].map((notice) => (
-                    <li key={notice} className="flex gap-2.5 break-keep">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-font-disabled"
-                      />
-                      <span className="whitespace-pre-line">{notice}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="body-5 flex flex-col gap-2.5 rounded-3xl border border-main bg-darkest px-5 py-5 text-font-2">
+                {[
+                  ...notices,
+                  `${t("withdrawalPage.notices.creationsDeleted")}\n${t("withdrawalPage.notices.chatsReadOnly")}`,
+                ].map((notice) => (
+                  <li key={notice} className="flex gap-2.5 break-keep">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-font-disabled"
+                    />
+                    <span className="whitespace-pre-line">{notice}</span>
+                  </li>
+                ))}
+              </ul>
 
               <WithdrawalChecklist
                 checks={checks}

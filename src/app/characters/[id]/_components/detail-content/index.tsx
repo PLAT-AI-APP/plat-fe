@@ -200,29 +200,29 @@ const CharacterDetailContent = ({
   // 성인 세계관인데 비로그인이거나 성인인증이 없다. 서버가 내용 없이 거절했으니 게이트만 그린다.
   if (isError && isAdultRestrictedError(error)) {
     return (
-      <article className="flex w-full justify-center pb-16 pt-5">
+      <div className="flex w-full justify-center pb-16 pt-5">
         <div className="w-full max-w-(--content-max-width)">
           <AdultGate />
         </div>
-      </article>
+      </div>
     );
   }
 
   if (isError) {
     return (
-      <article className="flex w-full justify-center pb-16 pt-5">
+      <div className="flex w-full justify-center pb-16 pt-5">
         <div className="w-full max-w-(--content-max-width)">
           <ErrorState error={error} onRetry={refetch} />
         </div>
-      </article>
+      </div>
     );
   }
 
   if (!character) {
     return (
-      <article className="flex w-full justify-center pb-16 pt-5">
+      <div className="flex w-full justify-center pb-16 pt-5">
         <p className="body-3 text-font-2">{t("loadFailed")}</p>
-      </article>
+      </div>
     );
   }
 

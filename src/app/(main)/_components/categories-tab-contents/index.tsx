@@ -96,7 +96,7 @@ const CategoriesTabContents = () => {
 
   return (
     <>
-      <article className="flex flex-col gap-12 w-full mt-6 bg-darker">
+      <div className="flex flex-col gap-12 w-full mt-6 bg-darker">
         {/* 검색결과 */}
         <div className="flex-1 flex flex-col gap-7 justify-start">
           {/* 제목 + 태그 버튼 + 정렬 4개가 한 줄이라, 좁은 화면에서는 제목이
@@ -157,7 +157,7 @@ const CategoriesTabContents = () => {
         </div>
 
         <CharacterCreatePrompt />
-      </article>
+      </div>
 
       {sidebarRoot &&
         createPortal(

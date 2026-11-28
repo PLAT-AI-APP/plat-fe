@@ -84,7 +84,11 @@ const MyReportsContents = () => {
             />
           ))}
 
-          {hasNextPage && <div ref={sentinelRef} />}
+          {hasNextPage && (
+            <li aria-hidden="true">
+              <div ref={sentinelRef} />
+            </li>
+          )}
         </ul>
       </InfiniteQueryBoundary>
     </section>

@@ -5,9 +5,9 @@ interface LoginLayoutProps {
 }
 const AuthLayout = ({ children }: LoginLayoutProps) => {
   return (
-    <article className="relative flex min-h-[calc(100dvh-var(--header-height))] w-full items-center justify-center bg-dark">
+    <div className="relative flex min-h-[calc(100dvh-var(--header-height))] w-full items-center justify-center bg-dark">
       {children}
-    </article>
+    </div>
   );
 };
 

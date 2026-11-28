@@ -101,7 +101,7 @@ const Footer = () => {
   ].filter((item) => item.text);
 
   return (
-    <footer id="main-footer" className="flex flex-col gap-4 p-5 pb-12">
+    <footer id="main-footer" className="flex w-full shrink-0 flex-col gap-4 p-5 pb-12">
       <nav id="footer-navigation" aria-label={t("footer.menu")}>
         <ul id="footer-menu-list" className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0">
           {menuArray.map((menu) => (

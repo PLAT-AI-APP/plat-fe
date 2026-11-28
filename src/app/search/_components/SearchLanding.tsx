@@ -66,7 +66,7 @@ const LiveSearchRankItem = ({ item, onSelect }: LiveSearchRankItemProps) => {
       onClick={() => onSelect(item.keyword)}
       className="flex w-full items-center justify-between rounded-xl bg-darkest p-4 hover:bg-btn-hover"
     >
-      <div className="flex items-center gap-2">
+      <span className="flex items-center gap-2">
         <span
           className={cn(
             "title-2 w-4 text-left",
@@ -80,9 +80,9 @@ const LiveSearchRankItem = ({ item, onSelect }: LiveSearchRankItemProps) => {
         >
           {item.keyword}
         </span>
-      </div>
+      </span>
 
-      <div className="flex items-center gap-1">
+      <span className="flex items-center gap-1">
         <span className="body-6 text-font-2">
           {formatStatCount(item.count, locale)}
         </span>
@@ -95,7 +95,7 @@ const LiveSearchRankItem = ({ item, onSelect }: LiveSearchRankItemProps) => {
             }
           />
         )}
-      </div>
+      </span>
     </button>
   );
 };

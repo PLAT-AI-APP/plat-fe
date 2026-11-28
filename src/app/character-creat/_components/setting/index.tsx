@@ -305,7 +305,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </div>
       </section>
 
-      <form className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         <section className="flex flex-col gap-2">
           <h3 className="title-3 text-font-1">
             {t("tagLabel", { count: tagList.length })}{" "}
@@ -339,7 +339,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
             </ul>
           )}
         </div>
-      </form>
+      </div>
 
       {/* 마지막 탭의 마지막 항목 = 등록 직전 단계. 동의해야 등록 버튼이 열린다. */}
       {!isEditMode && (

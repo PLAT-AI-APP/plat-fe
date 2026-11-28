@@ -3,6 +3,7 @@
 import Link from "next/link";
 import React from "react";
 import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
 import { useMyQnaListQuery } from "@/api/qna/getMyQnaList";
 import { useInfiniteList } from "@/hooks/data/useInfiniteList";
 import { buttonStyles } from "@/components/ui/buttonStyles";
@@ -39,14 +40,15 @@ const MyQnaContents = () => {
     <section className="flex w-full max-w-155 self-center flex-col gap-6 pt-5">
       <CustomerServiceHeader />
 
-      <div className="flex justify-end">
-        <Link
-          href="/customer-service/qna/new"
-          className={buttonStyles({ variant: "primary", size: "sm" })}
-        >
-          {t("ask")}
-        </Link>
-      </div>
+      <Link
+        href="/customer-service/qna/new"
+        className={cn(
+          buttonStyles({ variant: "primary", size: "sm" }),
+          "self-end",
+        )}
+      >
+        {t("ask")}
+      </Link>
 
       <InfiniteQueryBoundary
         isPending={isLoading}
@@ -72,7 +74,11 @@ const MyQnaContents = () => {
             <MyQnaItem key={item.qnaId} item={item} />
           ))}
 
-          {hasNextPage && <div ref={sentinelRef} />}
+          {hasNextPage && (
+            <li aria-hidden="true">
+              <div ref={sentinelRef} />
+            </li>
+          )}
         </ul>
       </InfiniteQueryBoundary>
     </section>
