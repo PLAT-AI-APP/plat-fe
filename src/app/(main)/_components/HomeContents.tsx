@@ -60,13 +60,14 @@ const HomeContents = () => {
       {/* 메인 콘텐츠 영역: min-w-0이 없으면 이 flex item이 콘텐츠의 min-content 폭 밑으로 줄어들지 못해,
           화면이 좁아졌을 때 오른쪽 태그 사이드바가 컨테이너 밖으로 밀려나 잘려 보입니다. */}
       <section className="flex min-w-0 flex-col w-full min-h-[calc(100dvh-var(--header-height))]">
-        {/* 메인 비주얼/슬라이드 영역: 카테고리 탭을 제외하고 항상 노출되고, 아래 탭 콘텐츠만 바뀝니다.
-            카테고리 탭은 배경(bg-darker)과 태그 사이드바가 있는 별도 레이아웃이라 배너를 얹지 않습니다. */}
         <PageTitle messageKey="pageTitles.home" />
 
-        {!isCategories && <MainBannerCarousel />}
-
         <div className="content-shell @container flex flex-1 flex-col">
+          {/* 메인 비주얼/슬라이드 영역: 카테고리 탭을 제외하고 항상 노출되고, 아래 탭 콘텐츠만 바뀝니다.
+              카테고리 탭은 배경(bg-darker)과 태그 사이드바가 있는 별도 레이아웃이라 배너를 얹지 않습니다.
+              카드 섹션과 좌우 끝을 맞추려고 같은 셸 안에 둡니다. */}
+          {!isCategories && <MainBannerCarousel />}
+
           <MenuTab currentTab={currentTab} />
           {/* <OverflowTagList
             maxLines={1}
