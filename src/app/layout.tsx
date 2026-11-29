@@ -14,6 +14,17 @@ import MSWProvider from "@/providers/MSWProvider";
 import MotionProvider from "@/providers/MotionProvider";
 import { ALLOW_INDEXING, SITE_URL, TITLE_PREFIX } from "@/constants/seo";
 
+/*
+ * 링크를 공유할 때 보이는 대표 이미지. 미리보기를 만드는 서비스들이 SVG 는 대체로 그리지 못해 래스터를 쓰고,
+ * 그림 위주라 PNG(약 1MB) 대신 JPG(약 120KB)로 둔다. 디자인 원본은 피그마의 "OG Image · 1200×630 · 카드 배경".
+ */
+const OG_IMAGE = {
+  url: "/images/og-default.jpg",
+  width: 1200,
+  height: 630,
+  alt: "PLAT - 소설 속 주인공이 되는 AI 채팅",
+};
+
 export const metadata: Metadata = {
   // 1. 기본 메타데이터 및 타이틀 템플릿 (dev·local 빌드는 앞에 "dev: " 등이 붙는다)
   title: {
@@ -57,14 +68,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     title: "PLAT | 나만의 AI 페르소나 플랫폼",
     description: "당신만의 AI 페르소나와 대화를 시작하세요.",
-    // images: [
-    //   {
-    //     url: "/images/og-default.png", // 퍼블릭 폴더 내 기본 OG 이미지
-    //     width: 1200,
-    //     height: 630,
-    //     alt: "PLAT - AI Persona Platform",
-    //   },
-    // ],
+    images: [OG_IMAGE],
   },
 
   // 5. Twitter (전역 공통)
@@ -72,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PLAT | 나만의 AI 페르소나 플랫폼",
     description: "당신만의 AI 페르소나와 대화를 시작하세요.",
-    // images: ["/images/og-default.png"],
+    images: [OG_IMAGE],
     creator: "@PLAT_Official",
   },
 };
