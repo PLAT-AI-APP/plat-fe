@@ -17,6 +17,8 @@ interface AssetProps {
     "asset",
     "id"
   >;
+  isGuideOpen: boolean;
+  onGuideClose: () => void;
 }
 
 // character.schema.ts의 assetName max(15)와 맞춥니다. 넘는 파일명을 그대로
@@ -28,7 +30,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const UPLOAD_CONCURRENCY = 3;
 
-const Asset = ({ assetFieldArray }: AssetProps) => {
+const Asset = ({ assetFieldArray, isGuideOpen, onGuideClose }: AssetProps) => {
   const t = useTranslations("characterCreate.asset");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { fields, append, remove } = assetFieldArray;
@@ -191,7 +193,7 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
         />
       </div>
 
-      <AssetGuidePanel />
+      {isGuideOpen && <AssetGuidePanel onClose={onGuideClose} />}
     </section>
   );
 };

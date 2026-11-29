@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useTranslations } from "next-intl";
 import { Close } from "@/icons";
 
-const AssetGuidePanel = () => {
-  const t = useTranslations("characterCreate.asset");
-  const [isVisible, setIsVisible] = useState(true);
+interface AssetGuidePanelProps {
+  onClose: () => void;
+}
 
-  if (!isVisible) return null;
+const AssetGuidePanel = ({ onClose }: AssetGuidePanelProps) => {
+  const t = useTranslations("characterCreate.asset");
 
   return (
     <aside className="mt-9 flex w-full flex-col gap-6 rounded-3xl bg-darkest px-4 py-5">
@@ -21,7 +22,7 @@ const AssetGuidePanel = () => {
         <button
           type="button"
           aria-label={t("closeGuide")}
-          onClick={() => setIsVisible(false)}
+          onClick={onClose}
           className="flex size-6 shrink-0 items-center justify-center text-font-2 hover:text-font-1"
         >
           <Close className="size-5" />

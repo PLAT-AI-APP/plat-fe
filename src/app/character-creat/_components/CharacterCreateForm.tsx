@@ -201,6 +201,8 @@ const CharacterCreateForm = ({
     [universeReview],
   );
   const [activeScenarioIndex, setActiveScenarioIndex] = useState(0);
+  // 탭을 옮기면 에셋 탭이 새로 그려진다. 닫은 안내가 다시 생기지 않게 탭 바깥에서 기억한다.
+  const [isAssetGuideOpen, setIsAssetGuideOpen] = useState(true);
   const [activeModal, setActiveModal] = useState<
     "OVERWRITE" | "RESUME" | "SAVE_OVERWRITE" | "UNSAVED" | null
   >(null);
@@ -537,6 +539,8 @@ const CharacterCreateForm = ({
                   activeScenarioIndex={activeScenarioIndex}
                   setActiveScenarioIndex={setActiveScenarioIndex}
                   assetFieldArray={assetFieldArray}
+                  isAssetGuideOpen={isAssetGuideOpen}
+                  onAssetGuideClose={() => setIsAssetGuideOpen(false)}
                 />
                 {isDesktop && (
                   <div className="hidden h-full min-h-0 lg:block">
