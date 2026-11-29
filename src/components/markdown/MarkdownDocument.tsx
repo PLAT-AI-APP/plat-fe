@@ -112,7 +112,7 @@ const markdownComponents: Partial<Components> = {
   ul: ({ className, ...props }) => (
     <ul
       className={cn(
-        "list-disc space-y-1 pl-5 leading-relaxed [&_ul]:mt-1 [&_ul]:list-[circle]",
+        "list-disc space-y-2 pl-5 leading-relaxed [&_ul]:mt-2 [&_ul]:list-[circle]",
         className,
       )}
       {...withoutNode(props)}
@@ -121,7 +121,7 @@ const markdownComponents: Partial<Components> = {
   ol: ({ className, ...props }) => (
     <ol
       className={cn(
-        "list-decimal space-y-1 pl-5 leading-relaxed [&_ol]:mt-1",
+        "list-decimal space-y-2 pl-5 leading-relaxed [&_ol]:mt-2",
         className,
       )}
       {...withoutNode(props)}
@@ -215,16 +215,20 @@ const MarkdownDocument = ({
   anchorHeadings = false,
   components,
 }: MarkdownDocumentProps) => (
-  <ReactMarkdown
-    remarkPlugins={
-      anchorHeadings
-        ? [remarkGfm, remarkBreaks, remarkHeadingIds]
-        : [remarkGfm, remarkBreaks]
-    }
-    components={components ? { ...markdownComponents, ...components } : markdownComponents}
-  >
-    {content}
-  </ReactMarkdown>
+  // 앱 전역이 pre-wrap 이라 마크다운이 블록 사이에 남기는 줄바꿈 문자가 빈 줄로 그려진다(약관 목록 항목이 한 줄씩 벌어짐).
+  // contents 라 부모의 flex·gap 은 그대로 블록에 걸린다.
+  <div className="contents whitespace-normal">
+    <ReactMarkdown
+      remarkPlugins={
+        anchorHeadings
+          ? [remarkGfm, remarkBreaks, remarkHeadingIds]
+          : [remarkGfm, remarkBreaks]
+      }
+      components={components ? { ...markdownComponents, ...components } : markdownComponents}
+    >
+      {content}
+    </ReactMarkdown>
+  </div>
 );
 
 export default MarkdownDocument;

@@ -20,7 +20,7 @@ import MessageList from "@/components/chat/MessageList";
 import SkeletonChatMessages from "@/components/skeleton/SkeletonChatMessages";
 import { ErrorState } from "@/components/state";
 import AdultGate from "@/components/adult/AdultGate";
-import { isAdultRestrictedError } from "@/lib/adultAccess";
+import { ADULT_FEATURE_ENABLED, isAdultRestrictedError } from "@/lib/adultAccess";
 import { resolveChatBlockedReason } from "@/lib/chatBlock";
 import { useChatTurn } from "@/hooks/chat/useChatTurn";
 import { useStoredChatModel } from "@/hooks/chat/useStoredChatModel";
@@ -312,7 +312,9 @@ const ChattingRoomSection = ({ roomId }: ChattingRoomSectionProps) => {
               role="status"
               className="body-4 rounded-xl bg-darkest px-4 py-4 text-center text-font-disabled"
             >
-              {t("adultVerification.room.inputLocked")}
+              {ADULT_FEATURE_ENABLED
+                ? t("adultVerification.room.inputLocked")
+                : t("adultVerification.gate.unavailableDescription")}
             </p>
           </div>
         </div>

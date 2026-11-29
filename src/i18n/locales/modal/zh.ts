@@ -234,6 +234,8 @@ const zh: typeof ko = {
       backToApp: "返回原页面",
     },
     gate: {
+      unavailableTitle: "无法查看此内容",
+      unavailableDescription: "目前无法使用此内容。",
       home: "返回首页",
       title: "这是成人内容",
       loginDescription: "登录并完成成人认证后即可查看。",

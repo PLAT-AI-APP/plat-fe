@@ -236,6 +236,8 @@ const ja: typeof ko = {
       backToApp: "元の画面に戻る",
     },
     gate: {
+      unavailableTitle: "閲覧できないコンテンツです",
+      unavailableDescription: "現在このコンテンツはご利用いただけません。",
       home: "ホームへ",
       title: "成人向けコンテンツです",
       loginDescription: "ログインして成人認証を完了すると閲覧できます。",

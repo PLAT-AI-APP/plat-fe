@@ -366,12 +366,12 @@ const ko = {
       representativeImageRequired: "대표 이미지를 등록해 주세요",
       characterProfileImageRequired: "캐릭터 프로필 이미지를 등록해 주세요",
       characterTitleRequired: "제목을 입력해 주세요",
-      characterTitleMaxLength: "제목은 최대 20자까지 입력할 수 있어요",
+      characterTitleMaxLength: "제목은 최대 40자까지 입력할 수 있어요",
       characterNameRequired: "캐릭터 이름을 입력해 주세요",
       characterNameMaxLength: "캐릭터 이름은 최대 20자까지 입력할 수 있어요",
       characterIntroduceRequired: "캐릭터 소개를 입력해 주세요",
       characterIntroduceMaxLength:
-        "한 줄 소개는 최대 20자까지 입력할 수 있어요",
+        "한 줄 소개는 최대 200자까지 입력할 수 있어요",
       characterDetailSettingRequired: "캐릭터 상세 설정을 입력해 주세요",
       characterDetailSettingMaxLength:
         "상세 설정은 최대 2000자까지 입력할 수 있어요",

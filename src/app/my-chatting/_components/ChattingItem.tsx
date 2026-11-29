@@ -15,6 +15,7 @@ import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { useRelativeTimeLabel } from "@/hooks/i18n/useRelativeTimeLabel";
 import { Dots, LockLine, PinLine, User } from "@/icons";
 import { toRoomPreviewText } from "@/lib/chatText";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import { useDialogStore } from "@/store/useDialogStore";
 import { useModalStore } from "@/store/useModalStore";
 import type { ChatBlockedReason, RoomLockReason } from "@/type/room";
@@ -56,12 +57,15 @@ const ChattingItem = ({
 }: ChattingItemProps) => {
   const t = useTranslations("myChatting");
   const lockT = useTranslations("adultVerification.room");
+  const gateT = useTranslations("adultVerification.gate");
   const openModal = useModalStore((state) => state.openModal);
   const isLocked = locked !== null;
   // 제목의 {{user}} 도 채팅방 안과 같게 이 방의 페르소나 이름으로 채운다.
   const fillRoomText = useFillViewerName(personaName.trim());
   const displayTitle = isLocked
-    ? lockT("lockedTitle")
+    ? ADULT_FEATURE_ENABLED
+      ? lockT("lockedTitle")
+      : gateT("unavailableTitle")
     : fillRoomText(title ?? "");
   const getRelativeTime = useRelativeTimeLabel();
   const { close, isOpen, toggle } = useToggle();
@@ -183,7 +187,7 @@ const ChattingItem = ({
                     className="skeleton h-4 w-24 shrink rounded-full blur-[1px]"
                   />
                   <p className="body-6 min-w-0 truncate text-font-2">
-                    {lockT("lockedPreview")}
+                    {ADULT_FEATURE_ENABLED ? lockT("lockedPreview") : gateT("unavailableDescription")}
                   </p>
                 </div>
               ) : (
@@ -194,7 +198,7 @@ const ChattingItem = ({
             </div>
 
             <span ref={triggerRef} className="relative z-10 flex shrink-0 items-center gap-1">
-              {isLocked && (
+              {isLocked && ADULT_FEATURE_ENABLED && (
                 <button
                   type="button"
                   onClick={() => openModal("IDENTITY_VERIFICATION", { purpose: "adult" })}

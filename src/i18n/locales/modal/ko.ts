@@ -232,6 +232,8 @@ const ko = {
       backToApp: "원래 화면으로 돌아가기",
     },
     gate: {
+      unavailableTitle: "볼 수 없는 콘텐츠예요",
+      unavailableDescription: "지금은 이 콘텐츠를 이용할 수 없어요.",
       home: "홈으로",
       title: "성인 콘텐츠예요",
       loginDescription: "로그인하고 성인인증을 마치면 볼 수 있어요.",

@@ -6,6 +6,9 @@
  * 받았다가 다시 받게 되므로, 캐시 키는 토큰 클레임으로 정하고 화면 표시(배지·날짜)는 /users/me 값을 쓴다.
  */
 
+// PG사가 성인 콘텐츠를 허용하지 않아 성인인증·19 토글·성인 콘텐츠 UI 를 꺼 둔다. 성인 허용 PG 로 바꾸면 true 로.
+export const ADULT_FEATURE_ENABLED = false;
+
 /** 서버 JwtConstants 와 같은 이름. */
 interface AdultTokenClaims {
   /** 본인인증 만료(epoch 초). 없으면 미인증. */
@@ -73,6 +76,7 @@ export const readAdultClaims = (token: string | null | undefined): AdultClaims =
 
 /** 토큰 기준 성인인증이 지금 유효한지. 19 토글을 보여 줄지·켤 수 있는지는 이것으로 정한다. */
 export const hasAdultVerification = (token: string | null | undefined) => {
+  if (!ADULT_FEATURE_ENABLED) return false;
   const { adultUntilMs } = readAdultClaims(token);
   return adultUntilMs !== null && adultUntilMs > Date.now();
 };

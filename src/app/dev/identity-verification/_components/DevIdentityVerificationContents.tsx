@@ -19,6 +19,7 @@ import dayjs from "@/lib/dayjs";
 import { cn } from "@/lib/utils";
 import { resolveErrorMessage } from "@/lib/apiError";
 import { toSafeReturnPath } from "@/lib/safePath";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import { useAuthStore } from "@/store/useAuthStore";
 
 type Gender = CompleteDevIdentityVerificationRequest["gender"];
@@ -61,7 +62,7 @@ const DevIdentityVerificationContents = () => {
   const verificationId = searchParams.get("vid") ?? "";
   const isRedirectMode = searchParams.get("mode") === "redirect";
   // 본인인증만 하려고 연 창이면 성인을 말하지 않는다(모달의 purpose 와 같다).
-  const isIdentityOnly = searchParams.get("purpose") === "identity";
+  const isIdentityOnly = !ADULT_FEATURE_ENABLED || searchParams.get("purpose") === "identity";
   const mark = isIdentityOnly ? "identity" : "adult";
   const returnTo = toSafeReturnPath(searchParams.get("returnTo"));
   const isAuthReady = useAuthStore((state) => state.isAuthReady);
