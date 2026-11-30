@@ -106,13 +106,16 @@ const TagSidebar = ({
   // 검색어가 있으면 각 폴더의 태그를 필터링하고, 결과가 없는 폴더는 숨깁니다.
   // 데이터 원본(TAG_FOLDERS)은 건드리지 않도록 map/filter 결과만 렌더링합니다.
   const filteredFolders = useMemo(() => {
-    const trimmedQuery = query.trim();
+    // 영어·베트남어 태그도 있어 대소문자를 가리지 않고 찾는다(캐릭터 제작의 태그 검색과 같다).
+    const trimmedQuery = query.trim().toLowerCase();
     if (!trimmedQuery) return tagFolders;
 
     return tagFolders
       .map((folder) => ({
         ...folder,
-        tags: folder.tags.filter((tag) => tag.label.includes(trimmedQuery)),
+        tags: folder.tags.filter((tag) =>
+          tag.label.toLowerCase().includes(trimmedQuery),
+        ),
       }))
       .filter((folder) => folder.tags.length > 0);
   }, [query, tagFolders]);
