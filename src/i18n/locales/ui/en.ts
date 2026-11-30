@@ -454,7 +454,7 @@ const en = {
       waiting: "Pending",
       waitingTip: "Chat earnings are credited the next day and become exchangeable after the hold period. See the Tier tab for hold periods by tier.",
       expiringSoon: "Expiring in 30 days",
-      expiringSoonTip: "Points left unused for 5 years after crediting that will expire within 30 days.",
+      expiringSoonTip: "Points left unused for 1 year after crediting that will expire within 30 days.",
     },
     calendar: {
       title: "Earnings calendar",
