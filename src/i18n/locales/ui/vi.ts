@@ -448,7 +448,7 @@ const vi = {
       waiting: "Chờ chuyển đổi",
       waitingTip: "Thu nhập từ trò chuyện được cộng vào ngày hôm sau và đổi được khi hết thời gian giữ. Xem thời gian giữ theo cấp ở tab Cấp.",
       expiringSoon: "Hết hạn trong 30 ngày",
-      expiringSoonTip: "Điểm không dùng trong 5 năm kể từ khi cộng và sẽ hết hạn trong 30 ngày.",
+      expiringSoonTip: "Điểm không dùng trong 1 năm kể từ khi cộng và sẽ hết hạn trong 30 ngày.",
     },
     calendar: {
       title: "Lịch thu nhập",
