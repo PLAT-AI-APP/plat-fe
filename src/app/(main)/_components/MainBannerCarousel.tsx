@@ -422,7 +422,6 @@ export function MainBannerCarousel() {
                 Math.abs(slot) >= 2 && !isDragging && "pointer-events-none",
               )}
             >
-              {/* 가운데와 옆을 오갈 때 안쪽 요소(링크↔버튼)는 새로 만들어진다. 전환이 이어지도록 그대로 남는 이 겹을 민다. */}
               <div
                 style={{
                   transform: isCenter
@@ -430,27 +429,37 @@ export function MainBannerCarousel() {
                     : FOLDED_CONTENT_SHIFT,
                 }}
                 className={cn(
-                  "h-full w-full",
+                  "group h-full w-full",
                   slide &&
                     "transition-transform duration-850 ease-(--ease-banner) motion-reduce:transition-none",
                 )}
               >
+                {/*
+                  카드를 링크·버튼 안에 넣지 않는다. 가운데와 옆을 오갈 때 감싸는 태그가 바뀌면 이미지까지 새로
+                  만들어져, 다시 그려지기 전까지 깜빡이고 흐림·문구 전환도 끊긴다. 링크·버튼은 위에 덮는다.
+                */}
+                <div
+                  aria-hidden={!isCenter}
+                  className={cn(
+                    "relative h-full w-full transition-[filter] duration-300",
+                    !isCenter &&
+                      "group-hover:brightness-125 group-has-focus-visible:brightness-125",
+                  )}
+                >
+                  {card}
+                </div>
                 {isCenter ? (
-                  link ? (
+                  link && (
                     <Link
                       href={link.href}
-                      className="block h-full w-full"
+                      className="absolute inset-0"
                       aria-label={banner.title}
                       draggable={false}
                       {...(link.external && {
                         target: "_blank",
                         rel: "noopener noreferrer",
                       })}
-                    >
-                      {card}
-                    </Link>
-                  ) : (
-                    card
+                    />
                   )
                 ) : (
                   // 화살표 대신 접힌 장 자체가 넘기는 버튼이다. 올리면 살짝 밝아져 누를 수 있다는 걸 알린다.
@@ -458,13 +467,11 @@ export function MainBannerCarousel() {
                     type="button"
                     tabIndex={Math.abs(slot) >= 2 ? -1 : undefined}
                     onClick={() => move(slot)}
-                    className="block h-full w-full cursor-pointer transition-[filter] duration-300 hover:brightness-125 focus-visible:brightness-125 focus-visible:outline-none"
+                    className="absolute inset-0 cursor-pointer focus-visible:outline-none"
                     aria-label={
                       slot < 0 ? t("previousBanner") : t("nextBanner")
                     }
-                  >
-                    {card}
-                  </button>
+                  />
                 )}
               </div>
             </div>
