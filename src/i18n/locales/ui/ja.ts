@@ -196,6 +196,9 @@ const ja = {
     commentEditSave: "保存",
     commentEditCancel: "キャンセル",
     replyPlaceholder: "返信を入力してください",
+    commentInputLabel: "コメントを入力",
+    commentEditInputLabel: "コメントを編集",
+    replyInputLabel: "返信を入力",
   },
   popover: {
     shareProfile: "プロフィールを共有",

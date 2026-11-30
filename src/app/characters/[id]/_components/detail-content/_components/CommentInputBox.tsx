@@ -71,6 +71,7 @@ const CommentInputBox = ({
       />
 
       <CommentComposer
+        inputLabel={t("commentInputLabel")}
         className="flex-1"
         bordered={false}
         value={comment}

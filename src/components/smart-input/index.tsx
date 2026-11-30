@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowRight, ArrowUp } from "@/icons";
 import { useTranslateText } from "@/hooks/i18n/useTranslateText";
 import { cn } from "@/lib/utils";
-import React, { forwardRef, useRef, useState } from "react";
+import React, { forwardRef, useId, useRef, useState } from "react";
 import ClearInputButton from "@/components/ui/ClearInputButton";
 import {
   CharacterCounter,
@@ -60,6 +60,8 @@ const SmartInput = forwardRef<
   const isTextarea = type === "textarea";
   const isModal = type === "modal";
   const isInput = type === "input" || !type;
+  const generatedId = useId();
+  const inputId = rest.id ?? generatedId;
   const translateText = useTranslateText();
   const [isFocused, setIsFocused] = useState(false);
   const [displayValue, setDisplayValue] = useState(() => String(value ?? ""));
@@ -198,6 +200,8 @@ const SmartInput = forwardRef<
   return (
     <div className={cn("flex w-full flex-1 flex-col gap-2", className)}>
       <LabelSection
+        // modal 은 버튼이 자기 이름(aria-label)에 라벨과 고른 값을 함께 담는다.
+        htmlFor={isModal ? undefined : inputId}
         label={label}
         required={required}
         showOptionalLabel={showOptionalLabel}
@@ -228,6 +232,7 @@ const SmartInput = forwardRef<
             >
               <textarea
                 {...(rest as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
+                id={inputId}
                 ref={handleTextareaRef}
                 style={{
                   minHeight: `${minLine * LINE_HEIGHT}px`,
@@ -258,6 +263,7 @@ const SmartInput = forwardRef<
           {isInput && (
             <input
               {...(rest as React.InputHTMLAttributes<HTMLInputElement>)}
+              id={inputId}
               ref={handleInputRef}
               style={{
                 paddingLeft: `${paddingLeft}px`,

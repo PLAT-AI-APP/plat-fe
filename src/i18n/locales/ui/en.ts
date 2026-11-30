@@ -202,6 +202,9 @@ const en = {
     commentEditSave: "Save",
     commentEditCancel: "Cancel",
     replyPlaceholder: "Write a reply",
+    commentInputLabel: "Write a comment",
+    commentEditInputLabel: "Edit comment",
+    replyInputLabel: "Write a reply",
   },
   popover: {
     shareProfile: "Share profile",

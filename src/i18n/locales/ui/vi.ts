@@ -196,6 +196,9 @@ const vi = {
     commentEditSave: "Lưu",
     commentEditCancel: "Hủy",
     replyPlaceholder: "Nhập trả lời",
+    commentInputLabel: "Viết bình luận",
+    commentEditInputLabel: "Sửa bình luận",
+    replyInputLabel: "Viết câu trả lời",
   },
   popover: {
     shareProfile: "Chia sẻ hồ sơ",

@@ -195,6 +195,9 @@ const th = {
     commentEditSave: "บันทึก",
     commentEditCancel: "ยกเลิก",
     replyPlaceholder: "เขียนการตอบกลับ",
+    commentInputLabel: "เขียนความคิดเห็น",
+    commentEditInputLabel: "แก้ไขความคิดเห็น",
+    replyInputLabel: "เขียนคำตอบกลับ",
   },
   popover: {
     shareProfile: "แชร์โปรไฟล์",

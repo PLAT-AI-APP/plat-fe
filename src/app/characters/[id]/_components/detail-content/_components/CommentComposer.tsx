@@ -12,6 +12,8 @@ import { useAutoResizeTextarea } from "@/hooks/form/useAutoResizeTextarea";
 const COMMENT_TEXTAREA_MAX_ROWS = 5;
 
 interface CommentComposerProps {
+  /** 입력 칸의 이름. 안내 문구(placeholder)는 입력하면 사라지고 수정 칸에는 없다. */
+  inputLabel: string;
   value: string;
   onChange: (value: string) => void;
   onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
@@ -32,6 +34,7 @@ interface CommentComposerProps {
 
 /** 댓글 작성/수정/답글 입력창. 셋 다 같은 textarea 박스 + 제출 버튼 구조를 공유합니다. */
 const CommentComposer = ({
+  inputLabel,
   value,
   onChange,
   onKeyDown,
@@ -64,6 +67,7 @@ const CommentComposer = ({
         <textarea
           ref={textareaRef}
           rows={1}
+          aria-label={inputLabel}
           autoFocus={autoFocus}
           value={value}
           onChange={(event) => onChange(event.target.value)}

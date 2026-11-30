@@ -192,6 +192,9 @@ const zh = {
     commentEditSave: "保存",
     commentEditCancel: "取消",
     replyPlaceholder: "请输入回复",
+    commentInputLabel: "输入评论",
+    commentEditInputLabel: "编辑评论",
+    replyInputLabel: "输入回复",
   },
   popover: {
     shareProfile: "分享个人主页",

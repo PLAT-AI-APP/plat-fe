@@ -192,6 +192,9 @@ const ko = {
     commentEditSave: "저장",
     commentEditCancel: "취소",
     replyPlaceholder: "답글을 입력해 주세요",
+    commentInputLabel: "댓글 입력",
+    commentEditInputLabel: "댓글 수정",
+    replyInputLabel: "답글 입력",
   },
   popover: {
     shareProfile: "프로필 공유하기",
