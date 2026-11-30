@@ -1,25 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React from "react";
 import { useTranslations } from "next-intl";
 import { useFaqListQuery } from "@/api/qna/getFaqList";
 import { ChipButton } from "@/components/ui/Button";
 import { buttonStyles } from "@/components/ui/buttonStyles";
 import { docsEntryPath } from "@/components/docs/docsPath";
 import { useLocaleStore } from "@/store/useLocaleStore";
+import { useQueryParamOption } from "@/hooks/navigation/useQueryParamOption";
 import { QueryStateBoundary } from "@/components/state";
-import { FAQ_CATEGORIES, type FaqCategory } from "@/type/qna";
+import { FAQ_CATEGORIES } from "@/type/qna";
 import CustomerServiceHeader from "./CustomerServiceHeader";
 import FaqAccordionItem from "./FaqAccordionItem";
 
 const SKELETON_ITEM_COUNT = 6;
+const CATEGORY_FILTERS = ["ALL", ...FAQ_CATEGORIES] as const;
 
 /** 자주 하는 질문. 카테고리 칩으로 거르고, 못 찾으면 1:1 문의로 넘긴다. */
 const FaqContents = () => {
   const t = useTranslations("customerService.faq");
   const appLocale = useLocaleStore((state) => state.locale);
-  const [category, setCategory] = useState<FaqCategory | "ALL">("ALL");
+  const [category, setCategory] = useQueryParamOption(
+    "category",
+    CATEGORY_FILTERS,
+    "ALL",
+  );
   const { data, isLoading, isError, error, refetch } = useFaqListQuery();
 
   const items = (data ?? []).filter(
@@ -31,7 +37,7 @@ const FaqContents = () => {
       <CustomerServiceHeader />
 
       <div className="flex flex-wrap gap-2">
-        {(["ALL", ...FAQ_CATEGORIES] as const).map((id) => (
+        {CATEGORY_FILTERS.map((id) => (
           <ChipButton
             key={id}
             selected={category === id}

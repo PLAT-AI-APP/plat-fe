@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRankingQuery } from "@/api/ranking/getRanking";
 import CharacterShowcase from "@/components/character/CharacterShowcase";
 import { EmptyState } from "@/components/state";
+import { useQueryParamOption } from "@/hooks/navigation/useQueryParamOption";
 import FilterDropdown from "../FilterDropdown";
 
 /**
@@ -12,8 +12,6 @@ import FilterDropdown from "../FilterDropdown";
  * "추천"은 이 섹션에 대응하는 근거가 서버에 없어 뺐습니다.
  */
 const OFFICIAL_SORTS = ["chats", "wish"] as const;
-type OfficialSortOption = (typeof OFFICIAL_SORTS)[number];
-
 const OFFICIAL_SORT_LABEL_KEYS = {
   chats: "officialPage.sortByChats",
   wish: "officialPage.sortWish",
@@ -26,7 +24,7 @@ const PAGE_SIZE = 24;
 
 const OfficialTabContents = () => {
   const t = useTranslations("officialPage");
-  const [sort, setSort] = useState<OfficialSortOption>("chats");
+  const [sort, setSort] = useQueryParamOption("sort", OFFICIAL_SORTS, "chats");
   // 공식만 모아 그 안에서 순위를 매깁니다. 기간 탭이 없는 화면이라 전체 기간 누적으로 봅니다.
   const { data, isPending, isError, error, refetch } = useRankingQuery({
     period: "ALL_TIME",

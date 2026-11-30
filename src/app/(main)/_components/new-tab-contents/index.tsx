@@ -1,16 +1,15 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { buildSearchHref, navigateShallow } from "@/lib/shallowUrl";
 import { useTranslations } from "next-intl";
 import { useRankingQuery } from "@/api/ranking/getRanking";
 import QueryStateBoundary from "@/components/state/QueryStateBoundary";
 import { CharacterCardSkeleton } from "@/components/character/character-card/CharacterCardSkeleton";
 import CharacterCard from "@/components/character/character-card";
 import CardGrid from "@/components/character/character-card/CardGrid";
+import { useQueryParamOption } from "@/hooks/navigation/useQueryParamOption";
 import NewCharacterHeader from "./_components/NewCharacterHeader";
 import {
-  RankingSortId,
+  RANKING_SORTS,
   SORT_TO_API,
 } from "../ranking-tab-contents/_components/rankingFilters";
 
@@ -19,29 +18,20 @@ const PAGE_SIZE = 24;
 /** 신작도 결국 신작들 사이의 랭킹이라 랭킹 API 를 scope=NEW 로 부른다. 등락 표시는 없다. */
 const NewTabContents = () => {
   const t = useTranslations();
-  const searchParams = useSearchParams();
-  const sort = (searchParams.get("sort") as RankingSortId) ?? "chats";
+  const [sort, setSort] = useQueryParamOption("sort", RANKING_SORTS, "chats");
 
   const { data, isPending, isPlaceholderData, isError, error, refetch } = useRankingQuery({
     period: "WEEKLY",
-    sort: SORT_TO_API[sort] ?? "CHAT",
+    sort: SORT_TO_API[sort],
     scope: "NEW",
     size: PAGE_SIZE,
   });
-
-  // 주소만 바꾼다(서버 렌더 왕복 없음). 화면은 useSearchParams 로 따라간다.
-  const handleSortChange = (next: RankingSortId) => {
-    navigateShallow(
-      buildSearchHref({ tab: "new", sort: next }, searchParams.toString()),
-      "replace",
-    );
-  };
 
   const items = data?.content ?? [];
 
   return (
     <div className="flex w-full flex-col gap-5 pt-5">
-      <NewCharacterHeader sort={sort} onSortChange={handleSortChange} />
+      <NewCharacterHeader sort={sort} onSortChange={setSort} />
 
       <QueryStateBoundary
         isPending={isPending}

@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, Search } from "@/icons";
 import Button from "@/components/ui/Button";
@@ -12,6 +13,7 @@ import type { EarningUniverseRow, UniverseEarningSort } from "@/type/earning";
 import CharacterThumb from "../_components/CharacterThumb";
 import ClearInputButton from "@/components/ui/ClearInputButton";
 import { useFillViewerName } from "@/hooks/data/useFillViewerName";
+import { buildSearchHref, navigateShallow } from "@/lib/shallowUrl";
 
 /** 서버가 정렬 기준대로 한 쪽에 20개씩 준다. */
 const PAGE_SIZE = 20;
@@ -129,12 +131,19 @@ const SortArrow = ({ desc }: { desc: boolean }) => (
 const CharacterEarningList = () => {
   const t = useTranslations("earnings");
   const fillViewerName = useFillViewerName();
-  const [sortKey, setSortKey] = useState<UniverseEarningSort>("TOTAL");
-  const [desc, setDesc] = useState(true);
+  // 정렬·검색어·쪽은 주소에 둔다 — 캐릭터의 일별 수익을 보고 돌아와도 보던 자리가 남는다.
+  const searchParams = useSearchParams();
+  const sortKey =
+    COLUMNS.find((column) => column.key === searchParams.get("sort"))?.key ??
+    "TOTAL";
+  const desc = searchParams.get("order") !== "asc";
+  const query = searchParams.get("q") ?? "";
+  const page = Math.max(
+    1,
+    Number.parseInt(searchParams.get("page") ?? "", 10) || 1,
+  );
   // 입력 중에는 찾지 않고, 엔터 · 검색 버튼을 눌렀을 때만 서버에 묻는다.
-  const [keyword, setKeyword] = useState("");
-  const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
+  const [keyword, setKeyword] = useState(query);
   const listTopRef = useRef<HTMLDivElement>(null);
 
   const { data, isPending, isError, error, refetch } = useEarningUniversesQuery(
@@ -149,24 +158,27 @@ const CharacterEarningList = () => {
   const rows = data?.content ?? [];
   const totalPages = Math.max(1, data?.page.totalPages ?? 1);
 
+  /** 값이 null 이면 주소에서 뺀다(기본값). */
+  const updateQuery = (updates: Record<string, string | null>) =>
+    navigateShallow(buildSearchHref(updates), "replace");
+
   const goPage = (next: number) => {
-    setPage(next);
+    updateQuery({ page: next === 1 ? null : String(next) });
     listTopRef.current?.scrollIntoView({ block: "start" });
   };
 
   const search = (value: string) => {
-    setQuery(value.trim());
-    setPage(1);
+    updateQuery({ q: value.trim() || null, page: null });
   };
 
   const sortBy = (key: UniverseEarningSort) => {
-    if (key === sortKey) {
-      setDesc((prev) => !prev);
-    } else {
-      setSortKey(key);
-      setDesc(true);
-    }
-    setPage(1);
+    // 같은 열을 다시 누르면 방향만 뒤집고, 다른 열은 큰 값부터 본다.
+    const isDescNext = key === sortKey ? !desc : true;
+    updateQuery({
+      sort: key === "TOTAL" ? null : key,
+      order: isDescNext ? null : "asc",
+      page: null,
+    });
   };
 
   return (
