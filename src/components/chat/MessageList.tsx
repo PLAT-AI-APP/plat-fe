@@ -11,6 +11,7 @@ import React, {
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { m } from "framer-motion";
 import { EASE_OUT } from "@/constants/motion";
+import { useStickToBottom } from "@/hooks/chat/useStickToBottom";
 import { cn } from "@/lib/utils";
 import { ChatMessageType } from "@/type/chat";
 import AiSuggestedChat from "./AiSuggestedChat";
@@ -369,6 +370,14 @@ const MessageList = memo(
       useFlushSync: false,
     });
 
+    const totalSize = virtualizer.getTotalSize();
+    const lastMessage = messages.at(-1);
+    const { pinToBottom } = useStickToBottom({
+      scrollContainer,
+      contentHeight: totalSize,
+      isForced: lastMessage?.role === "assistant" && Boolean(lastMessage.isStreaming),
+    });
+
     useLayoutEffect(() => {
       if (
         hasScrolledToLatestRef.current ||
@@ -404,15 +413,18 @@ const MessageList = memo(
       const hasSentMessage = current
         .slice(previousIndex + 1)
         .some((message) => message.role === "user");
-      if (hasSentMessage) virtualizer.scrollToEnd();
-    }, [lastMessageId, virtualizer]);
+      if (!hasSentMessage) return;
+
+      pinToBottom();
+      virtualizer.scrollToEnd();
+    }, [lastMessageId, pinToBottom, virtualizer]);
 
     return (
       <section
         ref={listRef}
         id="chat-message-list"
         className="relative w-full"
-        style={{ height: virtualizer.getTotalSize() }}
+        style={{ height: totalSize }}
       >
         {virtualizer.getVirtualItems().map((virtualMessage) => {
           const message = messages[virtualMessage.index];
