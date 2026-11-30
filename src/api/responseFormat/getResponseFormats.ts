@@ -3,6 +3,7 @@ import { authAxios } from "..";
 import { AppError } from "@/type/api";
 import type { ResponseFormatOption } from "@/type/chat";
 import { useAuthReady } from "@/hooks/data/useAuthReady";
+import { responseFormatQueryKeys } from "./queryKeys";
 
 const getResponseFormats = async () => {
   const response = await authAxios.get<ResponseFormatOption[]>("/response-formats");
@@ -15,7 +16,7 @@ export const useResponseFormatsQuery = () => {
   const authReady = useAuthReady();
 
   return useQuery<ResponseFormatOption[], AppError>({
-    queryKey: ["response-formats"],
+    queryKey: responseFormatQueryKeys.list(),
     queryFn: getResponseFormats,
     staleTime: 1000 * 60 * 30,
     enabled: authReady,

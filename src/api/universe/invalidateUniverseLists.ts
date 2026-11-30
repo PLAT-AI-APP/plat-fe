@@ -25,7 +25,7 @@ export const invalidateUniverseLists = (
   queryClient: QueryClient,
   universeId?: string,
 ) => {
-  void queryClient.invalidateQueries({ queryKey: ["get-user-universes"] });
+  void queryClient.invalidateQueries({ queryKey: userQueryKeys.allUniverses() });
   void queryClient.invalidateQueries({ queryKey: userQueryKeys.likedUniverses() });
   void queryClient.invalidateQueries({ queryKey: rankingQueryKeys.all() });
   void queryClient.invalidateQueries({
