@@ -7,14 +7,17 @@ import CharacterCard from "@/components/character/character-card";
 import CardGrid from "@/components/character/character-card/CardGrid";
 import { CharacterCardSkeleton } from "@/components/character/character-card/CharacterCardSkeleton";
 import { QueryStateBoundary } from "@/components/state";
+import ListErrorRow from "@/components/state/ListErrorRow";
 import {
   SEARCH_MIN_KEYWORD_LENGTH,
   isSearchableKeyword,
-  useSearchQuery,
+  useSearchInfiniteQuery,
 } from "@/api/search/getSearch";
 import type { SearchCardItem } from "@/api/search/getSearch";
 import { showAppToast } from "@/lib/toast";
 import { useRecentSearch } from "@/hooks/search/useRecentSearch";
+import { useInfiniteList } from "@/hooks/data/useInfiniteList";
+import { useQueryParamOption } from "@/hooks/navigation/useQueryParamOption";
 import { cn, formatStatCount } from "@/lib/utils";
 import { useLocaleStore } from "@/store/useLocaleStore";
 import SearchQueryBar from "./SearchQueryBar";
@@ -58,15 +61,23 @@ const SearchCardGrid = ({ items, isLoading }: SearchCardGridProps) => (
   </CardGrid>
 );
 
-type SearchTab = "all" | "character" | "user";
+const SEARCH_TABS = ["all", "character", "user"] as const;
+type SearchTab = (typeof SEARCH_TABS)[number];
 
 interface ResultSectionProps {
   title: string;
   count?: number;
+  /** 넘기면 "전체보기"를 둔다. 이미 한 가지만 보는 탭에서는 넘기지 않는다. */
+  onViewAll?: () => void;
   children: React.ReactNode;
 }
 
-const ResultSection = ({ title, count, children }: ResultSectionProps) => {
+const ResultSection = ({
+  title,
+  count,
+  onViewAll,
+  children,
+}: ResultSectionProps) => {
   const t = useTranslations();
 
   return (
@@ -82,12 +93,15 @@ const ResultSection = ({ title, count, children }: ResultSectionProps) => {
           )}
         </div>
 
-        <button
-          type="button"
-          className="body-5 text-font-2 transition-colors hover:text-font-1"
-        >
-          {t("characterShowcase.allView")}
-        </button>
+        {onViewAll && (
+          <button
+            type="button"
+            onClick={onViewAll}
+            className="body-5 shrink-0 text-font-2 transition-colors hover:text-font-1"
+          >
+            {t("characterShowcase.allView")}
+          </button>
+        )}
       </header>
 
       {children}
@@ -106,15 +120,28 @@ const SearchResultsContents = ({
   const router = useRouter();
   const locale = useLocaleStore((state) => state.locale);
   const { addKeyword, keywords, removeKeyword, clearAll } = useRecentSearch();
-  const [activeTab, setActiveTab] = useState<SearchTab>("all");
+  // 탭은 주소에 둔다 — 카드를 보고 돌아와도 보던 탭이 남는다.
+  const [activeTab, setActiveTab] = useQueryParamOption(
+    "tab",
+    SEARCH_TABS,
+    "all",
+  );
   const [queryDraft, setQueryDraft] = useState(initialQuery);
 
-  // 검색어가 바뀔 때만 다시 부릅니다. 탭 전환은 받아 둔 결과를 거르기만 하므로
-  // 같은 검색이 여러 번 집계되지 않습니다.
-  const { data, isPending, isPlaceholderData, isError, error, refetch } =
-    useSearchQuery({
-      q: initialQuery,
-    });
+  // 탭 전환은 받아 둔 결과를 거르기만 하고, 한 가지만 보는 탭에서 바닥까지 내리면 다음 쪽을 부릅니다.
+  const {
+    data,
+    isPending,
+    isPlaceholderData,
+    isError,
+    error,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useSearchInfiniteQuery({
+    q: initialQuery,
+  });
 
   // 주소창에 직접 짧은 검색어를 넣고 들어올 수 있습니다. 그때는 요청이 나가지 않으므로
   // 로딩 스켈레톤에 갇히지 않도록 여기서 따로 안내합니다.
@@ -122,12 +149,49 @@ const SearchResultsContents = ({
 
   // 화면의 "캐릭터"는 서버가 주는 세계관(universes) 결과를 보여 준다. 사용자가 고르는 단위가 세계관이라
   // 서버의 characters 결과와 세계관 탭은 쓰지 않는다.
-  const universes = data?.universes;
-  const users = data?.users;
-  const isEmpty =
-    !!data &&
-    universes!.page.totalElements === 0 &&
-    users!.page.totalElements === 0;
+  const firstPage = data?.pages[0];
+  const lastPage = data?.pages.at(-1);
+  const universeCount = firstPage?.universes.page.totalElements;
+  const userCount = firstPage?.users.page.totalElements;
+  const isEmpty = universeCount === 0 && userCount === 0;
+
+  const isCharacterTab = activeTab === "character";
+  const isUserTab = activeTab === "user";
+
+  // 응답 하나에 두 결과가 함께 오므로, 보고 있는 탭의 결과가 남았을 때만 다음 쪽을 부른다.
+  const { items: characterItems, sentinelRef: characterSentinelRef } = useInfiniteList(
+    {
+      data: data && { pages: data.pages.map((page) => page.universes) },
+      hasNextPage:
+        hasNextPage && !isPlaceholderData && lastPage?.universes.page.hasNext,
+      isFetchingNextPage,
+      fetchNextPage,
+    },
+    { enabled: isCharacterTab },
+  );
+  const { items: userItems, sentinelRef: userSentinelRef } = useInfiniteList(
+    {
+      data: data && { pages: data.pages.map((page) => page.users) },
+      hasNextPage:
+        hasNextPage && !isPlaceholderData && lastPage?.users.page.hasNext,
+      isFetchingNextPage,
+      fetchNextPage,
+    },
+    { enabled: isUserTab },
+  );
+
+  // 전체 탭은 두 결과를 첫 쪽만 미리 보여 준다.
+  const visibleUniverses = isCharacterTab
+    ? characterItems
+    : (firstPage?.universes.content ?? []);
+  const visibleUsers = isUserTab
+    ? userItems
+    : (firstPage?.users.content ?? []);
+
+  const handleViewAll = (tab: SearchTab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0 });
+  };
 
   // 다른 검색어로 다시 진입했을 때(뒤로가기 등) 입력창도 함께 갱신합니다.
   useEffect(() => {
@@ -161,7 +225,8 @@ const SearchResultsContents = ({
     }
 
     addKeyword(trimmedQuery);
-    router.push(`/search?q=${encodeURIComponent(trimmedQuery)}`);
+    const tabQuery = activeTab === "all" ? "" : `&tab=${activeTab}`;
+    router.push(`/search?q=${encodeURIComponent(trimmedQuery)}${tabQuery}`);
   };
 
   return (
@@ -233,29 +298,42 @@ const SearchResultsContents = ({
                 })
               : t("searchResults.empty")
           }
-          isError={isError}
+          // 다음 쪽만 실패한 것이면 받아 둔 결과는 두고 아래에 한 줄로 알린다.
+          isError={isError && !data}
           error={error}
           onRetry={() => refetch()}
         >
           {showCharacters && (
             <ResultSection
               title={t("searchResults.tabCharacter")}
-              count={universes?.page.totalElements}
+              count={universeCount}
+              onViewAll={
+                activeTab === "all"
+                  ? () => handleViewAll("character")
+                  : undefined
+              }
             >
-              <SearchCardGrid
-                items={universes?.content ?? []}
-                isLoading={isPending}
-              />
+              <SearchCardGrid items={visibleUniverses} isLoading={isPending} />
+              {isCharacterTab && (
+                <div
+                  ref={characterSentinelRef}
+                  aria-hidden="true"
+                  className="h-px"
+                />
+              )}
             </ResultSection>
           )}
 
           {showUsers && (
             <ResultSection
               title={t("searchResults.tabUser")}
-              count={users?.page.totalElements}
+              count={userCount}
+              onViewAll={
+                activeTab === "all" ? () => handleViewAll("user") : undefined
+              }
             >
               <CardGrid columns={3}>
-                {(users?.content ?? []).map((user) => (
+                {visibleUsers.map((user) => (
                   <UserResultCard
                     key={user.userId}
                     user={{
@@ -269,7 +347,21 @@ const SearchResultsContents = ({
                   />
                 ))}
               </CardGrid>
+              {isUserTab && (
+                <div
+                  ref={userSentinelRef}
+                  aria-hidden="true"
+                  className="h-px"
+                />
+              )}
             </ResultSection>
+          )}
+          {isError && data && (
+            <ListErrorRow
+              error={error}
+              onRetry={() => fetchNextPage()}
+              isRetrying={isFetchingNextPage}
+            />
           )}
         </QueryStateBoundary>
       </div>

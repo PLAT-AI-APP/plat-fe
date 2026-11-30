@@ -1,6 +1,6 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { authAxios, axiosInstance } from "..";
 import { AppError, PageWith } from "@/type/api";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -61,13 +61,21 @@ const getSearch = async (
   return response.data;
 };
 
+/** 한 응답에 세 결과가 같은 쪽 번호로 실리므로, 어느 하나라도 남았으면 다음 쪽이 있다. */
+const getNextSearchPage = ({ universes, users }: SearchResponse) =>
+  universes.page.hasNext || users.page.hasNext
+    ? universes.page.number + 1
+    : null;
+
 /**
  * 키워드 검색. 캐릭터·세계관·유저를 한 번에 받아 화면이 탭으로 나눠 그립니다.
  *
- * 서버가 이 요청 한 번을 검색어 집계로 세므로, 탭을 옮길 때마다 다시 부르면
- * 같은 검색이 여러 번 집계됩니다. 그래서 탭 전환은 받아 둔 결과를 거르기만 합니다.
+ * 탭 전환은 다시 부르지 않고 받아 둔 결과를 거르기만 합니다. 다음 쪽은 탭 안에서 바닥까지
+ * 내렸을 때만 부릅니다(같은 검색어는 서버가 한 시간에 한 번만 집계합니다).
  */
-export const useSearchQuery = (params: GetSearchParams) => {
+export const useSearchInfiniteQuery = (
+  params: Omit<GetSearchParams, "page">,
+) => {
   const isAuthReady = useAuthStore((state) => state.isAuthReady);
   const authenticated = useAuthReady();
   // 언어가 바뀌면 Accept-Language 헤더로 나가는 응답도 달라지므로 캐시 키에 반영합니다.
@@ -75,16 +83,18 @@ export const useSearchQuery = (params: GetSearchParams) => {
   // 19 토글·성인인증이 바뀌면 서버가 섞어 주는 결과도 달라진다.
   const adultMode = useAdultMode();
 
-  return useQuery<SearchResponse, AppError>({
+  return useInfiniteQuery<SearchResponse, AppError>({
     queryKey: searchQueryKeys.results({
       locale,
       authenticated,
       adultMode,
       q: params.q,
-      page: params.page,
       size: params.size,
     }),
-    queryFn: () => getSearch(params, authenticated),
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      getSearch({ ...params, page: pageParam as number }, authenticated),
+    getNextPageParam: getNextSearchPage,
     // 짧은 검색어는 서버가 400 으로 돌려보내므로 아예 보내지 않습니다.
     enabled: isSearchableKeyword(params.q) && isAuthReady,
     staleTime: 1000 * 60,

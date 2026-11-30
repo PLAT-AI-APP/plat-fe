@@ -1,8 +1,9 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { authAxios, axiosInstance } from "..";
 import { AppError, PageWith } from "@/type/api";
+import { getNextPageNumber } from "@/lib/pagination";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useLocaleStore } from "@/store/useLocaleStore";
 import { Tendency, useTendencyStore } from "@/store/useTendencyStore";
@@ -72,8 +73,8 @@ const getCategorySearch = async (
 };
 
 /** 카테고리(태그) 검색. 태그를 하나도 안 고르면 조건 없이 전체가 내려옵니다. */
-export const useCategorySearchQuery = (
-  params: GetCategorySearchParams = {},
+export const useCategorySearchInfiniteQuery = (
+  params: Omit<GetCategorySearchParams, "page"> = {},
 ) => {
   const isAuthReady = useAuthStore((state) => state.isAuthReady);
   const authenticated = useAuthReady();
@@ -84,7 +85,7 @@ export const useCategorySearchQuery = (
   // 19 토글·성인인증이 바뀌면 서버가 섞어 주는 결과도 달라진다.
   const adultMode = useAdultMode();
 
-  return useQuery<PageWith<CategoryCardItem>, AppError>({
+  return useInfiniteQuery<PageWith<CategoryCardItem>, AppError>({
     queryKey: searchQueryKeys.category({
       locale,
       authenticated,
@@ -92,10 +93,15 @@ export const useCategorySearchQuery = (
       tendency,
       tagIds: params.tagIds ?? [],
       sort: params.sort,
-      page: params.page,
       size: params.size,
     }),
-    queryFn: () => getCategorySearch({ ...params, tendency }, authenticated),
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      getCategorySearch(
+        { ...params, tendency, page: pageParam as number },
+        authenticated,
+      ),
+    getNextPageParam: getNextPageNumber,
     // 로그인 여부가 정해지기 전에 부르면 찜 여부 없는 응답이 캐시에 남습니다.
     enabled: isAuthReady,
     staleTime: 1000 * 60,
