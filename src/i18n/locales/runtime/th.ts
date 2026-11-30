@@ -360,6 +360,7 @@ const th: typeof en = {
     openMenu: "เปิดเมนูแชต",
     title: "แชตของฉัน",
     empty: "ยังไม่มีแชต",
+    noSearchResult: "ไม่พบผลการค้นหา",
   },
   fieldsExtra: {
     bioLabel: "แนะนำตัว",

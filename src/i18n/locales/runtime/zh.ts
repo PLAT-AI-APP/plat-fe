@@ -355,6 +355,7 @@ const zh: typeof en = {
     openMenu: "打开聊天菜单",
     title: "我的聊天",
     empty: "还没有聊天记录。",
+    noSearchResult: "没有搜索结果。",
   },
   fieldsExtra: {
     bioLabel: "简介",

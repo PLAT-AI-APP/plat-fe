@@ -366,6 +366,7 @@ const en = {
     openMenu: "Open chat menu",
     title: "My chats",
     empty: "No chats yet.",
+    noSearchResult: "No matching chats.",
   },
   fieldsExtra: {
     bioLabel: "Bio",

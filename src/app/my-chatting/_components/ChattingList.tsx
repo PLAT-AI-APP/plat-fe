@@ -6,7 +6,7 @@ import ListMotion from "@/components/motion/ListMotion";
 import { useTranslations } from "next-intl";
 import { useRoomListInfiniteQuery } from "@/api/room/getRoomList";
 import { useInfiniteList } from "@/hooks/data/useInfiniteList";
-import { InfiniteQueryBoundary } from "@/components/state";
+import { EmptyState, InfiniteQueryBoundary } from "@/components/state";
 import { resolveChatBlockedReason } from "@/lib/chatBlock";
 import { toRoomPreviewText } from "@/lib/chatText";
 import { fillUserName } from "@/lib/platParse";
@@ -88,6 +88,11 @@ const ChattingList = ({ searchQuery }: ChattingListProps) => {
         emptyMood="chat"
         emptyMessage={t("empty")}
       >
+        {/* 받아 둔 방에서 못 찾으면 아래 감지 지점이 다음 쪽을 마저 부른다. 끝까지 받고도 없을 때만 알린다. */}
+        {normalizedSearchQuery && filteredItems.length === 0 && !hasNextPage && (
+          <EmptyState mood="search" message={t("noSearchResult")} />
+        )}
+
         {/* 고정하면 맨 위로 미끄러져 올라가고, 지우면 접히며 아래 항목이 자리를 메운다 */}
         <ListMotion>
           <ul className="flex flex-col gap-2">

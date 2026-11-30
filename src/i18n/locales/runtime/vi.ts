@@ -364,6 +364,7 @@ const vi: typeof en = {
     openMenu: "Mở menu trò chuyện",
     title: "Chat của tôi",
     empty: "Chưa có cuộc trò chuyện nào.",
+    noSearchResult: "Không tìm thấy kết quả.",
   },
   fieldsExtra: {
     bioLabel: "Giới thiệu",

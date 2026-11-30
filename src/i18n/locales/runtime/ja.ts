@@ -357,6 +357,7 @@ const ja: typeof en = {
     openMenu: "チャットメニューを開く",
     title: "マイチャット",
     empty: "まだチャットがありません。",
+    noSearchResult: "検索結果がありません。",
   },
   fieldsExtra: {
     bioLabel: "紹介文",

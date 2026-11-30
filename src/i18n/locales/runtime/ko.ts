@@ -358,6 +358,7 @@ const ko: typeof en = {
     openMenu: "채팅방 메뉴 열기",
     title: "내 채팅",
     empty: "아직 대화한 채팅방이 없어요.",
+    noSearchResult: "검색 결과가 없어요.",
   },
   fieldsExtra: {
     bioLabel: "소개글",
