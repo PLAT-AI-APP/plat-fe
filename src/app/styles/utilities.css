@@ -157,26 +157,6 @@
 }
 
 /*
- * 콘텐츠 셸의 좁은 변형들.
- *
- * 설정(592px)·공지(620px)·내 채팅(860px)·스튜디오(700px)처럼 페이지마다
- * max-w-* 를 따로 달고 있었다. #page-content 가 이미 content-x 로 좌우 여백을
- * 주는 위에 페이지가 또 폭을 잡으니 여백이 두 번 들어가고, 값도 제각각이었다.
- *
- * --content-max-width 만 덮어쓰고 폭 계산은 content-shell 한 곳에 맡긴다.
- * (max-width 에 여백을 더해 content box 를 정확히 맞추는 계산이 거기 있다.)
- */
-@utility content-shell-narrow {
-  --content-max-width: 620px;
-  @apply content-shell;
-}
-
-@utility content-shell-mid {
-  --content-max-width: 860px;
-  @apply content-shell;
-}
-
-/*
  * 터치 히트 영역 보정.
  *
  * 아이콘 버튼이 size-4 ~ size-8(16~32px)로 만들어져 있어 터치 기기에서
