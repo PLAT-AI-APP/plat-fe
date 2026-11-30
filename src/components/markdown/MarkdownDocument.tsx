@@ -12,6 +12,10 @@ interface MarkdownDocumentProps {
    * 끄면(기본) 지금까지와 같다.
    */
   anchorHeadings?: boolean;
+  /**
+   * `~글자~` 처럼 물결표 하나도 취소선으로 볼지. 이용자가 쓴 글은 말끝의 물결표가 잦아 끈다(`~~글자~~` 만 취소선).
+   */
+  singleTilde?: boolean;
   /** 화면별로 일부 요소 모양만 바꿀 때. 넘긴 요소만 기본 모양을 덮는다. */
   components?: Partial<Components>;
 }
@@ -213,17 +217,18 @@ const markdownComponents: Partial<Components> = {
 const MarkdownDocument = ({
   content,
   anchorHeadings = false,
+  singleTilde = true,
   components,
 }: MarkdownDocumentProps) => (
   // 앱 전역이 pre-wrap 이라 마크다운이 블록 사이에 남기는 줄바꿈 문자가 빈 줄로 그려진다(약관 목록 항목이 한 줄씩 벌어짐).
   // contents 라 부모의 flex·gap 은 그대로 블록에 걸린다.
   <div className="contents whitespace-normal">
     <ReactMarkdown
-      remarkPlugins={
-        anchorHeadings
-          ? [remarkGfm, remarkBreaks, remarkHeadingIds]
-          : [remarkGfm, remarkBreaks]
-      }
+      remarkPlugins={[
+        [remarkGfm, { singleTilde }],
+        remarkBreaks,
+        ...(anchorHeadings ? [remarkHeadingIds] : []),
+      ]}
       components={components ? { ...markdownComponents, ...components } : markdownComponents}
     >
       {content}
