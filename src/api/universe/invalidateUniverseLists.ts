@@ -13,7 +13,6 @@ const HOME_UNIVERSE_LIST_ROOTS = new Set<unknown>([
   "get-new-work",
   "get-asset-preview",
   "get-all-characters",
-  "get-official-preview",
   "get-user-recommend",
 ]);
 

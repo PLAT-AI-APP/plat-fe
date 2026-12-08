@@ -42,8 +42,6 @@ const en: typeof ko = {
       assetView: "Show assets",
       assetLocked: "Locked asset",
       backToAssetGallery: "Back to asset gallery",
-      responseFormat: "Reply style",
-      responseFormatNotice: "Notes are charged for what each reply actually uses. The amount shown is for a typical turn and may differ slightly.",
       responseLength: "Reply length",
       responseLengthShort: "Short",
       responseLengthMedium: "Medium",

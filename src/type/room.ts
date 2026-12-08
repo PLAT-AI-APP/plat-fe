@@ -1,5 +1,5 @@
 import type { AppLocale } from "@/i18n/config";
-import type { ChatViewMode, ResponseFormatOption } from "@/type/chat";
+import type { ChatViewMode } from "@/type/chat";
 
 /** 백엔드 LanguageType. 채팅방 응답 언어를 가리킵니다. */
 export type RoomLanguage = "KO" | "EN" | "JA" | "ZH" | "TH" | "VI";
@@ -50,12 +50,8 @@ export interface Room {
   universeId: string;
   /** 이 방에서 쓰는 페르소나. 페르소나 선택 모달의 현재 선택 상태로 씁니다. */
   personaId: string;
-  /**
-   * 이 방이 지금 쓰는 응답 형식 코드. 고르지 않았거나 지금 시나리오가 허용하지 않으면 시나리오 기본 형식이다.
-   */
+  /** 이 방이 쓰는 응답 형식 코드. */
   responseFormatCode: string;
-  /** 지금 시나리오가 허용하는 응답 형식. 방에서 고를 수 있는 목록이다. */
-  allowedResponseFormats: ResponseFormatOption[];
   /**
    * 소설형 답변 길이. 소설형이면 유효 선택값(고른 적 없으면 MEDIUM), 그 밖의 형식이면 null 이다.
    * 서버가 아직 주지 않으면 없다.

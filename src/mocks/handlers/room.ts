@@ -7,7 +7,6 @@ import type {
   RoomMessage,
   ThumbnailRoom,
 } from "@/type/room";
-import { MOCK_RESPONSE_FORMATS } from "./chat";
 import { getMockUniverseDetail } from "./universe";
 
 interface MockMemoryEntry {
@@ -275,7 +274,6 @@ export const roomHandlers = [
       personaId: room.personaId,
       // 목 시나리오는 모두 채팅형·소설형을 허용한다.
       responseFormatCode: room.responseFormatCode,
-      allowedResponseFormats: MOCK_RESPONSE_FORMATS,
       // 소설형이면 유효 선택값(미설정은 보통), 그 외 형식이면 null 이다.
       responseLength:
         room.responseFormatCode === "NOVEL" ? (room.responseLength ?? "MEDIUM") : null,
@@ -472,23 +470,6 @@ export const roomHandlers = [
     room.personaId = personaId;
     return new HttpResponse(null, { status: 204 });
   }),
-
-  // 채팅방 응답 형식 변경. 지금 시나리오가 허용하지 않는 형식이면 400(서버와 동일)
-  http.patch(
-    /\/rooms\/([^/]+)\/response-format(?:\?.*)?$/,
-    async ({ request }) => {
-      const room = findRoom(request, /\/rooms\/([^/]+)\/response-format$/);
-      if (!room) return roomNotFound();
-
-      const { responseFormat } = (await request.json()) as { responseFormat?: string };
-      if (!MOCK_RESPONSE_FORMATS.some((format) => format.code === responseFormat)) {
-        return invalidInput({ responseFormat: "이 시나리오에서는 고를 수 없는 응답 형식입니다." });
-      }
-
-      room.responseFormatCode = responseFormat!;
-      return new HttpResponse(null, { status: 204 });
-    },
-  ),
 
   // 채팅방 답변 길이 수정. 소설형이 아니면 400(RESPONSE_LENGTH_NOT_ALLOWED, 서버와 동일)
   http.patch(

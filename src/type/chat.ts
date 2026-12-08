@@ -121,7 +121,7 @@ export interface ResponseFormatOption {
 /** GET /chat/models 응답 */
 export interface ChatCatalog {
   models: ChatModelOption[];
-  /** 켜진 응답 형식 전체. 방에서 고를 수 있는 형식은 방 정보의 allowedResponseFormats 다. */
+  /** 켜진 응답 형식 전체 */
   responseFormats: ResponseFormatOption[];
 }
 
@@ -138,7 +138,7 @@ export interface ChatStartRequest {
   generation: {
     /** 최대 4000자 */
     message: string;
-    /** ChatModelOption.name 값. 분량·요금은 방이 고른 응답 형식을 따른다(PATCH /rooms/{id}/response-format). */
+    /** ChatModelOption.name 값. */
     model: string;
   };
 }

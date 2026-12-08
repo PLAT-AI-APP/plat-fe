@@ -42,8 +42,6 @@ const vi: typeof ko = {
       assetView: "Hiển thị asset",
       assetLocked: "Tài nguyên đang khóa",
       backToAssetGallery: "Quay lại thư viện tài nguyên",
-      responseFormat: "Kiểu trả lời",
-      responseFormatNotice: "Note được trừ theo lượng thực tế sử dụng. Số hiển thị là ước tính cho một lượt trò chuyện thông thường.",
       responseLength: "Độ dài câu trả lời",
       responseLengthShort: "Ngắn",
       responseLengthMedium: "Vừa",

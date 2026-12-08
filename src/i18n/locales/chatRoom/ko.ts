@@ -40,8 +40,6 @@ const ko = {
       assetView: "에셋 보기",
       assetLocked: "잠긴 에셋",
       backToAssetGallery: "에셋 갤러리로 돌아가기",
-      responseFormat: "응답 형식",
-      responseFormatNotice: "노트는 쓴 만큼 빠져요. 표시된 노트는 보통 길이 대화 기준이라 실제와 조금 다를 수 있어요.",
       responseLength: "답변 길이",
       responseLengthShort: "짧게",
       responseLengthMedium: "보통",

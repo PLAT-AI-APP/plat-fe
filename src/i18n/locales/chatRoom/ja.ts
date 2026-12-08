@@ -42,8 +42,6 @@ const ja: typeof ko = {
       assetView: "アセット表示",
       assetLocked: "ロックされたアセット",
       backToAssetGallery: "アセットギャラリーに戻る",
-      responseFormat: "返信スタイル",
-      responseFormatNotice: "ノートは実際に使った分だけ消費されます。表示は一般的な長さの会話の目安で、実際とは少し異なる場合があります。",
       responseLength: "返信の長さ",
       responseLengthShort: "短め",
       responseLengthMedium: "標準",

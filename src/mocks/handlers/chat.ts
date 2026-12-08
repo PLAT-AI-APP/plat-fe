@@ -36,7 +36,7 @@ const chatAssetGallery: ChatAssetGalleryResponse = {
 };
 
 /** 서버 시드와 같은 응답 형식(채팅형·소설형). 이름·설명은 서버가 한국어 한 벌로 준다. */
-export const MOCK_RESPONSE_FORMATS: ChatCatalog["responseFormats"] = [
+const MOCK_RESPONSE_FORMATS: ChatCatalog["responseFormats"] = [
   { code: "CHAT", name: "채팅형", description: "메신저처럼 짧게 주고받는 대화" },
   { code: "NOVEL", name: "소설형", description: "지문과 묘사가 풍부한 서술" },
 ];
@@ -122,9 +122,6 @@ const chatStartError = (code: string, message: string, status: number) =>
   HttpResponse.json({ code, message }, { status });
 
 export const chatHandlers = [
-  // 시나리오에 붙일 수 있는 응답 형식(plat-app-api)
-  http.get(/\/response-formats(?:\?.*)?$/, () => HttpResponse.json(MOCK_RESPONSE_FORMATS)),
-
   http.get(/\/rooms\/([^/]+)\/assets(?:\?.*)?$/, () => {
     return HttpResponse.json(chatAssetGallery);
   }),

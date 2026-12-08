@@ -42,8 +42,6 @@ const th: typeof ko = {
       assetView: "แสดงแอสเซ็ต",
       assetLocked: "แอสเซ็ตที่ล็อกอยู่",
       backToAssetGallery: "กลับไปที่แกลเลอรีแอสเซ็ต",
-      responseFormat: "รูปแบบคำตอบ",
-      responseFormatNotice: "โน้ตจะถูกหักตามที่ใช้จริง จำนวนที่แสดงเป็นค่าประมาณสำหรับบทสนทนาความยาวปกติ",
       responseLength: "ความยาวคำตอบ",
       responseLengthShort: "สั้น",
       responseLengthMedium: "ปานกลาง",

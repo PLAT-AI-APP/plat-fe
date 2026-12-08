@@ -39,8 +39,6 @@ const zh: typeof ko = {
       assetView: "显示素材",
       assetLocked: "未解锁的素材",
       backToAssetGallery: "返回素材图库",
-      responseFormat: "回复形式",
-      responseFormatNotice: "笔记按实际使用量扣除。显示的数量以一般长度的对话为准，实际可能略有不同。",
       responseLength: "回复长度",
       responseLengthShort: "简短",
       responseLengthMedium: "适中",
