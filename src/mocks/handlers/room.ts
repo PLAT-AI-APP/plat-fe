@@ -24,10 +24,6 @@ export interface MockRoom {
   thumbnailUrl: string | null;
   personaName: string;
   isPinned: boolean;
-  /** 방이 고른 응답 형식 코드 */
-  responseFormatCode: string;
-  /** 소설형 답변 길이. 없으면 서버처럼 보통으로 본다. */
-  responseLength?: "SHORT" | "MEDIUM" | "LONG";
   language: RoomLanguage;
   memory: string;
   /** 지나온 대화(자동 요약). 최신 턴부터 담는다. */
@@ -64,7 +60,6 @@ export const rooms = new Map<string, MockRoom>([
       thumbnailUrl: "/images/sample.png",
       personaName: "왓슨",
       isPinned: true,
-      responseFormatCode: "NOVEL",
       language: "KO",
       memory: "",
       memoryEntries: [
@@ -122,7 +117,6 @@ export const rooms = new Map<string, MockRoom>([
       thumbnailUrl: "/images/sample.png",
       personaName: "학생회장",
       isPinned: false,
-      responseFormatCode: "NOVEL",
       language: "KO",
       memory: "",
       memoryEntries: [],
@@ -143,7 +137,6 @@ export const rooms = new Map<string, MockRoom>([
       thumbnailUrl: "/images/sample.png",
       personaName: "견습 마법사",
       isPinned: false,
-      responseFormatCode: "NOVEL",
       language: "KO",
       memory: "",
       memoryEntries: [],
@@ -251,7 +244,6 @@ export const roomHandlers = [
       thumbnailUrl: "/images/sample.png",
       personaName: "페르소나",
       isPinned: false,
-      responseFormatCode: "NOVEL",
       language: "KO",
       memory: "",
       memoryEntries: [],
@@ -272,11 +264,6 @@ export const roomHandlers = [
       roomId: room.roomId,
       universeId: room.universeId,
       personaId: room.personaId,
-      // 목 시나리오는 모두 채팅형·소설형을 허용한다.
-      responseFormatCode: room.responseFormatCode,
-      // 소설형이면 유효 선택값(미설정은 보통), 그 외 형식이면 null 이다.
-      responseLength:
-        room.responseFormatCode === "NOVEL" ? (room.responseLength ?? "MEDIUM") : null,
       // 서버처럼 그 방 세계관의 채팅방 기본 보기를 그대로 싣는다.
       defaultViewMode: getMockUniverseDetail(room.universeId).defaultViewMode ?? "CHAT",
       memory: room.memory,
@@ -470,28 +457,6 @@ export const roomHandlers = [
     room.personaId = personaId;
     return new HttpResponse(null, { status: 204 });
   }),
-
-  // 채팅방 답변 길이 수정. 소설형이 아니면 400(RESPONSE_LENGTH_NOT_ALLOWED, 서버와 동일)
-  http.patch(
-    /\/rooms\/([^/]+)\/response-length(?:\?.*)?$/,
-    async ({ request }) => {
-      const room = findRoom(request, /\/rooms\/([^/]+)\/response-length$/);
-      if (!room) return roomNotFound();
-
-      const { responseLength } = (await request.json()) as { responseLength?: string };
-      if (responseLength !== "SHORT" && responseLength !== "MEDIUM" && responseLength !== "LONG") {
-        return invalidInput({ responseLength: "답변 길이는 필수입니다." });
-      }
-      if (room.responseFormatCode !== "NOVEL") {
-        return invalidInput({
-          responseLength: "답변 길이는 소설형 채팅방에서만 변경할 수 있습니다.",
-        });
-      }
-
-      room.responseLength = responseLength;
-      return new HttpResponse(null, { status: 204 });
-    },
-  ),
 
   // 채팅방 응답 언어 수정
   http.patch(/\/rooms\/([^/]+)\/language(?:\?.*)?$/, async ({ request }) => {

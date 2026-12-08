@@ -44,7 +44,6 @@ import { useWalletStore } from "@/store/useWalletStore";
 import { TRANSITION } from "@/constants/motion";
 import { useFocusTrap } from "@/hooks/dom/useFocusTrap";
 import { useFullViewport } from "@/hooks/dom/useFullViewport";
-import ResponseLengthSetting from "./ResponseLengthSetting";
 
 /*
  * 유저노트 화면은 react-hook-form·zod 를 쓰는데, 그대로 가져오면 두 라이브러리(약 126KB)가
@@ -452,10 +451,6 @@ const ChattingSidebar = ({ roomId, toggleIsSidebar }: ChattingSidebarProps) => {
                               label={t("assetGallery")}
                               onClick={() => setSidebarDepth("ASSET_GALLERY")}
                             />
-                          </li>
-                          {/* 소설형 방에서만 보인다. 서버가 형식이 다르면 400 으로 거절한다. */}
-                          <li>
-                            <ResponseLengthSetting roomId={roomId} />
                           </li>
                         </menu>
                       </section>

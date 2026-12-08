@@ -95,34 +95,13 @@ export interface ChatModelOption {
   displayName: string;
   /** 서버가 주는 모델 설명. 한국어 한 벌만 내려옵니다. */
   description: string;
-  /**
-   * 응답 형식별 한 턴 예상 노트("약 N노트"). 요금은 쓴 토큰만큼이라 실제 차감은 대화 길이에 따라 다르다.
-   */
-  formatNoteEstimates: FormatNoteEstimate[];
-}
-
-/** 응답 형식 하나의 기준 대화 한 턴 노트 */
-export interface FormatNoteEstimate {
-  /** ResponseFormatOption.code */
-  responseFormat: string;
+  /** 기준 대화 한 턴 예상 노트("약 N노트"). 요금은 쓴 토큰만큼이라 실제 차감은 대화 길이에 따라 다르다. */
   estimatedNotes: number;
-}
-
-/**
- * 응답 형식(채팅형·소설형 등). 한 턴의 분량·문체·출력 상한을 정하고, 요금은 쓴 토큰만큼이라 형식이 곧 가격대다.
- * 이름·설명은 서버가 한국어 한 벌로 준다.
- */
-export interface ResponseFormatOption {
-  code: string;
-  name: string;
-  description: string;
 }
 
 /** GET /chat/models 응답 */
 export interface ChatCatalog {
   models: ChatModelOption[];
-  /** 켜진 응답 형식 전체 */
-  responseFormats: ResponseFormatOption[];
 }
 
 /** POST /chat 요청 */
@@ -162,7 +141,7 @@ export interface ChatStartResponse {
 }
 
 /**
- * 채팅방 메시지를 보여 주는 모양. FE 전용 보기 방식이라 응답 형식(서버가 답의 분량·문체를 바꾸는 것)과 다르다.
+ * 채팅방 메시지를 보여 주는 모양. FE 전용 보기 방식이라 서버 답변 내용은 바뀌지 않는다.
  * CHAT=말풍선(대화형), NOVEL=소설 문장처럼 이어서(소설형). 제작자가 세계관 기본값을 정하고 유저가 방에서 바꾼다.
  */
 export type ChatViewMode = "CHAT" | "NOVEL";
