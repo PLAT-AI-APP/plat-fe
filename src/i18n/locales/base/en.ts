@@ -155,13 +155,13 @@ const en: typeof ko = {
     },
     chatTurnDelete: {
       title: "Delete from here?",
-      description: "This exchange and everything after it will be deleted, and the story so far will return to before this point. This can't be undone, and notes already used won't be refunded.",
+      description: "This exchange and everything after it will be deleted. Anything already summarized in Past conversations stays, so edit it if needed. This can't be undone, and notes already used won't be refunded.",
       cancel: "Cancel",
       confirm: "Delete",
     },
     chatTurnRegenerate: {
       title: "Regenerate this reply?",
-      description: "Once the new reply is ready, everything after it will be deleted and the story so far will return to this point. This can't be undone.",
+      description: "Once the new reply is ready, everything after it will be deleted. Anything already summarized in Past conversations stays, so edit it if needed. This can't be undone.",
       cancel: "Cancel",
       confirm: "Regenerate",
     },

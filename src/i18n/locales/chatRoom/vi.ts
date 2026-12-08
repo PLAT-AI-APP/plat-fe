@@ -22,16 +22,13 @@ const vi: typeof ko = {
       memory: "Cuộc trò chuyện đã qua",
       pastConversations: "Cuộc trò chuyện đã qua",
       memoryDescription:
-        "Cuộc trò chuyện được tự động tóm tắt để nhân vật có thể ghi nhớ lâu hơn.",
+        "Cứ 20 tin nhắn sẽ được tự động tóm tắt để nhân vật ghi nhớ lâu hơn. Nội dung này vẫn giữ nguyên khi bạn xóa hoặc tạo lại hội thoại, nên hãy tự sửa những gì đã thay đổi.",
       memoryPlaceholder:
         "Hãy viết những điều bạn muốn nhân vật ghi nhớ từ các cuộc trò chuyện trước đây",
       memorySaveButton: "Lưu",
       memorySavedToast: "Đã lưu trí nhớ dài hạn",
-      memoryTurn: "Lượt {turn}",
-      memoryTurnRange: "Lượt {start}–{end}",
-      editMemory: "Sửa trí nhớ dài hạn",
-      memoryCancelButton: "Hủy",
-      memoryEmpty: "Chưa có cuộc trò chuyện nào được ghi nhớ",
+      memoryChangedToast:
+        "Cuộc trò chuyện vừa được tóm tắt lại. Nội dung mới nhất đã được tải, vui lòng chỉnh sửa lại.",
       persona: "Persona",
       userNote: "Ghi chú người dùng",
       assetGallery: "Thư viện asset",

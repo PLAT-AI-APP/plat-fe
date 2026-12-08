@@ -22,16 +22,13 @@ const ja: typeof ko = {
       memory: "過去の会話",
       pastConversations: "過去の会話",
       memoryDescription:
-        "会話を自動で要約し、キャラクターがより長く記憶できます。",
+        "会話20件ごとに自動で要約し、キャラクターがより長く記憶します。会話を削除したり作り直したりしても残るので、変わった内容は直接編集してください。",
       memoryPlaceholder:
         "これまでの会話の中で覚えておいてほしい内容を書いてください",
       memorySaveButton: "保存",
       memorySavedToast: "長期記憶が保存されました",
-      memoryTurn: "ターン {turn}",
-      memoryTurnRange: "ターン {start}〜{end}",
-      editMemory: "長期記憶を編集",
-      memoryCancelButton: "キャンセル",
-      memoryEmpty: "まだ記憶した会話がありません",
+      memoryChangedToast:
+        "その間に会話が新しく要約されました。最新の内容を読み込んだので、もう一度編集してください。",
       persona: "ペルソナ",
       userNote: "ユーザーノート",
       assetGallery: "アセットギャラリー",

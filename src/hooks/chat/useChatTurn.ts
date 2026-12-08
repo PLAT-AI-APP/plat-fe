@@ -229,7 +229,7 @@ export const useChatTurn = ({
       }
 
       void queryClient.invalidateQueries({ queryKey: roomQueryKeys.lists() });
-      // 지나온 대화는 요약이 비동기로 바뀌고, 재생성이면 그 턴 이전으로 되돌아간다.
+      // 지나온 대화는 요약이 비동기로 바뀐다.
       void queryClient.invalidateQueries({ queryKey: roomQueryKeys.detail(roomId) });
       // 답에 새 에셋이 나왔으면 갤러리에서 풀린다.
       void queryClient.invalidateQueries({

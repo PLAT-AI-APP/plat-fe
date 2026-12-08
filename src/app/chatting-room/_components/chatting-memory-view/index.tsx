@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState, type UIEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { useDeleteRoomMemoryEntryMutation } from "@/api/room/deleteRoomMemoryEntry";
-import { useRoomMemoryInfiniteQuery } from "@/api/room/getRoomMemory";
-import { usePatchRoomMemoryEntryMutation } from "@/api/room/patchRoomMemoryEntry";
+import { useRoomMemoryQuery, type RoomMemory } from "@/api/room/getRoomMemory";
+import {
+  CHAT_MEMORY_CHANGED_CODE,
+  usePatchRoomMemoryMutation,
+} from "@/api/room/patchRoomMemory";
 import { ArrowLeft, Storage } from "@/icons";
-import EmptyState from "@/components/state/EmptyState";
+import { useAutoResizeTextarea } from "@/hooks/form/useAutoResizeTextarea";
 import { showAppToast } from "@/lib/toast";
-import type { ChatMemoryEntry } from "@/type/chat";
-import MemoryItem from "./_components/MemoryItem";
 
-/** 목록 끝에서 이만큼(px) 안쪽으로 내려오면 다음 쪽을 받는다. */
-const LOAD_MORE_THRESHOLD = 120;
+/** 서버 PatchRoomMemoryRequest.MAX_LENGTH 와 같다. */
+const MEMORY_MAX_LENGTH = 2000;
+const MEMORY_MIN_ROWS = 6;
+/** 유저노트보다 긴 글이라 더 늘린다. 넘치면 입력칸 안에서 스크롤한다. */
+const MEMORY_MAX_ROWS = 20;
 
 interface ChattingMemoryViewProps {
   roomId: string;
@@ -27,29 +30,17 @@ const ChattingMemoryView = ({
   onDirtyChange,
 }: ChattingMemoryViewProps) => {
   const t = useTranslations("chatRoom.sidebar");
-  const { data, isSuccess, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useRoomMemoryInfiniteQuery(roomId);
-  const { mutate: patchMemoryEntry, isPending: isPatching } =
-    usePatchRoomMemoryEntryMutation();
-  const { mutate: deleteMemoryEntry } = useDeleteRoomMemoryEntryMutation();
-  const [editingMemoryId, setEditingMemoryId] = useState<string | null>(null);
-  const [draft, setDraft] = useState("");
+  const { data: saved, refetch } = useRoomMemoryQuery(roomId);
+  const { mutate: patchMemory, isPending } = usePatchRoomMemoryMutation();
+  // 고치기 시작한 시점의 throughMessageId 를 함께 쥔다. 그 뒤 새로 요약된 기억을 옛 내용으로 덮지 않기 위해서다.
+  const [draft, setDraft] = useState<RoomMemory | null>(null);
 
-  // 수정·삭제 뒤 목록을 다시 받으면 쪽 경계가 밀려 같은 항목이 두 쪽에 걸칠 수 있어 id 로 한 번만 남긴다.
-  const memories = useMemo(() => {
-    const seen = new Set<string>();
-    return (data?.pages ?? [])
-      .flatMap((page) => page.content)
-      .filter((memory) => {
-        if (seen.has(memory.id)) return false;
-        seen.add(memory.id);
-        return true;
-      });
-  }, [data]);
-
-  // 고치던 항목의 원래 내용과 달라졌을 때만 저장하지 않은 수정으로 본다.
-  const editingMemory = memories.find((memory) => memory.id === editingMemoryId);
-  const isDirty = editingMemory !== undefined && draft !== editingMemory.content;
+  const value = draft?.memory ?? saved?.memory ?? "";
+  const isDirty = draft !== null && draft.memory.trim() !== saved?.memory.trim();
+  const { textareaRef } = useAutoResizeTextarea({
+    maxRows: MEMORY_MAX_ROWS,
+    value,
+  });
 
   useEffect(() => {
     onDirtyChange?.(isDirty);
@@ -57,59 +48,39 @@ const ChattingMemoryView = ({
   // 화면이 닫히면 더는 고치던 내용이 없다.
   useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
 
-  const handleStartEdit = (memory: ChatMemoryEntry) => {
-    // 선택한 항목 내용을 편집 상태로 분리
-    setEditingMemoryId(memory.id);
-    setDraft(memory.content);
+  const handleChange = (memory: string) => {
+    setDraft({
+      memory,
+      throughMessageId: (draft ?? saved)?.throughMessageId ?? null,
+    });
   };
 
-  const handleCancelEdit = () => {
-    // 목록 변경 없이 임시 편집 상태 초기화
-    setEditingMemoryId(null);
-    setDraft("");
-  };
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!draft || isPending) return;
 
-  const handleSaveEdit = () => {
-    // 서버는 공백뿐인 내용을 받지 않고, 저장 중 다시 누르면 같은 수정이 두 번 나간다.
-    if (!editingMemoryId || isPatching || draft.trim() === "") return;
-
-    patchMemoryEntry(
-      { roomId, memoryId: editingMemoryId, content: draft },
+    patchMemory(
+      { roomId, ...draft, memory: draft.memory.trim() },
       {
         onSuccess: () => {
+          setDraft(null);
           showAppToast("success", t("memorySavedToast"));
-          setEditingMemoryId(null);
-          setDraft("");
+        },
+        onError: async (error) => {
+          if (error.code !== CHAT_MEMORY_CHANGED_CODE) return;
+          await refetch();
+          setDraft(null);
+          showAppToast("info", t("memoryChangedToast"));
         },
       },
     );
-  };
-
-  const handleDeleteMemory = (memoryId: string) => {
-    deleteMemoryEntry(
-      { roomId, memoryId },
-      {
-        onSuccess: () => {
-          if (editingMemoryId !== memoryId) return;
-          setEditingMemoryId(null);
-          setDraft("");
-        },
-      },
-    );
-  };
-
-  const handleScroll = (event: UIEvent<HTMLDivElement>) => {
-    const { scrollTop, clientHeight, scrollHeight } = event.currentTarget;
-    const isNearEnd =
-      scrollHeight - scrollTop - clientHeight < LOAD_MORE_THRESHOLD;
-
-    if (isNearEnd && hasNextPage && !isFetchingNextPage) {
-      void fetchNextPage();
-    }
   };
 
   return (
-    <div className="flex h-full flex-col gap-5 overflow-hidden bg-dark p-5">
+    <form
+      onSubmit={handleSubmit}
+      className="flex h-full flex-col gap-5 overflow-hidden bg-dark p-5"
+    >
       <button
         type="button"
         onClick={onBack}
@@ -119,7 +90,7 @@ const ChattingMemoryView = ({
         <ArrowLeft className="size-5" />
       </button>
 
-      <section className="flex min-h-0 flex-1 flex-col gap-5">
+      <section className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
         <header className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <Storage className="size-6 text-font-2" />
@@ -128,35 +99,37 @@ const ChattingMemoryView = ({
           <p className="body-6 text-font-2">{t("memoryDescription")}</p>
         </header>
 
-        {isSuccess && memories.length === 0 ? (
-          <EmptyState
-            size="sm"
-            mood="sleep"
-            message={t("memoryEmpty")}
-            className="flex-1"
-          />
-        ) : (
-          <div
-            onScroll={handleScroll}
-            className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
-          >
-            {memories.map((memory) => (
-              <MemoryItem
-                key={memory.id}
-                memory={memory}
-                isEditing={editingMemoryId === memory.id}
-                draft={editingMemoryId === memory.id ? draft : memory.content}
-                onChangeDraft={setDraft}
-                onStartEdit={() => handleStartEdit(memory)}
-                onCancelEdit={handleCancelEdit}
-                onSave={handleSaveEdit}
-                onDelete={() => handleDeleteMemory(memory.id)}
-              />
-            ))}
+        <div className="flex flex-col gap-3">
+          <div className="flex rounded-lg border border-main bg-darkest px-2 py-3 transition-colors focus-within:field-focus!">
+            <textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(event) => handleChange(event.target.value)}
+              readOnly={!saved || isPending}
+              rows={MEMORY_MIN_ROWS}
+              maxLength={MEMORY_MAX_LENGTH}
+              placeholder={t("memoryPlaceholder")}
+              aria-label={t("pastConversations")}
+              className="focus-ring-none body-6 custom-scrollbar w-full resize-none bg-transparent text-font-1 outline-none placeholder:text-font-disabled"
+            />
           </div>
-        )}
+
+          <div className="flex items-center justify-between">
+            <span className="body-7 text-font-2">
+              {value.length}/{MEMORY_MAX_LENGTH}
+            </span>
+
+            <button
+              type="submit"
+              disabled={isPending || !isDirty}
+              className="body-7 rounded border border-main bg-btn-hover px-3 py-1 text-font-1 transition-colors hover:bg-card-selected disabled:cursor-default disabled:opacity-50"
+            >
+              {t("memorySaveButton")}
+            </button>
+          </div>
+        </div>
       </section>
-    </div>
+    </form>
   );
 };
 
