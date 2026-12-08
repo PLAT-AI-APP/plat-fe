@@ -35,18 +35,6 @@ const chatAssetGallery: ChatAssetGalleryResponse = {
   visibleCount: 4,
 };
 
-/** 서버 시드와 같은 응답 형식(채팅형·소설형). 이름·설명은 서버가 한국어 한 벌로 준다. */
-export const MOCK_RESPONSE_FORMATS: ChatCatalog["responseFormats"] = [
-  { code: "CHAT", name: "채팅형", description: "메신저처럼 짧게 주고받는 대화" },
-  { code: "NOVEL", name: "소설형", description: "지문과 묘사가 풍부한 서술" },
-];
-
-/** 형식별 한 턴 예상 노트(채팅형, 소설형). 값은 AI 모델 단가표 기준 서버 계산과 같다. */
-const estimates = (chat: number, novel: number) => [
-  { responseFormat: "CHAT", estimatedNotes: chat },
-  { responseFormat: "NOVEL", estimatedNotes: novel },
-];
-
 /** 백엔드 ChatModel enum 중 화면 테스트에 필요한 일부만 추립니다. */
 const CHAT_CATALOG: ChatCatalog = {
   models: [
@@ -56,7 +44,7 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "ANTHROPIC",
       displayName: "Claude Sonnet 5.5",
       description: "자연스럽고 세심한 대화와 균형 잡힌 창작 응답에 적합한 모델.",
-      formatNoteEstimates: estimates(6, 22),
+      estimatedNotes: 22,
     },
     {
       name: "CLAUDE_HAIKU_4_5",
@@ -64,7 +52,7 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "ANTHROPIC",
       displayName: "Claude Haiku 4.5",
       description: "빠른 응답이 필요한 가벼운 일상 대화에 적합한 모델.",
-      formatNoteEstimates: estimates(3, 11),
+      estimatedNotes: 11,
     },
     {
       name: "GEMINI_3_8_FLASH",
@@ -72,7 +60,7 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "GOOGLE",
       displayName: "Gemini 3.8 Flash",
       description: "빠른 속도로 아이디어를 주고받는 경쾌한 대화에 적합한 모델.",
-      formatNoteEstimates: estimates(3, 9),
+      estimatedNotes: 9,
     },
     {
       name: "GPT_6_SOL",
@@ -80,10 +68,9 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "OPENAI",
       displayName: "GPT-6 Sol",
       description: "복잡한 요청을 이해하고 안정적으로 대화를 이어가는 데 적합한 모델.",
-      formatNoteEstimates: estimates(6, 22),
+      estimatedNotes: 22,
     },
   ],
-  responseFormats: MOCK_RESPONSE_FORMATS,
 };
 
 const SUPPORTED_CHAT_MODELS = new Set(CHAT_CATALOG.models.map((model) => model.name));
@@ -122,9 +109,6 @@ const chatStartError = (code: string, message: string, status: number) =>
   HttpResponse.json({ code, message }, { status });
 
 export const chatHandlers = [
-  // 시나리오에 붙일 수 있는 응답 형식(plat-app-api)
-  http.get(/\/response-formats(?:\?.*)?$/, () => HttpResponse.json(MOCK_RESPONSE_FORMATS)),
-
   http.get(/\/rooms\/([^/]+)\/assets(?:\?.*)?$/, () => {
     return HttpResponse.json(chatAssetGallery);
   }),

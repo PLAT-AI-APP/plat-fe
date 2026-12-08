@@ -13,7 +13,6 @@ const ADULT_SCOPED_ROOTS = new Set<unknown>([
   "get-new-work",
   "get-asset-preview",
   "get-all-characters",
-  "get-official-preview",
   "get-user-recommend",
   "get-home-banners",
   "get-search",

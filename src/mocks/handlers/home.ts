@@ -98,32 +98,6 @@ const USER_RECOMMEND_ITEMS = Array.from({ length: 24 }, (_, index) => {
   };
 });
 
-const OFFICIAL_PREVIEW_ITEMS = Array.from({ length: 24 }, (_, index) => {
-  const seed = NEW_WORK_SEEDS[index % NEW_WORK_SEEDS.length];
-
-  return {
-    universeId: `official-preview-${index}`,
-    images: [`https://picsum.photos/seed/official-preview-${index}/374/490`],
-    title: seed.title,
-    description: seed.description,
-    tags: ["일상", "판타지"],
-    chatCount: seed.chatCount,
-    // 대화 수와 일부러 반대로 준다 — 정렬을 바꿨을 때 순서가 실제로 뒤집히는지 보이도록.
-    likeCount: 1000 - seed.chatCount,
-    remainingFreeChatCount: 5,
-    scenarios: [
-      {
-        episodeNo: 1,
-        // 실서버 ScenarioPreview는 displayOrder도 함께 내려주지만 프론트 타입엔 없어 화면엔 안 쓰입니다.
-        displayOrder: 1,
-        title: "첫 만남",
-        content:
-          "방과 후 과학실에서 정체를 알 수 없는 캐릭터와 처음 마주치는 장면",
-      },
-    ],
-  };
-});
-
 const ASSET_PREVIEW_ITEMS = Array.from({ length: 24 }, (_, index) => {
   const seed = NEW_WORK_SEEDS[index % NEW_WORK_SEEDS.length];
 
@@ -244,21 +218,6 @@ export const homeHandlers = [
       },
       content,
     });
-  }),
-
-  http.get(endpoint("/home/official-preview"), ({ request }) => {
-    const url = new URL(request.url);
-    const page = Number(url.searchParams.get("page") ?? 0);
-    const size = Number(url.searchParams.get("size") ?? 10);
-    const sort = url.searchParams.get("sort") ?? "CHAT";
-    const start = page * size;
-
-    // 서버처럼 누적 카운터로 줄 세웁니다.
-    const sorted = [...OFFICIAL_PREVIEW_ITEMS].sort((a, b) =>
-      sort === "LIKE" ? b.likeCount - a.likeCount : b.chatCount - a.chatCount,
-    );
-
-    return HttpResponse.json(sorted.slice(start, start + size));
   }),
 
   // 상황 에셋이 많은 캐릭터 상위 3편. 페이지가 없어 항상 같은 3건입니다.

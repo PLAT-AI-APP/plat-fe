@@ -42,11 +42,8 @@ import { useDialogStore } from "@/store/useDialogStore";
 import { useModalStore } from "@/store/useModalStore";
 import { useWalletStore } from "@/store/useWalletStore";
 import { TRANSITION } from "@/constants/motion";
-import { IS_RESPONSE_FORMAT_SELECTABLE } from "@/constants/responseFormat";
 import { useFocusTrap } from "@/hooks/dom/useFocusTrap";
 import { useFullViewport } from "@/hooks/dom/useFullViewport";
-import ResponseFormatSetting from "./ResponseFormatSetting";
-import ResponseLengthSetting from "./ResponseLengthSetting";
 
 /*
  * 유저노트 화면은 react-hook-form·zod 를 쓰는데, 그대로 가져오면 두 라이브러리(약 126KB)가
@@ -455,10 +452,6 @@ const ChattingSidebar = ({ roomId, toggleIsSidebar }: ChattingSidebarProps) => {
                               onClick={() => setSidebarDepth("ASSET_GALLERY")}
                             />
                           </li>
-                          {/* 소설형 방에서만 보인다. 서버가 형식이 다르면 400 으로 거절한다. */}
-                          <li>
-                            <ResponseLengthSetting roomId={roomId} />
-                          </li>
                         </menu>
                       </section>
 
@@ -508,12 +501,6 @@ const ChattingSidebar = ({ roomId, toggleIsSidebar }: ChattingSidebarProps) => {
                               }
                             />
                           </li>
-                          {/* 응답 형식은 소설형 하나로만 서비스해 고르지 않는다. 다시 열 때는 상수를 켠다. */}
-                          {IS_RESPONSE_FORMAT_SELECTABLE && (
-                            <li>
-                              <ResponseFormatSetting roomId={roomId} />
-                            </li>
-                          )}
                           {isUniverseOpen && (
                             <li>
                               <SidebarMenuItem

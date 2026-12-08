@@ -150,13 +150,13 @@ const vi: typeof ko = {
     },
     chatTurnDelete: {
       title: "Xóa từ đây?",
-      description: "Đoạn hội thoại này và mọi thứ sau đó sẽ bị xóa, phần hội thoại đã qua cũng quay về trước thời điểm này. Không thể khôi phục và ghi chú đã dùng sẽ không được hoàn lại.",
+      description: "Đoạn hội thoại này và mọi thứ sau đó sẽ bị xóa. Nội dung đã tóm tắt trong Cuộc trò chuyện đã qua vẫn được giữ, hãy tự sửa nếu cần. Không thể khôi phục và ghi chú đã dùng sẽ không được hoàn lại.",
       cancel: "Hủy",
       confirm: "Xóa",
     },
     chatTurnRegenerate: {
       title: "Tạo lại câu trả lời này?",
-      description: "Khi câu trả lời mới hoàn tất, mọi hội thoại sau đó sẽ bị xóa và phần hội thoại đã qua quay về thời điểm này. Không thể khôi phục.",
+      description: "Khi câu trả lời mới hoàn tất, mọi hội thoại sau đó sẽ bị xóa. Nội dung đã tóm tắt trong Cuộc trò chuyện đã qua vẫn được giữ, hãy tự sửa nếu cần. Không thể khôi phục.",
       cancel: "Hủy",
       confirm: "Tạo lại",
     },
