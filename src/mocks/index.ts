@@ -23,6 +23,7 @@ import { searchHandlers } from "./handlers/search";
 import { earningHandlers } from "./handlers/earning";
 import { verificationHandlers } from "./handlers/verification";
 import { systemHandlers } from "./handlers/system";
+import { qnaHandlers } from "./handlers/qna";
 
 /**
  * 모든 핸들러를 하나의 배열로 통합합니다.
@@ -57,4 +58,5 @@ export const handlers = [
   ...roomHandlers,
   ...searchHandlers,
   ...earningHandlers,
+  ...qnaHandlers,
 ];

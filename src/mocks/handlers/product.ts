@@ -7,7 +7,7 @@ type ProductPlatform = (typeof PRODUCT_PLATFORMS)[number];
 
 // 실서버 CreditProductResponse는 platform 필드도 함께 내려주지만, plat-fe는 웹만 서빙해
 // 프론트 Product 타입에는 그 필드가 없습니다. 실제 응답 모양에 맞추기 위해 목업에만 추가합니다.
-const mockProducts: (Product & { platform: ProductPlatform })[] = [
+export const mockProducts: (Product & { platform: ProductPlatform })[] = [
   {
     code: "NOTE_5000",
     productId: 1,
