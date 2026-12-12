@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { isMockingEnabled } from "@/lib/apiMocking";
 import CharacterDetailContent from "./_components/detail-content";
 
 const DEFAULT_TITLE = "캐릭터 정보";
@@ -16,7 +17,8 @@ export async function generateMetadata({
 }: CharacterDetailPageProps): Promise<Metadata> {
   const { id } = await params;
   const baseUri = process.env.NEXT_PUBLIC_BASE_URI?.replace(/\/$/, "");
-  if (!baseUri || !/^\d+$/.test(id)) return { title: DEFAULT_TITLE };
+  // 목업일 때는 실제 서버에 묻지 않는다(화면이 받은 이름으로 제목을 바꾼다).
+  if (isMockingEnabled || !baseUri || !/^\d+$/.test(id)) return { title: DEFAULT_TITLE };
 
   try {
     const response = await fetch(`${baseUri}/universe/${id}`, {
