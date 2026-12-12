@@ -1,9 +1,11 @@
 import { http, HttpResponse, delay } from "msw";
 import { endpoint, pathValue } from "../utils";
+import { chatUrl } from "../apiBase";
 import type {
   ChatAssetGalleryItem,
   ChatAssetGalleryResponse,
   ChatCatalog,
+  ChatRegenerateRequest,
   ChatStartRequest,
 } from "@/type/chat";
 import { rooms, nextMessageId } from "./room";
@@ -81,6 +83,8 @@ interface MockChatTurn {
   roomId: string;
   /** SSE로 흘려보낼 토큰 조각들. 인덱스가 곧 이벤트 id(Last-Event-ID)입니다. */
   tokens: string[];
+  /** 다시 만들기면 답이 끝난 뒤 바꿔 끼울 옛 답의 id. */
+  replacesMessageId?: string;
 }
 
 /** room.ts 의 MockRoom.messages 뒤에 이어 붙일 다음 메시지를 만듭니다. */
@@ -187,6 +191,43 @@ export const chatHandlers = [
     return HttpResponse.json({ turnId: body.chatTurnId });
   }),
 
+  // 마지막 답 다시 만들기. 스트림은 일반 턴과 같고, 끝나면 옛 답이 새 답으로 바뀐다.
+  http.post(chatUrl("/chat/regenerate"), async ({ request }) => {
+    const body = (await request.json()) as Partial<ChatRegenerateRequest>;
+
+    if (!body.chatTurnId) {
+      return chatStartError("CHAT_TURN_ID_REQUIRED", "chatTurnId가 없습니다.", 400);
+    }
+    const room = body.context?.roomId ? rooms.get(body.context.roomId) : undefined;
+    if (!room) {
+      return chatStartError("CHAT_ROOM_NOT_FOUND", "채팅방을 찾을 수 없습니다.", 404);
+    }
+    if (!body.generation?.model || !SUPPORTED_CHAT_MODELS.has(body.generation.model)) {
+      return chatStartError("CHAT_MODEL_UNSUPPORTED", "지원하지 않는 모델입니다.", 400);
+    }
+
+    const index = room.messages.findIndex((message) => message.messageId === body.messageId);
+    if (index < 0) {
+      return chatStartError("CHAT_MESSAGE_NOT_FOUND", "메시지를 찾을 수 없습니다.", 404);
+    }
+    const question = room.messages[index - 1];
+    const isLastAnswer = index === room.messages.length - 1 && room.messages[index].type === "AI";
+    if (!isLastAnswer || question?.type !== "USER") {
+      return chatStartError("CHAT_REGENERATE_NOT_ANSWER", "다시 만들 수 없는 메시지입니다.", 400);
+    }
+    if (chatTurns.has(body.chatTurnId)) {
+      return chatStartError("CHAT_TURN_DUPLICATED", "이미 처리 중이거나 종료된 채팅 턴입니다.", 409);
+    }
+
+    chatTurns.set(body.chatTurnId, {
+      roomId: room.roomId,
+      tokens: buildReplyTokens(`(다시 생각해 보며) ${question.content}`),
+      replacesMessageId: body.messageId,
+    });
+
+    return HttpResponse.json({ turnId: body.chatTurnId });
+  }),
+
   /**
    * 턴 출력 스트림(SSE). msw는 별도 SSE 헬퍼도 제공하지만, 실제 fetch+ReadableStream 클라이언트
    * (chatStream.ts)의 파싱 로직을 그대로 검증할 수 있도록 원시 ReadableStream으로 text/event-stream을
@@ -213,17 +254,26 @@ export const chatHandlers = [
         // 실제 서버 순서: 토큰 → answer_done → (추천 ON이면 recommendations) → done.
         // answer_done 시점에 답변은 이미 저장됐으니 목록에도 먼저 반영합니다.
         const room = rooms.get(turn.roomId);
-        if (room) room.messages.push(buildMessage("AI", turn.tokens.join("")));
+        if (room) {
+          if (turn.replacesMessageId) {
+            room.messages = room.messages.filter(
+              (message) => message.messageId !== turn.replacesMessageId,
+            );
+          }
+          room.messages.push(buildMessage("AI", turn.tokens.join("")));
+        }
 
         let eventId = turn.tokens.length;
         controller.enqueue(encoder.encode(`id:${eventId++}\nevent:answer_done\ndata:\n\n`));
-        // 방 상세 목업이 추천을 항상 켠 채로 내려주므로 여기서도 항상 보냅니다. 별도 생성이라 조금 늦게 옵니다.
-        await delay(400);
-        controller.enqueue(
-          encoder.encode(
-            `id:${eventId++}\nevent:recommendations\ndata:${JSON.stringify({ items: MOCK_RECOMMENDATIONS })}\n\n`,
-          ),
-        );
+        // 방에서 추천을 켠 경우에만 보냅니다. 별도 생성이라 조금 늦게 옵니다.
+        if (room?.answerRecommendationEnabled ?? true) {
+          await delay(400);
+          controller.enqueue(
+            encoder.encode(
+              `id:${eventId++}\nevent:recommendations\ndata:${JSON.stringify({ items: MOCK_RECOMMENDATIONS })}\n\n`,
+            ),
+          );
+        }
         controller.enqueue(encoder.encode(`id:${eventId}\nevent:done\ndata:\n\n`));
         if (turnId) chatTurns.delete(turnId);
         controller.close();

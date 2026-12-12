@@ -1,5 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { endpoint, pathValue } from "../utils";
+import { apiUrl } from "../apiBase";
 import type {
   CreateRoomRequest,
   Room,
@@ -17,6 +18,8 @@ export interface MockRoom {
   thumbnailUrl: string | null;
   personaName: string;
   isPinned: boolean;
+  /** 답변 추천 사용 여부. 없으면 켜짐. */
+  answerRecommendationEnabled?: boolean;
   language: RoomLanguage;
   memory: string;
   userNote: string;
@@ -109,6 +112,12 @@ export const rooms = new Map<string, MockRoom>([
 const roomNotFound = () =>
   HttpResponse.json(
     { code: "CHAT_ROOM_NOT_FOUND", message: "채팅방을 찾을 수 없습니다." },
+    { status: 404 },
+  );
+
+const messageNotFound = () =>
+  HttpResponse.json(
+    { code: "CHAT_MESSAGE_NOT_FOUND", message: "메시지를 찾을 수 없습니다." },
     { status: 404 },
   );
 
@@ -220,9 +229,42 @@ export const roomHandlers = [
       characterProfileImageUrl: null,
       handoverPending: false,
       language: "KO",
-      answerRecommendationEnabled: true,
+      answerRecommendationEnabled: room.answerRecommendationEnabled ?? true,
     };
     return HttpResponse.json(response);
+  }),
+
+  http.patch(apiUrl("/rooms/:roomId/answer-recommendation"), async ({ params, request }) => {
+    const room = rooms.get(String(params.roomId));
+    if (!room) return roomNotFound();
+
+    const { enabled } = (await request.json()) as { enabled?: boolean };
+    if (typeof enabled !== "boolean") return invalidInput({ enabled: "필수 값입니다." });
+
+    room.answerRecommendationEnabled = enabled;
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  // 턴(내 말 + 캐릭터 답)과 그 뒤 대화 삭제. 어느 쪽 id 를 줘도 그 턴의 내 말부터 지운다.
+  http.delete(apiUrl("/rooms/:roomId/messages/:messageId"), ({ params }) => {
+    const room = rooms.get(String(params.roomId));
+    if (!room) return roomNotFound();
+
+    const index = room.messages.findIndex((message) => message.messageId === params.messageId);
+    if (index < 0) return messageNotFound();
+
+    let start = index;
+    while (start >= 0 && room.messages[start].type !== "USER") start -= 1;
+    // 내 말 없이 시작하는 첫 메시지(시나리오)는 지울 수 없다.
+    if (start < 0) {
+      return HttpResponse.json(
+        { code: "CHAT_MESSAGE_NOT_TURN", message: "지울 수 없는 메시지입니다." },
+        { status: 400 },
+      );
+    }
+
+    const deletedMessageIds = room.messages.splice(start).map((message) => message.messageId);
+    return HttpResponse.json({ deletedMessageIds });
   }),
 
   // 채팅방 삭제
