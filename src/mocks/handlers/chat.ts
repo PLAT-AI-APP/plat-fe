@@ -205,8 +205,9 @@ export const chatHandlers = [
 
     const stream = new ReadableStream({
       async start(controller) {
+        // 서버처럼 콜론 뒤에 공백을 두지 않습니다. 클라이언트가 공백을 값의 일부로 읽습니다.
         for (let index = startIndex; index < turn.tokens.length; index++) {
-          controller.enqueue(encoder.encode(`id: ${index}\ndata: ${turn.tokens[index]}\n\n`));
+          controller.enqueue(encoder.encode(`id:${index}\ndata:${turn.tokens[index]}\n\n`));
           await delay(30);
         }
         // 실제 서버 순서: 토큰 → answer_done → (추천 ON이면 recommendations) → done.
@@ -215,15 +216,15 @@ export const chatHandlers = [
         if (room) room.messages.push(buildMessage("AI", turn.tokens.join("")));
 
         let eventId = turn.tokens.length;
-        controller.enqueue(encoder.encode(`id: ${eventId++}\nevent: answer_done\ndata: \n\n`));
+        controller.enqueue(encoder.encode(`id:${eventId++}\nevent:answer_done\ndata:\n\n`));
         // 방 상세 목업이 추천을 항상 켠 채로 내려주므로 여기서도 항상 보냅니다. 별도 생성이라 조금 늦게 옵니다.
         await delay(400);
         controller.enqueue(
           encoder.encode(
-            `id: ${eventId++}\nevent: recommendations\ndata: ${JSON.stringify({ items: MOCK_RECOMMENDATIONS })}\n\n`,
+            `id:${eventId++}\nevent:recommendations\ndata:${JSON.stringify({ items: MOCK_RECOMMENDATIONS })}\n\n`,
           ),
         );
-        controller.enqueue(encoder.encode(`id: ${eventId}\nevent: done\ndata: \n\n`));
+        controller.enqueue(encoder.encode(`id:${eventId}\nevent:done\ndata:\n\n`));
         if (turnId) chatTurns.delete(turnId);
         controller.close();
       },
