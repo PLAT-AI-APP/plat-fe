@@ -1,5 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { endpoint, pathValue } from "../utils";
+import { apiUrl } from "../apiBase";
 
 interface MockFollowUser {
   userId: string;
@@ -53,6 +54,17 @@ const createPageResponse = (
 };
 
 export const followHandlers = [
+  http.get(apiUrl("/follow/:userId/status"), ({ params }) => {
+    if (params.userId === "999") {
+      return HttpResponse.json(
+        { code: "USER_NOT_FOUND", message: "유저를 찾을 수 없습니다." },
+        { status: 404 },
+      );
+    }
+
+    return HttpResponse.json({ following: isFollowing(String(params.userId)) });
+  }),
+
   http.get(/\/follow\/[^/]+\/count(?:\?.*)?$/, ({ request }) => {
     const userId = pathValue(request.url, /\/follow\/([^/]+)\/count$/) ?? "";
 

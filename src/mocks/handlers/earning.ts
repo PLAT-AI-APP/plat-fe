@@ -1,4 +1,5 @@
 import { http, HttpResponse } from "msw";
+import { apiUrl } from "../apiBase";
 import { endpoint, pathValue } from "../utils";
 import type {
   CreatorTierInfo,
@@ -259,6 +260,19 @@ const insufficient = () =>
   error(422, "EARNING_INSUFFICIENT_POINTS", "교환 가능한 포인트가 부족합니다.");
 
 export const earningHandlers = [
+  // 상품권 받는 방법. 본인인증을 마친 번호(가린 값)와 발송 동의서를 함께 준다.
+  http.get(apiUrl("/earnings/delivery-channels"), () =>
+    HttpResponse.json({
+      channels: ["SMS", "EMAIL"],
+      verifiedPhone: "010-****-1234",
+      consent: {
+        documentId: "gift-card-consent-1",
+        version: "1.0",
+        content: "## 상품권 발송 개인정보 수집·이용 동의\n\n목업 동의서 본문이에요.",
+      },
+    }),
+  ),
+
   http.get(endpoint("/earnings/summary"), () => HttpResponse.json(summary)),
 
   http.get(endpoint("/earnings/tier"), () => HttpResponse.json(tierStatus)),
