@@ -62,6 +62,12 @@ export interface AdultReleaseConfirmDialogProps {
   onCancel?: () => void;
 }
 
+export interface BannedWordDialogProps {
+  onClose: () => void;
+  /** 서버가 알려 준, 걸린 단어들. */
+  words: string[];
+}
+
 export interface ChatDeleteDialogProps {
   onClose: () => void;
   onConfirm: () => void;
@@ -186,6 +192,7 @@ type DialogWithoutManagerClose<T extends { onClose: () => void }> = Omit<
 export type DialogTypeMap = {
   AGREEMENT_RESULT: DialogWithoutManagerClose<AgreementResultDialogProps>;
   ADULT_RELEASE_CONFIRM: DialogWithoutManagerClose<AdultReleaseConfirmDialogProps>;
+  BANNED_WORD: DialogWithoutManagerClose<BannedWordDialogProps>;
   CHAT_DELETE: DialogWithoutManagerClose<ChatDeleteDialogProps>;
   CHAT_LEAVE: DialogWithoutManagerClose<ChatLeaveDialogProps>;
   CHAT_ROOM_REVIEW_PENDING: DialogWithoutManagerClose<ChatRoomReviewPendingDialogProps>;

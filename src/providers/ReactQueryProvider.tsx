@@ -57,6 +57,11 @@ export default function ReactQueryProvider({
               logApiError(error);
               return;
             }
+            // 금지어를 다이얼로그로 알리는 화면은 토스트로 한 번 더 말하지 않는다.
+            if (mutation.meta?.bannedWordDialog && isAppError(error) && error.words?.length) {
+              logApiError(error);
+              return;
+            }
             notifyApiError(error);
           },
         }),

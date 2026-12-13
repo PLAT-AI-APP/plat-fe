@@ -146,6 +146,10 @@ const en: typeof ko = {
       cancel: "Cancel",
       confirm: "Remove and save",
     },
+    bannedWord: {
+      title: "Some words aren't allowed",
+      description: "Please edit the words below and try again.",
+    },
     chatDelete: {
       title: "Delete this chat room?",
       description:

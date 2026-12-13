@@ -12,6 +12,7 @@ import type { DialogTypeMap } from "@/type/dialog";
 const DIALOG_LOADERS = {
   ADULT_RELEASE_CONFIRM: () => import("./AdultReleaseConfirmDialog"),
   AGREEMENT_RESULT: () => import("./AgreementResultDialog"),
+  BANNED_WORD: () => import("./BannedWordDialog"),
   CHAT_DELETE: () => import("./ChatDeleteDialog"),
   CHAT_LEAVE: () => import("./ChatLeaveDialog"),
   CHAT_RESTART: () => import("./ChatRestartDialog"),

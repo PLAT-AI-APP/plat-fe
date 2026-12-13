@@ -143,6 +143,10 @@ const ko = {
       cancel: "취소하기",
       confirm: "해제하고 저장",
     },
+    bannedWord: {
+      title: "사용할 수 없는 단어가 있어요",
+      description: "아래 단어를 고친 뒤 다시 시도해 주세요.",
+    },
     chatDelete: {
       title: "정말 채팅방을 삭제할까요?",
       description: "그 동안의 캐릭터와 진행한 대화는 복구할 수 없어요",

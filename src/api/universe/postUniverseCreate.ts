@@ -78,6 +78,7 @@ export const useUniverseCreateMutation = () => {
     UniverseCreateRequest
   >({
     mutationKey: ["post-universe-create"],
+    meta: { bannedWordDialog: true },
     mutationFn: postUniverseCreate,
     // 새 세계관이 내 프로필·홈 목록에 바로 보이게 한다. 초안은 서버가 지웠으니 현재 초안도 다시 본다.
     onSuccess: () => {

@@ -142,6 +142,10 @@ const ja: typeof ko = {
       cancel: "キャンセル",
       confirm: "解除して保存",
     },
+    bannedWord: {
+      title: "使用できない単語があります",
+      description: "以下の単語を修正して、もう一度お試しください。",
+    },
     chatDelete: {
       title: "本当にチャットルームを削除しますか？",
       description: "このキャラクターとのこれまでの会話は復元できません。",

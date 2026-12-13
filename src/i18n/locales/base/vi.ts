@@ -142,6 +142,10 @@ const vi: typeof ko = {
       cancel: "Hủy",
       confirm: "Bỏ và lưu",
     },
+    bannedWord: {
+      title: "Có từ không được phép sử dụng",
+      description: "Vui lòng sửa các từ dưới đây rồi thử lại.",
+    },
     chatDelete: {
       title: "Bạn thật sự muốn xóa phòng chat này?",
       description: "Cuộc trò chuyện với nhân vật này sẽ không thể khôi phục.",

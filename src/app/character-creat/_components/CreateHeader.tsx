@@ -26,6 +26,7 @@ import {
 } from "@/api/universe/patchUniverseUpdate";
 import { useTranslateText } from "@/hooks/i18n/useTranslateText";
 import { useSafeBack } from "@/hooks/navigation/useSafeBack";
+import type { AppError } from "@/api";
 import { useDialogStore } from "@/store/useDialogStore";
 import { TabId } from "./CreateTabs";
 
@@ -440,6 +441,8 @@ const CreateHeader = ({
     } catch (error) {
       if (!isApiErrorLike(error)) {
         showAppToast("error", t(isEditMode ? "updateFailed" : "createFailed"));
+      } else if ((error as AppError).words?.length) {
+        openDialog("BANNED_WORD", { words: (error as AppError).words! });
       } else {
         // 서버가 필드별 사유로 거절한 검증 실패는 전역 토스트가 생략된다(입력칸이 말하는 규칙).
         // 이 폼은 서버 필드명(scenarios[0].content 등)을 입력칸에 연결하지 않아 아무 안내가 없었다.

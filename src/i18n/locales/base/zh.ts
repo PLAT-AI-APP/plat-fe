@@ -141,6 +141,10 @@ const zh: typeof ko = {
       cancel: "取消",
       confirm: "取消并保存",
     },
+    bannedWord: {
+      title: "包含无法使用的词语",
+      description: "请修改以下词语后重试。",
+    },
     chatDelete: {
       title: "确定要删除聊天室吗？",
       description: "与该角色进行过的对话将无法恢复。",
