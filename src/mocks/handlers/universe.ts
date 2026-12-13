@@ -7,6 +7,21 @@ import type { ReviewImage } from "@/type/card";
 
 const deletedUniverseIds = new Set<string>();
 
+/** 작성한 글 어디에든 이 말이 있으면 서버의 금지어 거절을 재현한다. */
+const BANNED_WORD_KEYWORD = "금지어테스트";
+
+const hasBannedWord = (body: unknown) => JSON.stringify(body).includes(BANNED_WORD_KEYWORD);
+
+const bannedWord = () =>
+  HttpResponse.json(
+    {
+      code: "CONTENT_BANNED_WORD",
+      message: `사용할 수 없는 단어가 포함되어 있습니다: ${BANNED_WORD_KEYWORD}`,
+      words: [BANNED_WORD_KEYWORD],
+    },
+    { status: 400 },
+  );
+
 /** 이미지만 반려된 세계관(mine-rejected-image)의 이미지 검수 결과. 내 작품 카드와 수정 화면이 함께 쓴다. */
 export const mockReviewImages: ReviewImage[] = [
   {
@@ -432,6 +447,8 @@ export const universeHandlers = [
       return hashtagInvalid();
     }
 
+    if (hasBannedWord(body)) return bannedWord();
+
     mockUniverseDetails.set(
       universeId,
       createUpdatedUniverseDetail(universeId, current, body),
@@ -478,6 +495,8 @@ export const universeHandlers = [
     if (hasDuplicateTagIds(body.tagIds)) {
       return hashtagInvalid();
     }
+
+    if (hasBannedWord(body)) return bannedWord();
 
     return HttpResponse.json(
       {
