@@ -39,6 +39,7 @@ const startWorker = async () => {
   if (!workerReadyPromise) {
     workerReadyPromise = import("@/mocks/browser").then(async ({ worker }) => {
       await worker.start({
+        // 화면·정적 파일 요청은 통과시킨다. 목업에 없는 API 요청은 handlers/notMocked 가 막는다.
         onUnhandledRequest: "bypass",
         serviceWorker: {
           url: "/mockServiceWorker.js",

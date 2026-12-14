@@ -98,7 +98,7 @@ const ChatForm = ({
   };
 
   return (
-    <form className="shrink-0" onSubmit={handleSubmit}>
+    <form className="flex shrink-0 flex-col gap-2" onSubmit={handleSubmit}>
       <fieldset
         id="chat-input-container"
         /*
@@ -151,7 +151,7 @@ const ChatForm = ({
         <p
           aria-live="polite"
           className={cn(
-            "body-8 mt-2 text-right",
+            "body-8 text-right",
             msg.length >= CHAT_MESSAGE_MAX_LENGTH
               ? "text-font-accents"
               : "text-font-2",

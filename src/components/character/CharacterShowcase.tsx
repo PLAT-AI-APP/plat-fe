@@ -185,7 +185,7 @@ const CharacterShowcase = ({
 
 
   return (
-    <section className="mx-auto flex h-auto w-full max-w-full flex-col justify-center gap-4">
+    <section className="flex h-auto w-full max-w-full flex-col justify-center gap-4">
       {title && (
         <header className="flex items-end justify-between gap-4">
           <h2

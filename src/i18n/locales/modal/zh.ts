@@ -28,6 +28,7 @@ const zh: typeof ko = {
       submitEdit: "保存",
     },
     profileEdit: {
+      changeImage: "更换头像",
       title: "编辑个人资料",
       optionalInfoNotice:
         "出生日期和性别为选填项。填写后无论是否完成身份验证都会用于个性化内容推荐，清空后立即删除。",
@@ -73,6 +74,8 @@ const zh: typeof ko = {
       descriptionPortrait: "请将要显示在代表图片中的区域调整为 1:1.3（竖版）比例。",
       dragGuide: "只能通过拖动图片来调整位置。",
       zoom: "缩放",
+      zoomOut: "缩小",
+      zoomIn: "放大",
       cancel: "取消",
       apply: "裁剪",
       ratios: {
@@ -231,6 +234,8 @@ const zh: typeof ko = {
       backToApp: "返回原页面",
     },
     gate: {
+      unavailableTitle: "无法查看此内容",
+      unavailableDescription: "目前无法使用此内容。",
       home: "返回首页",
       title: "这是成人内容",
       loginDescription: "登录并完成成人认证后即可查看。",

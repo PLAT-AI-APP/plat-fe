@@ -75,7 +75,6 @@ const vi = {
   searchResults: {
     tabAll: "Tất cả",
     tabCharacter: "Nhân vật",
-    tabWorld: "(Thế giới quan)",
     tabUser: "Người dùng",
     tabCategory: "Danh mục",
     followerCount: "{count} người theo dõi",
@@ -197,6 +196,9 @@ const vi = {
     commentEditSave: "Lưu",
     commentEditCancel: "Hủy",
     replyPlaceholder: "Nhập trả lời",
+    commentInputLabel: "Viết bình luận",
+    commentEditInputLabel: "Sửa bình luận",
+    replyInputLabel: "Viết câu trả lời",
   },
   popover: {
     shareProfile: "Chia sẻ hồ sơ",
@@ -449,7 +451,7 @@ const vi = {
       waiting: "Chờ chuyển đổi",
       waitingTip: "Thu nhập từ trò chuyện được cộng vào ngày hôm sau và đổi được khi hết thời gian giữ. Xem thời gian giữ theo cấp ở tab Cấp.",
       expiringSoon: "Hết hạn trong 30 ngày",
-      expiringSoonTip: "Điểm không dùng trong 5 năm kể từ khi cộng và sẽ hết hạn trong 30 ngày.",
+      expiringSoonTip: "Điểm không dùng trong 1 năm kể từ khi cộng và sẽ hết hạn trong 30 ngày.",
     },
     calendar: {
       title: "Lịch thu nhập",

@@ -91,6 +91,11 @@ textarea {
   outline: none;
 }
 
+/* 넘침을 자르는 칸에 꽉 찬 버튼은 바깥 링이 잘려 보이지 않으므로 안쪽에 그린다. */
+.focus-ring-inset:focus-visible {
+  outline-offset: -2px;
+}
+
 /*
  * 버튼 기본 전환.
  * transition-property 를 적지 않으면 기본값이 `all` 이라, 버튼이 리렌더로

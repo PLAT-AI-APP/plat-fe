@@ -71,7 +71,6 @@ const ko = {
   searchResults: {
     tabAll: "전체",
     tabCharacter: "캐릭터",
-    tabWorld: "(세계관)",
     tabUser: "유저",
     tabCategory: "카테고리",
     followerCount: "팔로워 {count}명",
@@ -193,6 +192,9 @@ const ko = {
     commentEditSave: "저장",
     commentEditCancel: "취소",
     replyPlaceholder: "답글을 입력해 주세요",
+    commentInputLabel: "댓글 입력",
+    commentEditInputLabel: "댓글 수정",
+    replyInputLabel: "답글 입력",
   },
   popover: {
     shareProfile: "프로필 공유하기",
@@ -391,7 +393,7 @@ const ko = {
         "대화 수익은 다음 날 적립되고, 수익 보류 기간이 끝나야 교환 가능 포인트로 바뀌어요. 등급별 보류 기간은 등급 탭에서 볼 수 있어요.",
       expiringSoon: "30일 내 소멸 예정",
       expiringSoonTip:
-        "적립 후 5년 동안 쓰지 않아 30일 안에 사라지는 포인트예요.",
+        "적립 후 1년 동안 쓰지 않아 30일 안에 사라지는 포인트예요.",
     },
     calendar: {
       title: "수익 캘린더",

@@ -107,7 +107,8 @@ const FilterDropdown = <T extends string>({
           <PopoverLayout
             onClose={() => setIsOpen(false)}
             triggerRef={triggerRef}
-            className="left-0 right-auto min-w-30"
+            // 이 목록을 쓰는 곳은 모두 버튼이 줄 오른쪽 끝이라, 왼쪽에 맞추면 화면 밖으로 나간다.
+            className="right-0 left-auto min-w-30"
           >
             <ul
               className="flex flex-col gap-1"

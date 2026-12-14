@@ -5,8 +5,12 @@ import { useTranslations } from "next-intl";
 import dayjs from "@/lib/dayjs";
 import { cn } from "@/lib/utils";
 import { useFadeInAfterLoading } from "@/hooks/common/useFadeInAfterLoading";
+import { usePageTitle } from "@/hooks/common/usePageTitle";
+import { useChatStartReviewGuard } from "@/hooks/data/useChatStartReviewGuard";
 import { useModalStore } from "@/store/useModalStore";
 import { usePreloadModalsWhenIdle } from "@/hooks/common/usePreloadModalsWhenIdle";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
+import { fillCharacterDetailText } from "@/lib/fillCharacterText";
 import { useUniverseCommentsInfiniteQuery } from "@/api/comment/getUniverseComments";
 import {
   adaptUniverseDetailToCharacterDetail,
@@ -50,10 +54,17 @@ const CharacterDetailContent = ({
   // 인증 확인 전에는 쿼리가 꺼져 있어 isLoading 이 false 다. 데이터가 없으면 로딩으로 본다.
   const isLoading = isPending && !isError;
   const fadeInClassName = useFadeInAfterLoading(isLoading);
+  const fillViewerName = useFillViewerName();
+  // 이 화면은 보여 주기만 하므로 여기서 한 번에 {{user}} 를 채워 아래로 내린다.
   const character = useMemo(
     () =>
-      universe ? adaptUniverseDetailToCharacterDetail(universe) : undefined,
-    [universe],
+      universe
+        ? fillCharacterDetailText(
+            adaptUniverseDetailToCharacterDetail(universe),
+            fillViewerName,
+          )
+        : undefined,
+    [universe, fillViewerName],
   );
   // CommentsPanel도 같은 쿼리를 구독하므로 react-query 캐시를 공유해 요청이 중복되지 않는다.
   // 세계관을 받은 뒤에만 부른다 — 성인 세계관 게이트처럼 상세가 막힌 화면에서 댓글까지 403 을 받지 않게.
@@ -62,9 +73,17 @@ const CharacterDetailContent = ({
   );
   const commentsCount = commentsData?.pages[0]?.page.totalElements ?? 0;
   const t = useTranslations("characterDetail");
+  const pageTitleT = useTranslations("pageTitles");
+  // 탭 제목은 서버 metadata 와 같이 캐릭터 이름이다. 상세가 막혔거나 없으면 기본 문구를 보인다.
+  usePageTitle(
+    character?.characterName ||
+      character?.title ||
+      (isError ? pageTitleT("characterDetail") : undefined),
+  );
   const openModal = useModalStore((state) => state.openModal);
   // 이 화면의 주 버튼인 "대화 시작" 모달을 미리 받아 둔다.
   usePreloadModalsWhenIdle(["CHATTING_START"]);
+  const guardChatStart = useChatStartReviewGuard();
   const [currentTab, setCurrentTab] = useState<CharacterDetailTab>("settings");
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   // 썸네일을 눌러 크게 보고 있는 이미지 번호. null 이면 닫혀 있다.
@@ -181,37 +200,42 @@ const CharacterDetailContent = ({
   // 성인 세계관인데 비로그인이거나 성인인증이 없다. 서버가 내용 없이 거절했으니 게이트만 그린다.
   if (isError && isAdultRestrictedError(error)) {
     return (
-      <article className="flex w-full justify-center pb-16 pt-5">
+      <div className="flex w-full justify-center pb-16 pt-5">
         <div className="w-full max-w-(--content-max-width)">
           <AdultGate />
         </div>
-      </article>
+      </div>
     );
   }
 
   if (isError) {
     return (
-      <article className="flex w-full justify-center pb-16 pt-5">
+      <div className="flex w-full justify-center pb-16 pt-5">
         <div className="w-full max-w-(--content-max-width)">
           <ErrorState error={error} onRetry={refetch} />
         </div>
-      </article>
+      </div>
     );
   }
 
   if (!character) {
     return (
-      <article className="flex w-full justify-center pb-16 pt-5">
+      <div className="flex w-full justify-center pb-16 pt-5">
         <p className="body-3 text-font-2">{t("loadFailed")}</p>
-      </article>
+      </div>
     );
   }
 
-  const openChatStartModal = () => {
-    openModal("CHATTING_START", {
+  const handleStartChat = () => {
+    void guardChatStart({
       universeId: characterId,
-      scenarioList: character.scenarios,
-      currentScenario,
+      isOwner: character.editable,
+      onAllowed: () =>
+        openModal("CHATTING_START", {
+          universeId: characterId,
+          scenarioList: character.scenarios,
+          currentScenario,
+        }),
     });
   };
 
@@ -256,10 +280,10 @@ const CharacterDetailContent = ({
           character={character}
           onSelectImage={handleSelectImage}
           onOpenMainImage={handleOpenMainImage}
-          onStartChat={openChatStartModal}
+          onStartChat={handleStartChat}
         />
 
-        <main className="flex min-w-0 flex-col">
+        <main className="flex min-w-0 flex-col gap-6">
           <div className="sticky top-(--header-height) z-[1] bg-dark">
             <DetailTabs
               commentsCount={commentsCount}
@@ -268,7 +292,7 @@ const CharacterDetailContent = ({
             />
           </div>
 
-          <div className="mt-6 flex flex-col gap-8">
+          <div className="flex flex-col gap-8">
             <section
               ref={settingsRef}
               id="character-detail-settings"
@@ -279,7 +303,7 @@ const CharacterDetailContent = ({
                 isImageCtaVisible={shouldShowImageCta}
                 onNextImage={() => moveSelectedImage("next")}
                 onPreviousImage={() => moveSelectedImage("previous")}
-                onStartChat={openChatStartModal}
+                onStartChat={handleStartChat}
                 selectedImage={selectedImage}
               />
             </section>

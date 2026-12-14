@@ -90,6 +90,7 @@ export const useUniverseUpdateMutation = () => {
     PatchUniverseUpdateParams
   >({
     mutationKey: ["patch-universe-update"],
+    meta: { bannedWordDialog: true },
     mutationFn: patchUniverseUpdate,
     onSuccess: (_, { universeId }) => {
       invalidateUniverseLists(queryClient, universeId);

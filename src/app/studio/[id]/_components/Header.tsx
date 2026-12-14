@@ -30,21 +30,15 @@ const Header = ({ id }: HeaderProps) => {
     >
       <section id="profile-info-summary" className="flex flex-col gap-4">
         <div className="flex gap-5">
-          <aside className="shrink-0">
-            <ResourceImage
+          <ResourceImage
               src={profileImage || "/public/p1.png"}
               alt={t("profileImageAlt")}
               width={60}
               height={60}
-              className="h-15 w-15 rounded-full"
-            />
-          </aside>
+              className="h-15 w-15 shrink-0 rounded-full"
+          />
 
-          <div className="flex items-start gap-6">
-            <div className="flex flex-col">
-              <h1 className="title-2">{nickname}</h1>
-            </div>
-          </div>
+          <h1 className="title-2">{nickname}</h1>
         </div>
 
         <p className="body-5 text-font-2">{bio}</p>

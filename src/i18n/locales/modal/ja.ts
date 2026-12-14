@@ -29,6 +29,7 @@ const ja: typeof ko = {
       submitEdit: "保存する",
     },
     profileEdit: {
+      changeImage: "プロフィール写真を変更",
       title: "プロフィール修正",
       optionalInfoNotice:
         "生年月日・性別は任意項目です。入力すると本人認証の有無にかかわらずおすすめコンテンツに使われ、消すとすぐに削除されます。",
@@ -74,6 +75,8 @@ const ja: typeof ko = {
       descriptionPortrait: "代表画像に見える領域を1:1.3（縦長）の比率に合わせてください。",
       dragGuide: "画像はドラッグして位置だけ調整できます。",
       zoom: "拡大",
+      zoomOut: "縮小",
+      zoomIn: "拡大",
       cancel: "キャンセル",
       apply: "切り抜く",
       ratios: {
@@ -233,6 +236,8 @@ const ja: typeof ko = {
       backToApp: "元の画面に戻る",
     },
     gate: {
+      unavailableTitle: "閲覧できないコンテンツです",
+      unavailableDescription: "現在このコンテンツはご利用いただけません。",
       home: "ホームへ",
       title: "成人向けコンテンツです",
       loginDescription: "ログインして成人認証を完了すると閲覧できます。",

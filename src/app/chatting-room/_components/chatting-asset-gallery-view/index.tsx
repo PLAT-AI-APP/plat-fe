@@ -4,6 +4,9 @@ import { useState } from "react";
 import ResourceImage from "@/components/ResourceImage";
 import { useTranslations } from "next-intl";
 import { useChatAssetGalleryQuery } from "@/api/chat/getChatAssetGallery";
+import { useRoomDetailQuery } from "@/api/room/getRoomDetail";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
+import { useRoomPersonaName } from "@/hooks/data/useRoomPersonaName";
 import SkeletonAssetGallery from "@/components/skeleton/SkeletonAssetGallery";
 import { EmptyState, ErrorState } from "@/components/state";
 import { useFadeInAfterLoading } from "@/hooks/common/useFadeInAfterLoading";
@@ -24,7 +27,14 @@ const ChattingAssetGalleryView = ({
   const t = useTranslations("chatRoom.sidebar");
   const { data: assetGallery, isPending, isError, error, refetch } =
     useChatAssetGalleryQuery(roomId);
-  const assetItems = assetGallery?.items ?? [];
+  const { data: room } = useRoomDetailQuery(roomId);
+  const fillRoomText = useFillViewerName(useRoomPersonaName(room?.personaId));
+  // 에셋 이름·상황 설명은 제작자가 적은 글이라 방의 이름으로 {{user}} 를 채운다.
+  const assetItems = (assetGallery?.items ?? []).map((item) => ({
+    ...item,
+    name: item.name && fillRoomText(item.name),
+    situation: item.situation && fillRoomText(item.situation),
+  }));
   // 실패와 빈 목록을 구분한다. 예전에는 불러오지 못해도 0/0 과 빈 칸만 남아 "에셋이 없는 캐릭터" 로 보였다.
   const isEmpty = !isPending && !isError && assetItems.length === 0;
   const fadeInClassName = useFadeInAfterLoading(isPending);

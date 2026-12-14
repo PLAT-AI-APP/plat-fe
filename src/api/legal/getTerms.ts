@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "..";
 import type { AppError } from "@/type/api";
+import { legalQueryKeys } from "./queryKeys";
 
 export type TermsDocumentType =
   | "TERMS_OF_SERVICE"
@@ -57,7 +58,7 @@ export const useTermsQuery = (
   lang: string,
 ) =>
   useQuery<PublicTerms, AppError>({
-    queryKey: ["terms", type, documentId ?? "current", lang],
+    queryKey: legalQueryKeys.terms(type, documentId, lang),
     queryFn: () => getTerms(type, documentId, lang),
     staleTime: 10 * 60_000,
   });

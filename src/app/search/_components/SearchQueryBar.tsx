@@ -63,16 +63,18 @@ const SearchQueryBar = ({
               {keywords.map((keyword) => (
                 <li
                   key={keyword}
-                  onClick={() => onKeywordClick(keyword)}
-                  className="body-5 flex cursor-pointer items-center gap-1 rounded-lg bg-card py-2 pl-3 pr-2 text-font-2"
+                  className="body-5 flex items-center gap-1 rounded-lg bg-card pr-2 text-font-2"
                 >
-                  {keyword}
                   <button
                     type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onKeywordRemove(keyword);
-                    }}
+                    onClick={() => onKeywordClick(keyword)}
+                    className="cursor-pointer py-2 pl-3"
+                  >
+                    {keyword}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onKeywordRemove(keyword)}
                     className="flex size-[18px] items-center justify-center text-font-2 hover:text-font-1"
                   >
                     <CloseLine className="size-[18px] text-font-2" />

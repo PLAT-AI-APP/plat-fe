@@ -46,15 +46,6 @@ export const homeQueryKeys = {
       page,
       size,
     ] as const,
-  officialPreview: ({
-    locale,
-    tendency,
-    adultMode,
-    sort,
-    page,
-    size,
-  }: HomeListKeyParams & { sort?: string }) =>
-    ["get-official-preview", locale, tendency, adultMode, sort, page, size] as const,
   userRecommend: ({ locale, tendency, adultMode, page, size }: HomeListKeyParams) =>
     ["get-user-recommend", locale, tendency, adultMode, page, size] as const,
 };

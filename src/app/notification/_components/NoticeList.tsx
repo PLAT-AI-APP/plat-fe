@@ -168,7 +168,11 @@ const NoticeList = ({ currentFilter }: NoticeListProps) => {
           );
         })}
 
-        {hasNextPage && <div ref={sentinelRef} className="h-0.5" />}
+        {hasNextPage && (
+          <li aria-hidden="true">
+            <div ref={sentinelRef} className="h-0.5" />
+          </li>
+        )}
         {isFetchingNextPage && (
           <li aria-hidden="true" className="flex flex-col gap-3 px-2.5 py-4">
             <div className="skeleton h-5 w-16 rounded-md" />

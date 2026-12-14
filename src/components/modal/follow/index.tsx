@@ -278,10 +278,10 @@ const FollowModal = ({
           })}
 
           <li className="py-0.5 text-center">
-            <div ref={sentinelRef}>
+            <div ref={sentinelRef} className="flex justify-center">
               {activeQuery.isFetchingNextPage ? (
                 <span
-                  className="mx-auto block size-4 animate-spin rounded-full border border-main border-t-brand"
+                  className="block size-4 animate-spin rounded-full border border-main border-t-brand"
                   aria-label={commonT("loadingMore")}
                 >
                   <span className="sr-only">{commonT("loadingMore")}</span>

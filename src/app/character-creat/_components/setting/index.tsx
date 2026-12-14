@@ -17,7 +17,7 @@ import { useHashtagListQuery } from "@/api/hashtag/getHashtagList";
 import Button from "@/components/ui/Button";
 import { useAdultAccess, useAdultVerified } from "@/hooks/data/useAdultAccess";
 import { useAdultUnlock } from "@/hooks/data/useAdultUnlock";
-import { isVerificationValid } from "@/lib/adultAccess";
+import { ADULT_FEATURE_ENABLED, isVerificationValid } from "@/lib/adultAccess";
 import { showAppToast } from "@/lib/toast";
 import { useModalStore } from "@/store/useModalStore";
 import { useUserStore } from "@/store/useUserStore";
@@ -141,8 +141,8 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
 
   return (
     <section className="flex flex-col gap-9">
-      <section className="flex items-center justify-between">
-        <div className="flex flex-col gap-1">
+      <section className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-1">
           <h3 className="title-3 text-font-1">{t("publicLabel")}</h3>
           <p className="body-6 text-font-2">{t("publicHelp")}</p>
         </div>
@@ -153,7 +153,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
           aria-checked={isPublicWatch}
           onClick={() => handleIsPublic(!isPublicWatch)}
           className={cn(
-            "relative flex h-6 w-11 items-center rounded-full bg-card p-0.5 transition-colors",
+            "relative flex h-6 w-11 shrink-0 items-center rounded-full bg-card p-0.5 transition-colors",
             isPublicWatch && "bg-brand",
           )}
         >
@@ -167,8 +167,8 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </button>
       </section>
 
-      <section className="flex items-center justify-between">
-        <div className="flex flex-col gap-1">
+      <section className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-1">
           <h3 className="title-3 text-font-1">{t("commentAllowLabel")}</h3>
           <p className="body-7 text-font-2">{t("commentAllowHelp")}</p>
         </div>
@@ -179,7 +179,8 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
           aria-checked={allowComments}
           onClick={() => handleAllowComments(!allowComments)}
           className={cn(
-            "relative h-6 w-[45px] rounded-full bg-card transition-colors",
+            // 설명이 두 줄이 되면 토글이 눌려 동그라미가 밖으로 나간다.
+            "relative h-6 w-[45px] shrink-0 rounded-full bg-card transition-colors",
             allowComments && "bg-brand",
           )}
         >
@@ -193,54 +194,56 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </button>
       </section>
 
-      <section className="flex flex-col gap-2">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="title-3 flex items-center gap-1.5 text-font-1">
-              {adultT("label")}
-              <AdultBadge />
-            </span>
-            <p className="body-7 text-font-2">{adultT("help")}</p>
-          </div>
-
-          <Switch
-            size="label"
-            tone="danger"
-            checked={isAdult}
-            label={adultT("label")}
-            disabled={isAdultToggleDisabled}
-            onChange={handleAdult}
-            themeIcon={false}
-            className="mt-1 disabled:cursor-not-allowed"
-            thumbContent={
-              <span aria-hidden="true" className="text-[11px] font-extrabold leading-none tracking-[-0.04em]">
-                19
+      {ADULT_FEATURE_ENABLED && (
+        <section className="flex flex-col gap-2">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="title-3 flex items-center gap-1.5 text-font-1">
+                {adultT("label")}
+                <AdultBadge />
               </span>
-            }
-          />
-        </div>
+              <p className="body-7 text-font-2">{adultT("help")}</p>
+            </div>
 
-        {/* 성인이던 세계관의 분류를 풀면 일반 목록에 바로 섞이지 않도록 검수 대기로 돌아간다. */}
-        {isEditMode && wasAdult && !isAdult && (
-          <p
-            role="note"
-            className="body-7 rounded-xl border border-main px-4 py-3 text-font-1"
-          >
-            {adultT("releaseNotice")}
-          </p>
-        )}
-
-        {!isAdultAccessible && (
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-darkest px-4 py-3">
-            <p className="body-7 text-font-2">
-              {isAdultVerified ? adultT("requiresToggle") : adultT("requiresVerification")}
-            </p>
-            <Button size="sm" variant="brandSoft" onClick={unlockAdult}>
-              {isAdultVerified ? adultT("enableToggle") : adultT("verify")}
-            </Button>
+            <Switch
+              size="label"
+              tone="danger"
+              checked={isAdult}
+              label={adultT("label")}
+              disabled={isAdultToggleDisabled}
+              onChange={handleAdult}
+              themeIcon={false}
+              className="mt-1 disabled:cursor-not-allowed"
+              thumbContent={
+                <span aria-hidden="true" className="text-[11px] font-extrabold leading-none tracking-[-0.04em]">
+                  19
+                </span>
+              }
+            />
           </div>
-        )}
-      </section>
+
+          {/* 성인이던 세계관의 분류를 풀면 일반 목록에 바로 섞이지 않도록 검수 대기로 돌아간다. */}
+          {isEditMode && wasAdult && !isAdult && (
+            <p
+              role="note"
+              className="body-7 rounded-xl border border-main px-4 py-3 text-font-1"
+            >
+              {adultT("releaseNotice")}
+            </p>
+          )}
+
+          {!isAdultAccessible && (
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-darkest px-4 py-3">
+              <p className="body-7 text-font-2">
+                {isAdultVerified ? adultT("requiresToggle") : adultT("requiresVerification")}
+              </p>
+              <Button size="sm" variant="brandSoft" onClick={unlockAdult}>
+                {isAdultVerified ? adultT("enableToggle") : adultT("verify")}
+              </Button>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
@@ -304,7 +307,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
         </div>
       </section>
 
-      <form>
+      <div className="flex flex-col gap-2">
         <section className="flex flex-col gap-2">
           <h3 className="title-3 text-font-1">
             {t("tagLabel", { count: tagList.length })}{" "}
@@ -323,7 +326,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
           </button>
         </section>
 
-        <div className="body-7 mt-2 flex items-center justify-between gap-3 text-font-2">
+        <div className="body-7 flex items-center justify-between gap-3 text-font-2">
           <span className="shrink-0">
             {t("selectedTagCount", { count: tagList.length })}
           </span>
@@ -338,7 +341,7 @@ const Setting =({ isEditMode, wasAdult = false, onDelete }: SettingProps) => {
             </ul>
           )}
         </div>
-      </form>
+      </div>
 
       {/* 마지막 탭의 마지막 항목 = 등록 직전 단계. 동의해야 등록 버튼이 열린다. */}
       {!isEditMode && (

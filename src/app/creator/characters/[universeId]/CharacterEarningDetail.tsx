@@ -13,6 +13,7 @@ import {
   useEarningUniverseDaysQuery,
   useEarningUniverseQuery,
 } from "@/api/earning/getEarningUniverse";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import CharacterThumb from "../../_components/CharacterThumb";
 
 const shiftMonth = (month: string, amount: number) =>
@@ -25,6 +26,7 @@ const SummarySkeleton = () => (
 /** 캐릭터 하나의 수익. 누적 · 최근 7일 · 30일과 한 달씩 넘기는 날짜별 적립 · 정산 상태. */
 const CharacterEarningDetail = ({ universeId }: { universeId: string }) => {
   const t = useTranslations("earnings");
+  const fillViewerName = useFillViewerName();
   const thisMonth = kstMonth();
   const [month, setMonth] = useState(thisMonth);
   const summary = useEarningUniverseQuery(universeId);
@@ -59,7 +61,7 @@ const CharacterEarningDetail = ({ universeId }: { universeId: string }) => {
                   !data.active && "text-font-2",
                 )}
               >
-                {data.title ?? t("characters.deleted")}
+                {fillViewerName(data.title ?? t("characters.deleted"))}
               </h1>
             </div>
 

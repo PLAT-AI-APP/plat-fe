@@ -125,6 +125,10 @@ const zh: typeof ko = {
       cancel: "取消",
       confirm: "重新开始",
     },
+    chatRoomReviewPending: {
+      title: "审核中，暂时无法对话",
+      description: "审核结束前无法创建聊天室。通过后请再试一次。",
+    },
     chatLeave: {
       title: "确定要退出聊天室吗？",
       description: "与该角色进行过的对话将无法恢复。",
@@ -137,6 +141,10 @@ const zh: typeof ko = {
       cancel: "取消",
       confirm: "取消并保存",
     },
+    bannedWord: {
+      title: "包含无法使用的词语",
+      description: "请修改以下词语后重试。",
+    },
     chatDelete: {
       title: "确定要删除聊天室吗？",
       description: "与该角色进行过的对话将无法恢复。",
@@ -145,13 +153,13 @@ const zh: typeof ko = {
     },
     chatTurnDelete: {
       title: "要从这里删除吗？",
-      description: "这段对话及之后的所有对话都会被删除，过往对话也会回到此前的状态。无法恢复，已使用的笔记不会退还。",
+      description: "这段对话及之后的所有对话都会被删除。“过往对话”中已总结的内容会保留，如有需要请直接修改。无法恢复，已使用的笔记不会退还。",
       cancel: "取消",
       confirm: "删除",
     },
     chatTurnRegenerate: {
       title: "要重新生成这条回复吗？",
-      description: "新回复生成后，之后的所有对话都会被删除，过往对话也会回到此时的状态。无法恢复。",
+      description: "新回复生成后，之后的所有对话都会被删除。“过往对话”中已总结的内容会保留，如有需要请直接修改。无法恢复。",
       cancel: "取消",
       confirm: "重新生成",
     },
@@ -193,6 +201,8 @@ const zh: typeof ko = {
       awaitingAdminDescription: "自动审核未能完成，运营人员正在直接确认。确认完成后其他用户也能看到。",
       rejectedFallback: "未符合审核标准，因此未公开。请修改内容后重新保存。",
       findingsTitle: "需修改的地方",
+      appealBody: "对正文提出异议",
+      appealBodyNotAllowed: "目前无法提出异议。请修改内容后重新保存。",
       edit: "去修改",
       close: "关闭",
       fields: {
@@ -357,11 +367,11 @@ const zh: typeof ko = {
       representativeImageRequired: "请上传代表图片",
       characterProfileImageRequired: "请上传角色资料图片",
       characterTitleRequired: "请输入标题",
-      characterTitleMaxLength: "标题最多可输入 20 个字符",
+      characterTitleMaxLength: "标题最多可输入 40 个字符",
       characterNameRequired: "请输入角色名称",
       characterNameMaxLength: "角色名称最多可输入 20 个字符",
       characterIntroduceRequired: "请输入角色介绍",
-      characterIntroduceMaxLength: "一句话介绍最多可输入 20 个字符",
+      characterIntroduceMaxLength: "一句话介绍最多可输入 200 个字符",
       characterDetailSettingRequired: "请输入角色详细设定",
       characterDetailSettingMaxLength: "详细设定最多可输入 2000 个字符",
       assetNameRequired: "请输入素材名称",

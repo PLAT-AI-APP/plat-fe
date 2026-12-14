@@ -33,6 +33,8 @@ declare module "@tanstack/react-query" {
        * 더 가까운 자리가 있을 때 쓴다.
        */
       silent?: boolean;
+      /** 금지어 거절(words)은 호출부가 다이얼로그로 알린다. 그 오류만 전역 토스트를 건너뛴다. */
+      bannedWordDialog?: boolean;
     };
   }
 }

@@ -23,6 +23,7 @@ import IconButton from "@/components/ui/IconButton";
 import Switch from "@/components/ui/Switch";
 import { ConfettiBurst } from "@/app/payments/[provider]/[result]/_components/PaymentSuccess";
 import { ArrowDown, Clock, Close, LockLine } from "@/icons";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import Checkbox from "@/icons/Checkbox";
 import CheckboxEmpty from "@/icons/CheckboxEmpty";
 import { useTermsQuery } from "@/api/legal/getTerms";
@@ -195,8 +196,10 @@ const ValidityRow = ({
  */
 const IdentityVerificationModal = ({
   onClose,
-  purpose = "adult",
+  purpose: requestedPurpose = "adult",
 }: IdentityVerificationModalProps) => {
+  // 성인 기능을 꺼 둔 동안엔 어디서 열든 본인인증으로만 보여 준다(성인 여부·19 토글을 말하지 않는다).
+  const purpose = ADULT_FEATURE_ENABLED ? requestedPurpose : "identity";
   const t = useTranslations("adultVerification.modal");
   const isIdentityOnly = purpose === "identity";
   const mark = isIdentityOnly ? "identity" : "adult";

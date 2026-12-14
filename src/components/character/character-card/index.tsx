@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePrefetchUniverseDetail } from "@/api/universe/getUniverseDetail";
 import { useTranslations } from "next-intl";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { Clock, Pen } from "@/icons";
 import StatusError from "@/icons/StatusError";
 // import { useAuthStore } from "@/store/useAuthStore";
@@ -56,6 +57,10 @@ const CharacterCard = ({
   onCardClick,
 }: CharacterCardProps) => {
   const t = useTranslations("characterCard");
+  const fillViewerName = useFillViewerName();
+  // 제목·설명에는 제작자가 적은 {{user}} 가 그대로 온다.
+  const displayTitle = fillViewerName(title);
+  const displayDescription = fillViewerName(description);
   // 상세로 가는 카드면 포인터를 올릴 때 상세를 미리 받는다(누를 때 스켈레톤 없이 바로 뜬다).
   const prefetchUniverseDetail = usePrefetchUniverseDetail();
   const detailUniverseId = href?.match(/^\/characters\/([^/?#]+)/)?.[1];
@@ -137,7 +142,7 @@ const CharacterCard = ({
   const cardCover = onCardClick ? (
     <button
       type="button"
-      aria-label={title}
+      aria-label={displayTitle}
       onClick={onCardClick}
       className="absolute inset-0 z-0"
     />
@@ -145,7 +150,7 @@ const CharacterCard = ({
     href && (
       <Link
         href={href}
-        aria-label={title}
+        aria-label={displayTitle}
         onPointerEnter={handleLinkIntent}
         onFocus={handleLinkIntent}
         className="absolute inset-0 z-0"
@@ -270,7 +275,7 @@ const CharacterCard = ({
                 <ResourceImage
                   className={cn("object-cover object-top", statusDimClassName)}
                   src={image}
-                  alt={t("imageAlt", { title, index: index + 1 })}
+                  alt={t("imageAlt", { title: displayTitle, index: index + 1 })}
                   fill
                   // 열 계약(CARD_COLUMNS_CLASS)과 맞춘다: 1열 → 2열 → 3열(1200px에서 389px).
                   sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 400px"
@@ -287,12 +292,12 @@ const CharacterCard = ({
         <div className="pointer-events-none relative z-10 flex h-36 self-stretch flex-col items-start justify-end gap-1 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.4)_20%,rgba(0,0,0,0.8)_100%)] px-4 pb-5 pt-6">
           <div className="flex self-stretch flex-col items-start justify-start gap-1">
             <TitleLine
-              title={title}
+              title={displayTitle}
               titleClassName="title-3 text-overlay-font"
               icon={titleIcon}
             />
             <p className="body-6 line-clamp-1 text-overlay-font/70">
-              {description}
+              {displayDescription}
             </p>
           </div>
 
@@ -337,7 +342,7 @@ const CharacterCard = ({
             statusDimClassName,
           )}
           src={imageList[0]}
-          alt={t("imageAlt", { title, index: 1 })}
+          alt={t("imageAlt", { title: displayTitle, index: 1 })}
           fill
           // 6열 기준 1200px에서 187px. 예전 33vw는 실제 표시 폭의 두 배가 넘는 이미지를 받아왔다.
           sizes="(max-width: 447px) 45vw, (max-width: 895px) 30vw, (max-width: 1279px) 20vw, 240px"
@@ -361,13 +366,13 @@ const CharacterCard = ({
         )}
       >
         <TitleLine
-          title={title}
+          title={displayTitle}
           titleClassName={config.title}
           icon={titleIcon}
         />
 
         <p className={cn("line-clamp-1 self-stretch", config.desc)}>
-          {description}
+          {displayDescription}
         </p>
 
         {tagList && (

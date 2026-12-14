@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import ResourceImage from "@/components/ResourceImage";
 import { AnimatePresence, m } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ArrowDown } from "@/icons";
 import { CharacterDetail, CharacterImageItem } from "@/type/character";
 import { cn } from "@/lib/utils";
+
+// 마크다운 처리기(react-markdown 등)는 상세페이지의 첫 번들에 싣지 않고 따로 받는다.
+const PrologueMarkdown = dynamic(() => import("./PrologueMarkdown"));
 
 interface SettingsPanelProps {
   character: CharacterDetail;
@@ -22,7 +26,7 @@ const ExpandableText = ({
   children,
   maxHeight,
 }: {
-  children: string;
+  children: ReactNode;
   maxHeight: number;
 }) => {
   const t = useTranslations("characterDetail");
@@ -175,7 +179,9 @@ const SettingsPanel = ({
 
       <section className="flex flex-col gap-4">
         <h2 className="title-3 text-font-1">{t("prologue")}</h2>
-        <ExpandableText maxHeight={400}>{character.prologue}</ExpandableText>
+        <ExpandableText maxHeight={400}>
+          <PrologueMarkdown content={character.prologue} />
+        </ExpandableText>
       </section>
 
       <section className="flex flex-col gap-4">

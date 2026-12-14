@@ -8,9 +8,7 @@ import Footer from "@/components/Footer";
 const PageWithFooter = ({ children }: { children: ReactNode }) => (
   <div className="flex min-h-[calc(100dvh-var(--header-height))] w-full flex-col">
     <div className="flex grow flex-col">{children}</div>
-    <div className="w-full shrink-0">
-      <Footer />
-    </div>
+    <Footer />
   </div>
 );
 

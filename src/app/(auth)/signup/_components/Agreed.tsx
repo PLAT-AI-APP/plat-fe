@@ -71,19 +71,22 @@ const Agreed = () => {
 
   return (
     <section className="flex flex-col gap-3 px-3">
-      <article
-        className="flex items-center gap-2 cursor-pointer group"
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={isAllAgree}
+        className="group flex cursor-pointer items-center gap-2 text-left"
         onClick={toggleIsAllAgree}
       >
-        <div className="flex items-center justify-center h-6 w-6">
+        <span className="flex h-6 w-6 items-center justify-center">
           {isAllAgree ? (
             <CheckboxFill className="text-brand" />
           ) : (
             <CheckboxEmpty />
           )}
-        </div>
+        </span>
         <span className="text-font-1 body-3">{t("agreeAll")}</span>
-      </article>
+      </button>
 
       <hr className="border-main" />
 
@@ -92,25 +95,22 @@ const Agreed = () => {
           const checked = agreementValues[id];
 
           return (
-            <li
-              key={id}
-              className="flex justify-between items-center cursor-pointer"
-              onClick={() => toggleItem(id)}
-            >
-              <div className="flex gap-2 items-center">
-                <div className="flex items-center justify-center h-6 w-6">
+            <li key={id} className="flex items-center justify-between">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={checked}
+                className="flex flex-1 cursor-pointer items-center gap-2 text-left"
+                onClick={() => toggleItem(id)}
+              >
+                <span className="flex h-6 w-6 items-center justify-center">
                   {checked ? <Checkbox /> : <CheckboxEmpty />}
-                </div>
+                </span>
                 <span className="body-5">{t(titleKey)}</span>
-              </div>
+              </button>
 
               {link && (
-                <Link
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <Link href={link} target="_blank" rel="noopener noreferrer">
                   <ArrowRight className="h-3 w-3 text-font-2" />
                 </Link>
               )}

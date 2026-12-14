@@ -58,10 +58,10 @@ const Sidebar = ({
       <nav
         id="sidebar-navigation"
         aria-label={t("sidebar.navigation")}
-        className="w-full"
+        className="flex w-full flex-col gap-4"
       >
         {onFoldToggle && (
-          <div className="mb-4 flex px-[7px]">
+          <div className="flex px-[7px]">
             <button
               id="sidebar-inline-toggle-button"
               ref={foldToggleRef}
@@ -96,7 +96,7 @@ const Sidebar = ({
                   <div
                     id={`nav-button-${menu.link}`}
                     className={cn(
-                      "relative flex h-10 cursor-pointer items-center overflow-hidden rounded-lg transition-colors",
+                      "relative flex h-10 cursor-pointer items-center gap-1 overflow-hidden rounded-lg transition-colors",
                       isActive
                         ? "bg-brand/10"
                         : "bg-transparent hover:bg-btn-hover",
@@ -116,7 +116,7 @@ const Sidebar = ({
                       id={`text-${menu.link}`}
                       aria-hidden={isFolded}
                       className={cn(
-                        "body-5 ml-1 whitespace-nowrap transition-[color,opacity,transform] duration-base ease-out",
+                        "body-5 whitespace-nowrap transition-[color,opacity,transform] duration-base ease-out",
                         isFolded
                           ? "pointer-events-none -translate-x-2 opacity-0"
                           : "translate-x-0 opacity-100",

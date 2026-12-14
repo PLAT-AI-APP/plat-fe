@@ -263,6 +263,37 @@ export const authHandlers = [
     );
   }),
 
+  // 소셜 가입 마무리. 가입 토큰이 "expired" 면 만료(401)를 재현한다.
+  http.post(endpoint("/auth/social/signup"), async ({ request }) => {
+    const body = (await request.json()) as {
+      signupToken?: string;
+      termsOfService?: boolean;
+      privacyPolicy?: boolean;
+      ageOver14?: boolean;
+    };
+
+    if (!body.signupToken || body.signupToken === "expired") {
+      return errorJson(
+        401,
+        "SOCIAL_CODE_EXPIRED",
+        "소셜 로그인이 만료되었습니다. 다시 시도해주세요.",
+      );
+    }
+    if (!body.termsOfService || !body.privacyPolicy || !body.ageOver14) {
+      return errorJson(400, "INVALID_INPUT", "필수 약관에 동의해 주세요.");
+    }
+
+    return HttpResponse.json(
+      { accessToken: "mock-social-access-token", isNew: true, welcomeCredit: 300 },
+      {
+        headers: {
+          "Set-Cookie":
+            "refreshToken=mock-refresh-token; Path=/; Max-Age=2592000; SameSite=Lax",
+        },
+      },
+    );
+  }),
+
   http.post(endpoint("/auth/social/token"), async ({ request }) => {
     const { code } = (await request.json()) as { code?: string };
 

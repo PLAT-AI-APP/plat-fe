@@ -40,6 +40,8 @@ export interface AppError {
   code: string;
   fields: Record<string, string>;
   message: string;
+  /** 금지어에 걸렸을 때 서버가 알려 주는 단어들. */
+  words?: string[];
   /** 인터셉터가 AxiosError를 가공한 뒤에도 상태 코드로 인증 만료를 판별하기 위해 보존합니다. */
   status?: number;
   /** 실패한 요청 경로(baseURL 제외). 예: /home/today-pick */
@@ -358,12 +360,13 @@ const buildAppError = (err: AxiosError<ApiErrorResponse>): AppError => {
     };
   }
 
-  const { code, fields, message } = err.response.data ?? {};
+  const { code, fields, message, words } = err.response.data ?? {};
 
   return {
     code: code || UNKNOWN_ERROR_CODE,
     fields: fields || {},
     message: message || getApiErrorMessage("default"),
+    words,
     status: err.response.status,
     ...request,
   };

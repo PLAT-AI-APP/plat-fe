@@ -73,15 +73,18 @@ const ProfileEditForm = ({ onClose }: ProfileEditModalProps) => {
     >
       <header className="flex items-center justify-between pb-8">
         <h2 className="title-1">{t("title")}</h2>
-        <Close
+        <button
+          type="button"
           onClick={onClose}
           aria-label={commonT("close")}
-          className="h-5 w-5 cursor-pointer"
-        />
+          className="flex size-5 items-center justify-center"
+        >
+          <Close className="h-5 w-5" />
+        </button>
       </header>
 
       {/* 스크롤은 배경 모달(ModalLayout)이 이미 처리합니다 — 여기서 또 걸면 이중 스크롤이 생깁니다. */}
-      <section id="profile-form-body" className="flex-1">
+      <section id="profile-form-body" className="flex flex-1 flex-col">
         <ProfileImageField />
 
         <div className="flex flex-col gap-6">
@@ -98,9 +101,11 @@ const ProfileEditForm = ({ onClose }: ProfileEditModalProps) => {
               <p className="body-7 text-font-2">{verificationT("birthLocked")}</p>
             )}
           </div>
-          <GenderField />
-          {/* 선택 개인정보는 수집·이용 목적과 거부 권리를 입력하는 곳에서 알린다(개인정보보호법 제15·22조). */}
-          <p className="body-7 -mt-3 text-font-2">{t("optionalInfoNotice")}</p>
+          <div className="flex flex-col gap-3">
+            <GenderField />
+            {/* 선택 개인정보는 수집·이용 목적과 거부 권리를 입력하는 곳에서 알린다(개인정보보호법 제15·22조). */}
+            <p className="body-7 text-font-2">{t("optionalInfoNotice")}</p>
+          </div>
           <AccountField />
           <VerificationField />
         </div>

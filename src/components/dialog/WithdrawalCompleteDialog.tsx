@@ -14,6 +14,7 @@ import { toImageVariantUrl } from "@/lib/file";
 import { showAppToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import type { WithdrawalCompleteDialogProps } from "@/type/dialog";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import Dialog from "./Dialog";
 
 /** 클립보드는 https·권한이 있어야 쓸 수 있다. 못 쓰면 false. */
@@ -71,12 +72,17 @@ const ProgressStep = ({
 const WithdrawalCompleteDialog = ({
   onClose,
   onConfirm,
-  handovers = [],
+  handovers: rawHandovers = [],
   copyMailRequested = false,
   consent = null,
 }: WithdrawalCompleteDialogProps) => {
   const t = useTranslations();
   const reduceMotion = useReducedMotion();
+  const fillViewerName = useFillViewerName();
+  const handovers = rawHandovers.map((handover) => ({
+    ...handover,
+    title: fillViewerName(handover.title),
+  }));
 
   const handleConfirm = () => {
     onClose();
@@ -216,11 +222,7 @@ const WithdrawalCompleteDialog = ({
 
               {/* 진행 단계 */}
               <div className="px-4 pt-2 pb-4">
-                <ol className="relative grid grid-cols-3">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-3 right-[16.66%] left-[16.66%] h-0.5 bg-linear-to-r from-brand via-brand/50 to-main"
-                  />
+                <ol className="relative grid grid-cols-3 before:absolute before:top-3 before:right-[16.66%] before:left-[16.66%] before:h-0.5 before:bg-linear-to-r before:from-brand before:via-brand/50 before:to-main">
                   <ProgressStep
                     state="done"
                     label={t("dialog.withdrawalComplete.stepReceived")}

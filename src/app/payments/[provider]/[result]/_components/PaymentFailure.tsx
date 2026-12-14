@@ -188,7 +188,7 @@ const PaymentFailure = ({ variant, reason }: PaymentFailureProps) => {
       </div>
 
       {/* 문구 */}
-      <div role="status" className="flex flex-col items-center">
+      <div role="status" className="flex flex-col items-center gap-3">
         <m.h2 {...rise(0.35)} className="heading-2 text-font-0">
           {t(
             failed
@@ -197,10 +197,7 @@ const PaymentFailure = ({ variant, reason }: PaymentFailureProps) => {
           )}
         </m.h2>
 
-        <m.p
-          {...rise(0.45)}
-          className="body-4 mt-3 max-w-80 text-font-2 break-keep"
-        >
+        <m.p {...rise(0.45)} className="body-4 max-w-80 text-font-2 break-keep">
           {t(
             failed
               ? "tokenCharge.payment.failedDescription"

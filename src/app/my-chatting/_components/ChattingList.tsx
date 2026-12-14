@@ -6,7 +6,10 @@ import ListMotion from "@/components/motion/ListMotion";
 import { useTranslations } from "next-intl";
 import { useRoomListInfiniteQuery } from "@/api/room/getRoomList";
 import { useInfiniteList } from "@/hooks/data/useInfiniteList";
-import { InfiniteQueryBoundary } from "@/components/state";
+import { EmptyState, InfiniteQueryBoundary } from "@/components/state";
+import { resolveChatBlockedReason } from "@/lib/chatBlock";
+import { toRoomPreviewText } from "@/lib/chatText";
+import { fillUserName } from "@/lib/platParse";
 import ChattingItem from "./ChattingItem";
 
 const SKELETON_ITEM_COUNT = 5;
@@ -55,7 +58,14 @@ const ChattingList = ({ searchQuery }: ChattingListProps) => {
     () =>
       normalizedSearchQuery
         ? items.filter((room) =>
-            [room.title, room.personaName, room.lastMessage].some((value) =>
+            // 제목과 마지막 메시지는 화면에 보이는 글(이름이 채워진 글)로 찾는다.
+            [
+              room.title && room.personaName.trim()
+                ? fillUserName(room.title, room.personaName.trim())
+                : room.title,
+              room.personaName,
+              toRoomPreviewText(room.lastMessage, room.personaName),
+            ].some((value) =>
               value?.toLowerCase().includes(normalizedSearchQuery),
             ),
           )
@@ -78,6 +88,11 @@ const ChattingList = ({ searchQuery }: ChattingListProps) => {
         emptyMood="chat"
         emptyMessage={t("empty")}
       >
+        {/* 받아 둔 방에서 못 찾으면 아래 감지 지점이 다음 쪽을 마저 부른다. 끝까지 받고도 없을 때만 알린다. */}
+        {normalizedSearchQuery && filteredItems.length === 0 && !hasNextPage && (
+          <EmptyState mood="search" message={t("noSearchResult")} />
+        )}
+
         {/* 고정하면 맨 위로 미끄러져 올라가고, 지우면 접히며 아래 항목이 자리를 메운다 */}
         <ListMotion>
           <ul className="flex flex-col gap-2">
@@ -93,7 +108,10 @@ const ChattingList = ({ searchQuery }: ChattingListProps) => {
                     lastMessage={room.lastMessage}
                     lastUsedAt={room.lastUsedAt}
                     isPinned={room.isPinned}
-                    isClosed={room.isClosed}
+                    blockedReason={resolveChatBlockedReason(
+                      room.isClosed,
+                      room.chatBlockedReason,
+                    )}
                     locked={room.locked ?? null}
                   />
 

@@ -77,7 +77,7 @@ const NotificationDetailPage = ({ params }: PageProps) => {
   return (
     <article
       id="notice-detail-container"
-      className="mx-auto flex w-full max-w-170 flex-col gap-6 pt-5"
+      className="flex w-full max-w-170 self-center flex-col gap-6 pt-5"
     >
       {backToList}
 

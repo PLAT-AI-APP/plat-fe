@@ -173,10 +173,14 @@ const AssetItem = ({ id, index, remove }: AssetItemProps) => {
             <Dots className="w-5.75 text-font-disabled" />
           </div>
 
-          <article className="flex justify-between gap-3">
+          <div className="flex justify-between gap-3">
             <div className="flex min-w-0 flex-1 gap-3">
-              <label
-                htmlFor={`asset-image-${index}`}
+              <button
+                type="button"
+                aria-label={t("uploadImage")}
+                onClick={() =>
+                  document.getElementById(`asset-image-${index}`)?.click()
+                }
                 className={cn(
                   "relative flex size-[73px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-card opacity-80",
                   reviewImage && REVIEW_RING_CLASS[reviewImage.status],
@@ -204,14 +208,14 @@ const AssetItem = ({ id, index, remove }: AssetItemProps) => {
                 {!isUploading && !assetImage && (
                   <ImageIcon className="h-6 w-6 text-font-disabled" />
                 )}
-                <input
-                  id={`asset-image-${index}`}
-                  type="file"
-                  className="hidden"
-                  accept=".jpg,.jpeg,.png,.webp"
-                  onChange={handleImageChange}
-                />
-              </label>
+              </button>
+              <input
+                id={`asset-image-${index}`}
+                type="file"
+                className="hidden"
+                accept=".jpg,.jpeg,.png,.webp"
+                onChange={handleImageChange}
+              />
 
               <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
                 <p className="title-4 truncate text-font-1">
@@ -244,7 +248,7 @@ const AssetItem = ({ id, index, remove }: AssetItemProps) => {
                 <ArrowDown className="h-4 w-4" />
               </button>
             </div>
-          </article>
+          </div>
 
           {reviewImage && (
             <SlotReviewNotice

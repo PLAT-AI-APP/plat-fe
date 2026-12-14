@@ -2,6 +2,7 @@
 
 import { useHashtagListQuery } from "@/api/hashtag/getHashtagList";
 import { useAdultMode } from "@/hooks/data/useAdultAccess";
+import { useFocusTrap } from "@/hooks/dom/useFocusTrap";
 import { EmptyState, ErrorState } from "@/components/state";
 import {
   HASHTAG_CATEGORY_FOLDER_TITLE_KEYS,
@@ -12,7 +13,15 @@ import { showAppToast } from "@/lib/toast";
 import { SPRING_SOFT, TRANSITION } from "@/constants/motion";
 import { AnimatePresence, m } from "framer-motion";
 import { useTranslations } from "next-intl";
-import React, { Dispatch, SetStateAction, useMemo, useState } from "react";
+import React, {
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { TagFolder, TagOption, TagPill } from "./TagFolder";
 import ClearInputButton from "@/components/ui/ClearInputButton";
 
@@ -52,6 +61,18 @@ const TagSidebar = ({
   // 검색어는 사이드바 내부 UI 상태로 관리합니다.
   // 선택 태그는 CategoriesTabContents에서 내려받아 결과 영역과 같은 기준으로 공유합니다.
   const [query, setQuery] = useState("");
+  const drawerRef = useRef<HTMLElement>(null);
+  // 트랩은 onEscape 가 바뀌면 다시 걸리며 돌아갈 자리를 잃으므로 참조를 고정한다.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  const handleEscape = useCallback(() => onCloseRef.current?.(), []);
+  useFocusTrap({
+    containerRef: drawerRef,
+    enabled: isOverlay && isOpen,
+    onEscape: handleEscape,
+  });
   const tagFolders = useMemo(() => {
     const apiTags = (hashtagList?.tags ?? []).filter(
       (tag) => adultMode || !tag.isAdult,
@@ -85,13 +106,16 @@ const TagSidebar = ({
   // 검색어가 있으면 각 폴더의 태그를 필터링하고, 결과가 없는 폴더는 숨깁니다.
   // 데이터 원본(TAG_FOLDERS)은 건드리지 않도록 map/filter 결과만 렌더링합니다.
   const filteredFolders = useMemo(() => {
-    const trimmedQuery = query.trim();
+    // 영어·베트남어 태그도 있어 대소문자를 가리지 않고 찾는다(캐릭터 제작의 태그 검색과 같다).
+    const trimmedQuery = query.trim().toLowerCase();
     if (!trimmedQuery) return tagFolders;
 
     return tagFolders
       .map((folder) => ({
         ...folder,
-        tags: folder.tags.filter((tag) => tag.label.includes(trimmedQuery)),
+        tags: folder.tags.filter((tag) =>
+          tag.label.toLowerCase().includes(trimmedQuery),
+        ),
       }))
       .filter((folder) => folder.tags.length > 0);
   }, [query, tagFolders]);
@@ -149,8 +173,8 @@ const TagSidebar = ({
       </div>
 
       {/* 선택 태그 영역: 현재 선택된 태그를 모아 보여주고 개별/전체 해제가 가능합니다. */}
-      <section className="border-y border-main px-5 pb-8 pt-6">
-        <header className="mb-3 flex h-[21px] items-center justify-between">
+      <section className="flex flex-col gap-3 border-y border-main px-5 pb-8 pt-6">
+        <header className="flex h-[21px] items-center justify-between">
           <h2 className="title-6 text-font-2">{t("selectedTags")}</h2>
           <button
             type="button"
@@ -221,6 +245,10 @@ const TagSidebar = ({
               aria-hidden
             />
             <m.aside
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("selectedTags")}
               initial={{ x: 300 }}
               animate={{ x: 0 }}
               exit={{ x: 300 }}

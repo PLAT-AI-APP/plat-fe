@@ -127,6 +127,10 @@ const ko = {
       cancel: "취소하기",
       confirm: "새로하기",
     },
+    chatRoomReviewPending: {
+      title: "검수 중이라 대화할 수 없어요",
+      description: "검수가 끝나기 전에는 대화방을 만들 수 없어요. 승인되면 다시 시도해 주세요.",
+    },
     chatLeave: {
       title: "정말 채팅방을 나갈까요?",
       description: "그 동안의 캐릭터와 진행한 대화는 복구할 수 없어요",
@@ -139,6 +143,10 @@ const ko = {
       cancel: "취소하기",
       confirm: "해제하고 저장",
     },
+    bannedWord: {
+      title: "사용할 수 없는 단어가 있어요",
+      description: "아래 단어를 고친 뒤 다시 시도해 주세요.",
+    },
     chatDelete: {
       title: "정말 채팅방을 삭제할까요?",
       description: "그 동안의 캐릭터와 진행한 대화는 복구할 수 없어요",
@@ -147,13 +155,13 @@ const ko = {
     },
     chatTurnDelete: {
       title: "이 대화부터 지울까요?",
-      description: "이 대화와 그 뒤의 대화가 모두 지워지고, 지나온 대화도 이 시점 이전으로 돌아가요. 되돌릴 수 없고 사용한 노트는 돌아오지 않아요.",
+      description: "이 대화와 그 뒤의 대화가 모두 지워져요. 지나온 대화에 요약된 내용은 남으니 필요하면 직접 고쳐 주세요. 되돌릴 수 없고 사용한 노트는 돌아오지 않아요.",
       cancel: "취소하기",
       confirm: "삭제",
     },
     chatTurnRegenerate: {
       title: "이 답을 다시 만들까요?",
-      description: "새 답이 완성되면 그 뒤의 대화가 모두 지워지고, 지나온 대화도 이 시점으로 돌아가요. 되돌릴 수 없어요.",
+      description: "새 답이 완성되면 그 뒤의 대화가 모두 지워져요. 지나온 대화에 요약된 내용은 남으니 필요하면 직접 고쳐 주세요. 되돌릴 수 없어요.",
       cancel: "취소하기",
       confirm: "다시 만들기",
     },
@@ -195,6 +203,8 @@ const ko = {
       awaitingAdminDescription: "자동 검수를 마치지 못해 운영자가 직접 확인하고 있어요. 확인이 끝나면 다른 유저에게도 보여요.",
       rejectedFallback: "검수 기준에 맞지 않아 공개되지 않았어요. 내용을 고친 뒤 다시 저장해 주세요.",
       findingsTitle: "고칠 곳",
+      appealBody: "본문 이의 신청",
+      appealBodyNotAllowed: "이의 신청할 수 없는 상태예요. 내용을 고쳐 다시 저장해 주세요.",
       edit: "수정하기",
       close: "닫기",
       fields: {
@@ -360,12 +370,12 @@ const ko = {
       representativeImageRequired: "대표 이미지를 등록해 주세요",
       characterProfileImageRequired: "캐릭터 프로필 이미지를 등록해 주세요",
       characterTitleRequired: "제목을 입력해 주세요",
-      characterTitleMaxLength: "제목은 최대 20자까지 입력할 수 있어요",
+      characterTitleMaxLength: "제목은 최대 40자까지 입력할 수 있어요",
       characterNameRequired: "캐릭터 이름을 입력해 주세요",
       characterNameMaxLength: "캐릭터 이름은 최대 20자까지 입력할 수 있어요",
       characterIntroduceRequired: "캐릭터 소개를 입력해 주세요",
       characterIntroduceMaxLength:
-        "한 줄 소개는 최대 20자까지 입력할 수 있어요",
+        "한 줄 소개는 최대 200자까지 입력할 수 있어요",
       characterDetailSettingRequired: "캐릭터 상세 설정을 입력해 주세요",
       characterDetailSettingMaxLength:
         "상세 설정은 최대 2000자까지 입력할 수 있어요",

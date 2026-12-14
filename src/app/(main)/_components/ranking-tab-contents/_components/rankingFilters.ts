@@ -14,9 +14,6 @@ export const PERIOD_TO_API: Record<PeriodId, RankingPeriod> = {
   monthly: "MONTHLY",
 };
 
-export const toPeriod = (value: string | null): RankingPeriod =>
-  PERIOD_TO_API[(value ?? "live") as PeriodId] ?? "REALTIME";
-
 /** 정렬 기준. 백엔드에 대응 지표가 있는 둘만 둔다. */
 export const RANKING_SORTS = ["chats", "wish"] as const;
 export type RankingSortId = (typeof RANKING_SORTS)[number];

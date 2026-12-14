@@ -43,9 +43,9 @@ const EditableChatPreview = ({
         className="avatar-img size-9 self-start"
         style={{ width: 36, height: 36, minWidth: 36, maxWidth: 36 }}
       />
-      <div className="body-5 min-w-0 flex-1">
+      <div className="body-5 flex min-w-0 flex-1 flex-col gap-1.5">
         <span className="body-5 block text-font-1">{characterName}</span>
-        <div className="mt-1.5 flex items-center rounded-[0px_16px_16px_16px] bg-card p-2.5">
+        <div className="flex items-center rounded-[0px_16px_16px_16px] bg-card p-2.5">
           <textarea
             ref={textareaRef}
             autoFocus

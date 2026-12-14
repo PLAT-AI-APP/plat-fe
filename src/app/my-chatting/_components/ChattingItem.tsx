@@ -11,14 +11,22 @@ import { usePinRoomMutation, useUnpinRoomMutation } from "@/api/room/patchRoomPi
 import { usePrefetchRoom } from "@/api/room/usePrefetchRoom";
 import MyChattingMenuPopover from "@/components/popover/MyChattingMenuPopover";
 import useToggle from "@/hooks/common/useToggle";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { useRelativeTimeLabel } from "@/hooks/i18n/useRelativeTimeLabel";
 import { Dots, LockLine, PinLine, User } from "@/icons";
-import { toChatPreviewText } from "@/lib/chatText";
+import { toRoomPreviewText } from "@/lib/chatText";
+import { ADULT_FEATURE_ENABLED } from "@/lib/adultAccess";
 import { useDialogStore } from "@/store/useDialogStore";
 import { useModalStore } from "@/store/useModalStore";
-import type { RoomLockReason } from "@/type/room";
+import type { ChatBlockedReason, RoomLockReason } from "@/type/room";
 
 const DEFAULT_THUMBNAIL = "/images/sample.png";
+
+const BLOCKED_BADGE_KEY = {
+  CLOSED: "closedBadge",
+  MODERATED: "moderatedBadge",
+  REVIEW_PENDING: "reviewPendingBadge",
+} as const satisfies Record<ChatBlockedReason, string>;
 
 interface ChattingItemProps {
   roomId: string;
@@ -30,8 +38,8 @@ interface ChattingItemProps {
   lastMessage: string | null;
   lastUsedAt: string | null;
   isPinned: boolean;
-  /** 캐릭터가 지워진 방. 대화는 볼 수 있고 새 대화만 막힌다. */
-  isClosed: boolean;
+  /** 새 대화가 막힌 이유. 대화는 볼 수 있다. 열린 방이면 null. */
+  blockedReason: ChatBlockedReason | null;
   /** 성인인증이 만료돼 내용을 가린 방. 들어가지 못하고 재인증만 권한다. */
   locked?: RoomLockReason | null;
 }
@@ -44,14 +52,21 @@ const ChattingItem = ({
   lastMessage,
   lastUsedAt,
   isPinned,
-  isClosed,
+  blockedReason,
   locked = null,
 }: ChattingItemProps) => {
   const t = useTranslations("myChatting");
   const lockT = useTranslations("adultVerification.room");
+  const gateT = useTranslations("adultVerification.gate");
   const openModal = useModalStore((state) => state.openModal);
   const isLocked = locked !== null;
-  const displayTitle = isLocked ? lockT("lockedTitle") : (title ?? "");
+  // 제목의 {{user}} 도 채팅방 안과 같게 이 방의 페르소나 이름으로 채운다.
+  const fillRoomText = useFillViewerName(personaName.trim());
+  const displayTitle = isLocked
+    ? ADULT_FEATURE_ENABLED
+      ? lockT("lockedTitle")
+      : gateT("unavailableTitle")
+    : fillRoomText(title ?? "");
   const getRelativeTime = useRelativeTimeLabel();
   const { close, isOpen, toggle } = useToggle();
   const triggerRef = useRef<HTMLSpanElement>(null);
@@ -61,7 +76,8 @@ const ChattingItem = ({
   const { mutate: unpinRoom, isPending: isUnpinning } = useUnpinRoomMutation();
   const isPinPending = isPinning || isUnpinning;
   const prefetchRoom = usePrefetchRoom();
-  const previewText = toChatPreviewText(lastMessage);
+  // 채팅방 안과 같게, 계정 닉네임이 아니라 이 방에서 쓰는 페르소나 이름을 채운다.
+  const previewText = toRoomPreviewText(lastMessage, personaName);
 
   const handleDeleteClick = () => {
     // 채팅 기록은 복구할 수 없으므로 삭제 전 확인을 거친다.
@@ -142,9 +158,9 @@ const ChattingItem = ({
                   {isLocked && <LockLine className="size-4 shrink-0" aria-hidden />}
                   {displayTitle}
                 </h3>
-                {isClosed && (
+                {blockedReason && (
                   <span className="body-8 shrink-0 rounded-md bg-card-hover px-1.5 py-0.5 text-font-2">
-                    {t("closedBadge")}
+                    {t(BLOCKED_BADGE_KEY[blockedReason])}
                   </span>
                 )}
                 {/* 고정하면 핀이 톡 꽂힌다 */}
@@ -171,7 +187,7 @@ const ChattingItem = ({
                     className="skeleton h-4 w-24 shrink rounded-full blur-[1px]"
                   />
                   <p className="body-6 min-w-0 truncate text-font-2">
-                    {lockT("lockedPreview")}
+                    {ADULT_FEATURE_ENABLED ? lockT("lockedPreview") : gateT("unavailableDescription")}
                   </p>
                 </div>
               ) : (
@@ -182,7 +198,7 @@ const ChattingItem = ({
             </div>
 
             <span ref={triggerRef} className="relative z-10 flex shrink-0 items-center gap-1">
-              {isLocked && (
+              {isLocked && ADULT_FEATURE_ENABLED && (
                 <button
                   type="button"
                   onClick={() => openModal("IDENTITY_VERIFICATION", { purpose: "adult" })}

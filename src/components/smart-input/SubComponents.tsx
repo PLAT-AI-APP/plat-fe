@@ -6,6 +6,7 @@ import { useTranslateText } from "@/hooks/i18n/useTranslateText";
 import { cn } from "@/lib/utils";
 
 export const LabelSection = ({
+  htmlFor,
   label,
   required,
   showOptionalLabel,
@@ -13,6 +14,8 @@ export const LabelSection = ({
   labelFontSize,
   descFontSize,
 }: {
+  /** 라벨이 가리키는 입력 칸의 id. */
+  htmlFor?: string;
   label?: string;
   required?: boolean;
   showOptionalLabel?: boolean;
@@ -27,7 +30,12 @@ export const LabelSection = ({
   return (
     <div className="flex flex-col gap-1">
       <div className={cn("flex items-center gap-1", labelFontSize)}>
-        <span>{translateText(label)}</span>
+        {/* 가리킬 입력 칸이 없는 묶음(선택 칩 등)은 글자로만 둔다. */}
+        {htmlFor ? (
+          <label htmlFor={htmlFor}>{translateText(label)}</label>
+        ) : (
+          <span>{translateText(label)}</span>
+        )}
         {required && <span className="text-font-accents">*</span>}
         {showOptionalLabel && !required && (
           <span className="text-font-disabled">

@@ -129,6 +129,10 @@ const en: typeof ko = {
       cancel: "Cancel",
       confirm: "Restart",
     },
+    chatRoomReviewPending: {
+      title: "Under review",
+      description: "You can't start a chat until the review is finished. Please try again once it's approved.",
+    },
     chatLeave: {
       title: "Leave this chat room?",
       description:
@@ -142,6 +146,10 @@ const en: typeof ko = {
       cancel: "Cancel",
       confirm: "Remove and save",
     },
+    bannedWord: {
+      title: "Some words aren't allowed",
+      description: "Please edit the words below and try again.",
+    },
     chatDelete: {
       title: "Delete this chat room?",
       description:
@@ -151,13 +159,13 @@ const en: typeof ko = {
     },
     chatTurnDelete: {
       title: "Delete from here?",
-      description: "This exchange and everything after it will be deleted, and the story so far will return to before this point. This can't be undone, and notes already used won't be refunded.",
+      description: "This exchange and everything after it will be deleted. Anything already summarized in Past conversations stays, so edit it if needed. This can't be undone, and notes already used won't be refunded.",
       cancel: "Cancel",
       confirm: "Delete",
     },
     chatTurnRegenerate: {
       title: "Regenerate this reply?",
-      description: "Once the new reply is ready, everything after it will be deleted and the story so far will return to this point. This can't be undone.",
+      description: "Once the new reply is ready, everything after it will be deleted. Anything already summarized in Past conversations stays, so edit it if needed. This can't be undone.",
       cancel: "Cancel",
       confirm: "Regenerate",
     },
@@ -199,6 +207,8 @@ const en: typeof ko = {
       awaitingAdminDescription: "Automatic review couldn't finish, so an admin is checking it directly. Other users can see it once that's done.",
       rejectedFallback: "It didn't meet our review guidelines, so it isn't public. Edit it and save again.",
       findingsTitle: "What to fix",
+      appealBody: "Appeal this review",
+      appealBodyNotAllowed: "This can't be appealed right now. Please edit the content and save again.",
       edit: "Edit",
       close: "Close",
       fields: {
@@ -370,12 +380,12 @@ const en: typeof ko = {
       representativeImageRequired: "Please upload a representative image.",
       characterProfileImageRequired: "Please upload a character profile image.",
       characterTitleRequired: "Please enter a title.",
-      characterTitleMaxLength: "Titles can be up to 20 characters long",
+      characterTitleMaxLength: "Titles can be up to 40 characters long",
       characterNameRequired: "Please enter the character name.",
       characterNameMaxLength: "Character names can be up to 20 characters long",
       characterIntroduceRequired: "Please enter a character introduction.",
       characterIntroduceMaxLength:
-        "One-line intro can be up to 20 characters long",
+        "One-line intro can be up to 200 characters long",
       characterDetailSettingRequired:
         "Please enter the character detail settings.",
       characterDetailSettingMaxLength:

@@ -71,7 +71,6 @@ const zh = {
   searchResults: {
     tabAll: "全部",
     tabCharacter: "角色",
-    tabWorld: "(世界观)",
     tabUser: "用户",
     tabCategory: "分类",
     followerCount: "{count}位关注者",
@@ -193,6 +192,9 @@ const zh = {
     commentEditSave: "保存",
     commentEditCancel: "取消",
     replyPlaceholder: "请输入回复",
+    commentInputLabel: "输入评论",
+    commentEditInputLabel: "编辑评论",
+    replyInputLabel: "输入回复",
   },
   popover: {
     shareProfile: "分享个人主页",
@@ -445,7 +447,7 @@ const zh = {
       waiting: "待转换",
       waitingTip: "对话收益在次日入账，冻结期结束后才会变为可兑换积分。各等级的冻结期可在等级页查看。",
       expiringSoon: "30天内到期",
-      expiringSoonTip: "入账后5年未使用、将在30天内失效的积分。",
+      expiringSoonTip: "入账后1年未使用、将在30天内失效的积分。",
     },
     calendar: {
       title: "收益日历",

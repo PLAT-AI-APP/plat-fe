@@ -26,11 +26,8 @@ import {
 } from "@/api/universe/patchUniverseUpdate";
 import { useTranslateText } from "@/hooks/i18n/useTranslateText";
 import { useSafeBack } from "@/hooks/navigation/useSafeBack";
+import type { AppError } from "@/api";
 import { useDialogStore } from "@/store/useDialogStore";
-import {
-  FIXED_RESPONSE_FORMAT,
-  IS_RESPONSE_FORMAT_SELECTABLE,
-} from "@/constants/responseFormat";
 import { TabId } from "./CreateTabs";
 
 // 등록 축하 화면은 등록에 성공했을 때만 그려서, 그때 받는다.
@@ -327,19 +324,6 @@ const CreateHeader = ({
         name: scenario.name || `Scenario ${index + 1}`,
         description: scenario.description ?? "",
         content: encodeScenarioContent(scenario),
-        // 응답 형식을 고르는 화면을 꺼 둔 동안은 소설형으로 고정한다. 예전에 채팅형을 허용했던 캐릭터도
-        // 수정 저장하면 소설형만 남는다. 고르는 화면을 다시 켜면 시나리오에 고른 값을 보낸다.
-        ...(!IS_RESPONSE_FORMAT_SELECTABLE
-          ? {
-              allowedResponseFormats: [FIXED_RESPONSE_FORMAT],
-              defaultResponseFormat: FIXED_RESPONSE_FORMAT,
-            }
-          : scenario.allowedResponseFormats && scenario.allowedResponseFormats.length > 0
-            ? {
-                allowedResponseFormats: scenario.allowedResponseFormats,
-                defaultResponseFormat: scenario.defaultResponseFormat,
-              }
-            : {}),
       }));
       const assets =
         currentFormData.asset
@@ -457,6 +441,8 @@ const CreateHeader = ({
     } catch (error) {
       if (!isApiErrorLike(error)) {
         showAppToast("error", t(isEditMode ? "updateFailed" : "createFailed"));
+      } else if ((error as AppError).words?.length) {
+        openDialog("BANNED_WORD", { words: (error as AppError).words! });
       } else {
         // 서버가 필드별 사유로 거절한 검증 실패는 전역 토스트가 생략된다(입력칸이 말하는 규칙).
         // 이 폼은 서버 필드명(scenarios[0].content 등)을 입력칸에 연결하지 않아 아무 안내가 없었다.
@@ -516,13 +502,19 @@ const CreateHeader = ({
           onLeave={leaveToPublished}
         />
       )}
-      <h1 className="title-1 flex items-center gap-2 whitespace-nowrap">
-        <ArrowLineLeft
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
           onClick={() => handleSafeBack("/")}
-          className="h-6 w-6 cursor-pointer text-font-2"
-        />
-        {isEditMode ? t("headerTitleEdit") : t("headerTitle")}
-      </h1>
+          aria-label={t("back")}
+          className="flex size-6 items-center justify-center text-font-2"
+        >
+          <ArrowLineLeft className="h-6 w-6" />
+        </button>
+        <h1 className="title-1 whitespace-nowrap">
+          {isEditMode ? t("headerTitleEdit") : t("headerTitle")}
+        </h1>
+      </div>
 
       <div className="body-5 flex gap-4 whitespace-nowrap">
         {!isEditMode && (

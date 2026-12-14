@@ -11,7 +11,8 @@ import { decodeScenarioContent } from "@/lib/scenarioContent";
 import { showAppToast } from "@/lib/toast";
 import { ModalLayout } from "@/components/ModalLayout";
 import SkeletonCharacterCreate from "@/components/skeleton/SkeletonCharacterCreate";
-import { Eye } from "@/icons";
+import { Close, Eye, Pen } from "@/icons";
+import IconButton from "@/components/ui/IconButton";
 import CharacterCardPreviewPanel from "./CharacterCardPreviewPanel";
 import CharacterPreview from "./CharacterPreview";
 import CreateHeader from "./CreateHeader";
@@ -116,8 +117,6 @@ const createCharacterEditDefaultValues = (
       ? universe.scenarios.map((scenario) => ({
           name: scenario.name,
           description: scenario.description,
-          defaultResponseFormat: scenario.defaultResponseFormat,
-          allowedResponseFormats: scenario.allowedResponseFormats,
           // 성인 세계관 에셋은 보호 경로라 세계관 상세가 준 서명 URL 로 미리 보여 준다.
           ...decodeScenarioContent(
             scenario.content,
@@ -200,6 +199,8 @@ const CharacterCreateForm = ({
     [universeReview],
   );
   const [activeScenarioIndex, setActiveScenarioIndex] = useState(0);
+  // 탭을 옮기면 에셋 탭이 새로 그려진다. 닫은 안내가 다시 생기지 않게 탭 바깥에서 기억한다.
+  const [isAssetGuideOpen, setIsAssetGuideOpen] = useState(true);
   const [activeModal, setActiveModal] = useState<
     "OVERWRITE" | "RESUME" | "SAVE_OVERWRITE" | "UNSAVED" | null
   >(null);
@@ -256,6 +257,12 @@ const CharacterCreateForm = ({
     currentTabId === "profile" ||
     currentTabId === "details" ||
     currentTabId === "settings";
+  // 좁은 화면에서 패널을 여는 버튼. 에셋·시나리오 탭의 패널은 보기만 하는 창이 아니라 시나리오를 입력하는 창이라,
+  // 눌러 보기 전에 알 수 있게 열리는 창에 맞춰 이름과 아이콘을 바꾼다.
+  const PanelButtonIcon = shouldShowCardPreview ? Eye : Pen;
+  const panelButtonLabel = shouldShowCardPreview
+    ? t("cardPreview.openCardPreview")
+    : t("cardPreview.openScenarioEditor");
   const {
     formState: { isDirty },
     reset,
@@ -530,6 +537,8 @@ const CharacterCreateForm = ({
                   activeScenarioIndex={activeScenarioIndex}
                   setActiveScenarioIndex={setActiveScenarioIndex}
                   assetFieldArray={assetFieldArray}
+                  isAssetGuideOpen={isAssetGuideOpen}
+                  onAssetGuideClose={() => setIsAssetGuideOpen(false)}
                 />
                 {isDesktop && (
                   <div className="hidden h-full min-h-0 lg:block">
@@ -552,8 +561,8 @@ const CharacterCreateForm = ({
               onClick={() => setIsPreviewOpen(true)}
               className="fixed bottom-6 right-6 z-10 flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-on-brand shadow-card-heavy transition-opacity hover:opacity-90 lg:hidden"
             >
-              <Eye className="size-5" aria-hidden="true" />
-              {t("cardPreview.openPreview")}
+              <PanelButtonIcon className="size-5" aria-hidden="true" />
+              {panelButtonLabel}
             </button>
 
             {isPreviewOpen && (
@@ -562,11 +571,25 @@ const CharacterCreateForm = ({
                 onClose={() => setIsPreviewOpen(false)}
                 className="flex h-[80dvh] w-full max-w-[693px] flex-col"
               >
-                {shouldShowCardPreview ? (
-                  <CharacterCardPreviewPanel />
-                ) : (
-                  <CharacterPreview activeScenarioIndex={activeScenarioIndex} />
-                )}
+                {/* 좁은 화면의 바텀시트에서는 위 20px 를 손잡이가 쓴다. */}
+                <div className="flex shrink-0 justify-end px-3 pt-3 pb-1 max-sm:pt-6">
+                  <IconButton
+                    size="md"
+                    aria-label={rootT("modalUi.common.close")}
+                    onClick={() => setIsPreviewOpen(false)}
+                  >
+                    <Close className="size-5" />
+                  </IconButton>
+                </div>
+                <div className="flex min-h-0 flex-1 flex-col">
+                  {shouldShowCardPreview ? (
+                    <CharacterCardPreviewPanel />
+                  ) : (
+                    <CharacterPreview
+                      activeScenarioIndex={activeScenarioIndex}
+                    />
+                  )}
+                </div>
               </ModalLayout>
             )}
           </DragDropContext>

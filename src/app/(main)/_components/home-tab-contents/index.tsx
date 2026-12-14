@@ -89,7 +89,7 @@ const HomeTabContents = () => {
   );
 
   return (
-    <article className="mt-6 flex flex-col gap-12">
+    <div className="mt-6 flex flex-col gap-12">
       {/* 오늘의 PICK — 홈의 주력 섹션이라 제목 한 단계를 올려 강조한다.
           12장을 줄바꿈 없이 한 줄에 두고 좌우 버튼으로 밀어서 본다. */}
       <CharacterShowcase
@@ -162,7 +162,7 @@ const HomeTabContents = () => {
       />
 
       <CharacterCreateBanner />
-    </article>
+    </div>
   );
 };
 

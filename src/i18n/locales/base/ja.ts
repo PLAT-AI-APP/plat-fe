@@ -126,6 +126,10 @@ const ja: typeof ko = {
       cancel: "キャンセル",
       confirm: "新しく始める",
     },
+    chatRoomReviewPending: {
+      title: "審査中のため会話できません",
+      description: "審査が終わるまで会話ルームを作成できません。承認されたら、もう一度お試しください。",
+    },
     chatLeave: {
       title: "本当にチャットルームを退出しますか？",
       description: "このキャラクターとのこれまでの会話は復元できません。",
@@ -138,6 +142,10 @@ const ja: typeof ko = {
       cancel: "キャンセル",
       confirm: "解除して保存",
     },
+    bannedWord: {
+      title: "使用できない単語があります",
+      description: "以下の単語を修正して、もう一度お試しください。",
+    },
     chatDelete: {
       title: "本当にチャットルームを削除しますか？",
       description: "このキャラクターとのこれまでの会話は復元できません。",
@@ -146,13 +154,13 @@ const ja: typeof ko = {
     },
     chatTurnDelete: {
       title: "ここから削除しますか？",
-      description: "この会話とそれ以降の会話がすべて削除され、これまでの会話もこの時点より前に戻ります。元に戻せず、使用したノートは戻りません。",
+      description: "この会話とそれ以降の会話がすべて削除されます。「過去の会話」に要約された内容は残るので、必要なら直接編集してください。元に戻せず、使用したノートは戻りません。",
       cancel: "キャンセル",
       confirm: "削除",
     },
     chatTurnRegenerate: {
       title: "この返信を作り直しますか？",
-      description: "新しい返信ができると、それ以降の会話がすべて削除され、これまでの会話もこの時点に戻ります。元に戻せません。",
+      description: "新しい返信ができると、それ以降の会話がすべて削除されます。「過去の会話」に要約された内容は残るので、必要なら直接編集してください。元に戻せません。",
       cancel: "キャンセル",
       confirm: "作り直す",
     },
@@ -194,6 +202,8 @@ const ja: typeof ko = {
       awaitingAdminDescription: "自動審査を完了できなかったため、運営者が直接確認しています。確認が終わると他のユーザーにも表示されます。",
       rejectedFallback: "審査基準を満たさなかったため公開されていません。内容を修正して再度保存してください。",
       findingsTitle: "修正箇所",
+      appealBody: "本文の異議申し立て",
+      appealBodyNotAllowed: "現在は異議申し立てできません。内容を修正して再度保存してください。",
       edit: "修正する",
       close: "閉じる",
       fields: {
@@ -363,11 +373,11 @@ const ja: typeof ko = {
       characterProfileImageRequired:
         "キャラクタープロフィール画像を登録してください",
       characterTitleRequired: "タイトルを入力してください",
-      characterTitleMaxLength: "タイトルは最大20文字まで入力できます",
+      characterTitleMaxLength: "タイトルは最大40文字まで入力できます",
       characterNameRequired: "キャラクター名を入力してください",
       characterNameMaxLength: "キャラクター名は最大20文字まで入力できます",
       characterIntroduceRequired: "キャラクター紹介を入力してください",
-      characterIntroduceMaxLength: "一言紹介は最大20文字まで入力できます",
+      characterIntroduceMaxLength: "一言紹介は最大200文字まで入力できます",
       characterDetailSettingRequired: "キャラクター詳細設定を入力してください",
       characterDetailSettingMaxLength: "詳細設定は最大2000文字まで入力できます",
       assetNameRequired: "アセット名を入力してください",

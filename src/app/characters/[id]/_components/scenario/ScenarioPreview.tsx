@@ -16,10 +16,10 @@ export const ScenarioPreview = ({ currentScenario }: ScenarioPreviewProps) => {
   return (
     <section id="scenario-preview-container" className="flex flex-col gap-6">
       {/* 지문 섹션 */}
-      <article className="flex items-center gap-5">
+      <div className="flex items-center gap-5">
         <Message className="min-w-7 h-7 text-[#69697A]" />
         <p className="body-5 text-font-2 whitespace-pre-line">{situation}</p>
-      </article>
+      </div>
 
       {/* 시나리오 이미지(이미지 파일로 내려오지 않을 것 같다) */}
       <Image

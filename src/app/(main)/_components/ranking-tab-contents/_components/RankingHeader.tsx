@@ -1,10 +1,10 @@
 "use client";
 
 import ShallowLink from "@/components/navigation/ShallowLink";
-import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import dayjs from "@/lib/dayjs";
 import { cn } from "@/lib/utils";
+import { useQueryParamOption } from "@/hooks/navigation/useQueryParamOption";
 import FilterDropdown from "../../FilterDropdown";
 import {
   RANKING_SORTS,
@@ -16,9 +16,8 @@ import {
 
 const PeriodPills = () => {
   const t = useTranslations();
-  const searchParams = useSearchParams();
-  const currentPeriod = searchParams.get("period") || "live";
-  const currentSort = searchParams.get("sort") || "chats";
+  const [currentPeriod] = useQueryParamOption("period", PERIOD_IDS, "live");
+  const [currentSort] = useQueryParamOption("sort", RANKING_SORTS, "chats");
 
   return (
     <ul className="flex items-center gap-2">

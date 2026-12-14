@@ -521,7 +521,7 @@ const TierPromotionCelebration = ({
       )}
 
       <m.div
-        className="relative flex w-full max-w-90 flex-col items-center px-6 text-center"
+        className="relative flex w-full max-w-90 flex-col items-center gap-6 px-6 text-center"
         animate={
           !reduce && show && fx.shake
             ? { x: [0, -7, 7, -5, 5, -2, 0], y: [0, 4, -4, 3, -2, 0, 0] }
@@ -724,7 +724,7 @@ const TierPromotionCelebration = ({
         </div>
 
         <div
-          className="mt-6 flex w-full flex-col items-center gap-5"
+          className="flex w-full flex-col items-center gap-5"
           aria-hidden={!show}
         >
           <div className="flex flex-col items-center gap-1.5">

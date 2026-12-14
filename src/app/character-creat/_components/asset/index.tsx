@@ -17,6 +17,8 @@ interface AssetProps {
     "asset",
     "id"
   >;
+  isGuideOpen: boolean;
+  onGuideClose: () => void;
 }
 
 // character.schema.ts의 assetName max(15)와 맞춥니다. 넘는 파일명을 그대로
@@ -28,7 +30,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const UPLOAD_CONCURRENCY = 3;
 
-const Asset = ({ assetFieldArray }: AssetProps) => {
+const Asset = ({ assetFieldArray, isGuideOpen, onGuideClose }: AssetProps) => {
   const t = useTranslations("characterCreate.asset");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { fields, append, remove } = assetFieldArray;
@@ -145,13 +147,11 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
   return (
     <section className="flex flex-col">
       <header className="flex flex-col">
-        <div className="title-3 flex items-center gap-1">
-          <span>{t("header", { count: fields.length })}</span>
-        </div>
+        <h3 className="title-3">{t("header", { count: fields.length })}</h3>
         <p className="body-6 text-font-2">{t("guide")}</p>
       </header>
 
-      <div id="asset-management-container" className="mt-5 flex flex-col">
+      <div id="asset-management-container" className="mt-5 flex flex-col gap-2">
         <Droppable droppableId="asset-list-droppable">
           {(provided) => (
             <div
@@ -178,7 +178,7 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
         <button
           type="button"
           onClick={addAsset}
-          className="body-5 mt-2 flex h-[45px] items-center justify-center gap-2 rounded-xl bg-darkest text-font-2 hover:bg-card"
+          className="body-5 flex h-[45px] items-center justify-center gap-2 rounded-xl bg-darkest text-font-2 hover:bg-card"
         >
           <Plus className="size-4" />
           {t("add")}
@@ -193,7 +193,7 @@ const Asset = ({ assetFieldArray }: AssetProps) => {
         />
       </div>
 
-      <AssetGuidePanel />
+      {isGuideOpen && <AssetGuidePanel onClose={onGuideClose} />}
     </section>
   );
 };

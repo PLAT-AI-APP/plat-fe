@@ -44,6 +44,11 @@ export interface CommentDeleteDialogProps {
   onConfirm: () => void;
 }
 
+/** 검수 중인 세계관이라 대화방을 만들 수 없을 때의 안내 */
+export interface ChatRoomReviewPendingDialogProps {
+  onClose: () => void;
+}
+
 export interface ChatLeaveDialogProps {
   onClose: () => void;
   onConfirm: () => void;
@@ -55,6 +60,12 @@ export interface AdultReleaseConfirmDialogProps {
   onConfirm: () => void;
   /** 취소하거나 창을 닫았을 때. 저장을 이어 가지 않게 호출부가 기다리는 약속을 풀어 준다. */
   onCancel?: () => void;
+}
+
+export interface BannedWordDialogProps {
+  onClose: () => void;
+  /** 서버가 알려 준, 걸린 단어들. */
+  words: string[];
 }
 
 export interface ChatDeleteDialogProps {
@@ -98,6 +109,8 @@ export interface UniverseDeleteDialogProps {
 export interface ContentReviewDialogProps {
   onClose: () => void;
   review: OwnCardReview;
+  /** 본문 이의 신청을 보낼 세계관 */
+  universeId: string;
   /** 반려일 때 "수정하기"가 보낼 곳 */
   editHref: string;
 }
@@ -179,8 +192,10 @@ type DialogWithoutManagerClose<T extends { onClose: () => void }> = Omit<
 export type DialogTypeMap = {
   AGREEMENT_RESULT: DialogWithoutManagerClose<AgreementResultDialogProps>;
   ADULT_RELEASE_CONFIRM: DialogWithoutManagerClose<AdultReleaseConfirmDialogProps>;
+  BANNED_WORD: DialogWithoutManagerClose<BannedWordDialogProps>;
   CHAT_DELETE: DialogWithoutManagerClose<ChatDeleteDialogProps>;
   CHAT_LEAVE: DialogWithoutManagerClose<ChatLeaveDialogProps>;
+  CHAT_ROOM_REVIEW_PENDING: DialogWithoutManagerClose<ChatRoomReviewPendingDialogProps>;
   CHAT_RESTART: DialogWithoutManagerClose<ChatRestartDialogProps>;
   CHAT_TURN_DELETE: DialogWithoutManagerClose<ChatTurnDeleteDialogProps>;
   CHAT_TURN_REGENERATE: DialogWithoutManagerClose<ChatTurnRegenerateDialogProps>;

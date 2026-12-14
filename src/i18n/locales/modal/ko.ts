@@ -26,6 +26,7 @@ const ko = {
       submitEdit: "저장하기",
     },
     profileEdit: {
+      changeImage: "프로필 사진 바꾸기",
       title: "프로필 수정",
       optionalInfoNotice:
         "생년월일·성별은 선택 항목이에요. 입력하면 본인인증 여부와 관계없이 맞춤 콘텐츠 추천에 쓰이고, 지우면 바로 삭제돼요.",
@@ -71,6 +72,8 @@ const ko = {
       descriptionPortrait: "대표이미지에 보일 영역을 1:1.3 비율(세로로 긴 직사각형)로 맞춰주세요.",
       dragGuide: "이미지를 드래그해 위치만 조정할 수 있어요.",
       zoom: "확대",
+      zoomOut: "축소",
+      zoomIn: "확대",
       cancel: "취소",
       apply: "자르기",
       ratios: {
@@ -229,6 +232,8 @@ const ko = {
       backToApp: "원래 화면으로 돌아가기",
     },
     gate: {
+      unavailableTitle: "볼 수 없는 콘텐츠예요",
+      unavailableDescription: "지금은 이 콘텐츠를 이용할 수 없어요.",
       home: "홈으로",
       title: "성인 콘텐츠예요",
       loginDescription: "로그인하고 성인인증을 마치면 볼 수 있어요.",

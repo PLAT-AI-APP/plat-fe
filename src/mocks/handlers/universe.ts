@@ -7,6 +7,21 @@ import type { ReviewImage } from "@/type/card";
 
 const deletedUniverseIds = new Set<string>();
 
+/** 작성한 글 어디에든 이 말이 있으면 서버의 금지어 거절을 재현한다. */
+const BANNED_WORD_KEYWORD = "금지어테스트";
+
+const hasBannedWord = (body: unknown) => JSON.stringify(body).includes(BANNED_WORD_KEYWORD);
+
+const bannedWord = () =>
+  HttpResponse.json(
+    {
+      code: "CONTENT_BANNED_WORD",
+      message: `사용할 수 없는 단어가 포함되어 있습니다: ${BANNED_WORD_KEYWORD}`,
+      words: [BANNED_WORD_KEYWORD],
+    },
+    { status: 400 },
+  );
+
 /** 이미지만 반려된 세계관(mine-rejected-image)의 이미지 검수 결과. 내 작품 카드와 수정 화면이 함께 쓴다. */
 export const mockReviewImages: ReviewImage[] = [
   {
@@ -145,8 +160,6 @@ const createMockUniverseDetail = (
       name: "기본 시나리오",
       description: "입학식 날 처음 마주치는 장면입니다.",
       content: "문이 열리자 연우는 놀란 표정으로 고개를 들었다.",
-      defaultResponseFormat: "NOVEL",
-      allowedResponseFormats: ["CHAT", "NOVEL"],
     },
   ],
 });
@@ -284,11 +297,6 @@ const createUpdatedUniverseDetail = (
           name: scenario.name,
           description: scenario.description,
           content: scenario.content,
-          // 서버처럼 둘 다 비면 소설형 하나만 허용한다.
-          defaultResponseFormat: scenario.defaultResponseFormat ?? "NOVEL",
-          allowedResponseFormats: scenario.allowedResponseFormats?.length
-            ? scenario.allowedResponseFormats
-            : ["NOVEL"],
         })),
 });
 
@@ -320,9 +328,15 @@ export const universeHandlers = [
     const universeId = pathValue(request.url, /\/UNIVERSE\/([^/]+)$/);
     const images = universeId === "mine-rejected-image" ? mockReviewImages : [];
 
+    const isPending = universeId === "mine-pending";
+
     return HttpResponse.json({
       taskId: "1",
-      reviewStatus: images.length > 0 ? "REJECTED" : "APPROVED",
+      reviewStatus: isPending
+        ? "PENDING"
+        : images.length > 0
+          ? "REJECTED"
+          : "APPROVED",
       jobStatus: "DONE",
       scope: "IMAGE",
       reasonCode: null,
@@ -356,6 +370,9 @@ export const universeHandlers = [
     });
     return new HttpResponse(null, { status: 204 });
   }),
+
+  /** 세계관 본문 AI 반려 이의 신청. 목업은 항상 접수(204)한다. */
+  http.post(/\/content-reviews\/universes\/([^/]+)\/appeal$/, () => new HttpResponse(null, { status: 204 })),
 
   http.get(/\/universe\/([^/]+)(?:\?.*)?$/, ({ request }) => {
     const universeId = pathValue(request.url, /\/universe\/([^/]+)$/);
@@ -430,6 +447,8 @@ export const universeHandlers = [
       return hashtagInvalid();
     }
 
+    if (hasBannedWord(body)) return bannedWord();
+
     mockUniverseDetails.set(
       universeId,
       createUpdatedUniverseDetail(universeId, current, body),
@@ -476,6 +495,8 @@ export const universeHandlers = [
     if (hasDuplicateTagIds(body.tagIds)) {
       return hashtagInvalid();
     }
+
+    if (hasBannedWord(body)) return bannedWord();
 
     return HttpResponse.json(
       {

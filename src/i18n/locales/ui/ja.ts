@@ -75,7 +75,6 @@ const ja = {
   searchResults: {
     tabAll: "すべて",
     tabCharacter: "キャラクター",
-    tabWorld: "(世界観)",
     tabUser: "ユーザー",
     tabCategory: "カテゴリー",
     followerCount: "フォロワー{count}人",
@@ -197,6 +196,9 @@ const ja = {
     commentEditSave: "保存",
     commentEditCancel: "キャンセル",
     replyPlaceholder: "返信を入力してください",
+    commentInputLabel: "コメントを入力",
+    commentEditInputLabel: "コメントを編集",
+    replyInputLabel: "返信を入力",
   },
   popover: {
     shareProfile: "プロフィールを共有",
@@ -449,7 +451,7 @@ const ja = {
       waiting: "転換待ち",
       waitingTip: "会話の収益は翌日に積み立てられ、収益の保留期間が終わると交換可能ポイントに変わります。ランク別の保留期間はランクタブで確認できます。",
       expiringSoon: "30日以内に消滅予定",
-      expiringSoonTip: "積立後5年間使われず、30日以内に消えるポイントです。",
+      expiringSoonTip: "積立後1年間使われず、30日以内に消えるポイントです。",
     },
     calendar: {
       title: "収益カレンダー",

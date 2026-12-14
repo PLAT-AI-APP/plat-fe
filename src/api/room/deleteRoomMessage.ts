@@ -32,7 +32,7 @@ const deleteRoomMessage = async ({
 };
 
 /**
- * 턴(내 말 + 캐릭터 답)과 그 뒤 대화 삭제. 지나온 대화(장기기억)도 서버가 그 턴 이전으로 되돌린다.
+ * 턴(내 말 + 캐릭터 답)과 그 뒤 대화 삭제. 지나온 대화(장기기억)는 바뀌지 않는다.
  *
  * 시나리오 첫 메시지는 400, 답을 만들거나 정산하는 중이면 409(CHAT_ROOM_BUSY) 다.
  * 409 는 잠시 뒤 풀리는 상태라 다시 시도하라고 안내하고, 나머지 실패는 서버 문구로 알린다.
@@ -55,8 +55,6 @@ export const useDeleteRoomMessageMutation = () => {
     },
     onSuccess: ({ deletedMessageIds }, { roomId }) => {
       removeRoomMessagesFromCache(queryClient, roomId, deletedMessageIds);
-      // 지나온 대화가 되돌아갔다.
-      void queryClient.invalidateQueries({ queryKey: roomQueryKeys.detail(roomId) });
       // 목록의 마지막 메시지 미리보기가 바뀔 수 있다.
       void queryClient.invalidateQueries({ queryKey: roomQueryKeys.lists() });
     },

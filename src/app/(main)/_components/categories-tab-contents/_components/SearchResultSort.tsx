@@ -10,7 +10,7 @@ import React from "react";
  * 서버의 CategorySort 하나가 항목 하나다. 태그를 골랐으면 서버가 맞은 태그 수 순으로 먼저 줄 세우고,
  * 여기서 고른 정렬은 같은 수 안의 2차 기준이 된다. 그래서 따로 "관련도순" 항목은 두지 않는다.
  */
-const SORT_OPTIONS: { id: CategorySort; messageKey: string }[] = [
+export const SORT_OPTIONS: { id: CategorySort; messageKey: string }[] = [
   { id: "CHAT", messageKey: "chats" },
   { id: "LATEST", messageKey: "latest" },
 ];

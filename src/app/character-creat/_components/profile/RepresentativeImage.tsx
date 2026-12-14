@@ -54,7 +54,7 @@ const RepresentativeImage = () => {
   });
 
   return (
-    <section>
+    <section className="flex flex-col gap-3">
       <header className="flex flex-col gap-1 pb-3">
         <div className="title-3 flex items-center gap-1">
           <span>{t("label")}</span>
@@ -65,7 +65,7 @@ const RepresentativeImage = () => {
 
       <div
         id="image-upload-wrapper"
-        className="mt-3 flex h-[175px] w-[138px] flex-col justify-end"
+        className="flex h-[175px] w-[138px] flex-col justify-end"
       >
         <input
           id="representative-image"
@@ -75,21 +75,22 @@ const RepresentativeImage = () => {
           onChange={handleImageChange}
         />
 
-        <label
-          id="representative-image-field"
-          htmlFor="representative-image"
-          tabIndex={-1}
-          className="group relative flex justify-end w-[120px] h-full cursor-pointer flex-col gap-0 rounded-xl"
-        >
+        <div className="group relative h-[157px] w-[120px]">
           {/* 안내 문구가 말하는 대로 1:1.13 이다. aspect-square 는 w/h 에 덮여 아무 일도 하지 않으면서 정사각형처럼 읽혔다. */}
-          <div
+          <button
+            type="button"
+            id="representative-image-field"
+            aria-label={`${t("label")} ${t("upload")}`}
+            onClick={() =>
+              document.getElementById("representative-image")?.click()
+            }
             className={cn(
-              "relative flex h-[157px] w-[120px] items-center justify-center rounded-xl bg-card",
+              "relative flex size-full cursor-pointer items-center justify-center rounded-xl bg-card",
               reviewImage && REVIEW_RING_CLASS[reviewImage.status],
             )}
           >
             {reviewImage && <ImageReviewMark image={reviewImage} variant="pill" />}
-            <div className="relative flex size-full items-center justify-center overflow-hidden rounded-xl">
+            <span className="relative flex size-full items-center justify-center overflow-hidden rounded-xl">
               {preview ? (
                 <ResourceImage
                   src={preview}
@@ -107,37 +108,36 @@ const RepresentativeImage = () => {
                 isUploading={isUploading}
                 label={uploadingLabel}
               />
-            </div>
-
-            <span
-              onClick={(e) => {
-                if (!preview) return;
-
-                e.preventDefault();
-                e.stopPropagation();
-
-                handlePreviewDelete();
-              }}
-              className={cn(
-                "absolute right-0 top-0 flex size-9 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-brand/10 text-brand backdrop-blur-[2px] transition-transform group-hover:scale-105",
-                preview && "text-font-error bg-danger-bg",
-              )}
-            >
-              {preview ? (
-                <Close className="size-4" />
-              ) : (
-                <Plus className="size-4" />
-              )}
             </span>
-          </div>
-        </label>
+            {!preview && (
+              <span className="absolute right-0 top-0 flex size-9 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-brand/10 text-brand backdrop-blur-[2px] transition-transform group-hover:scale-105">
+                <Plus className="size-4" />
+              </span>
+            )}
+          </button>
+
+          {/* 지우기는 올리기 버튼 안에 둘 수 없어 겹쳐 놓은 형제 버튼이다. */}
+          {preview && (
+            <button
+              type="button"
+              aria-label={t("delete")}
+              onClick={() => {
+                handlePreviewDelete();
+                // 이 버튼은 사라지므로 포커스를 올리기 버튼으로 옮긴다.
+                document.getElementById("representative-image-field")?.focus();
+              }}
+              className="absolute right-0 top-0 flex size-9 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-danger-bg text-font-error backdrop-blur-[2px] transition-transform group-hover:scale-105"
+            >
+              <Close className="size-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       {reviewImage && (
         <SlotReviewNotice
           image={reviewImage}
           onReplace={() => document.getElementById("representative-image")?.click()}
-          className="mt-3"
         />
       )}
 

@@ -51,11 +51,13 @@
  * 때문에 실제 카드 영역이 여백만큼 줄어든다. 1200px 를 기준으로 역산한 카드 폭
  * (S 186.67 / M 227.2)과 열 계약(CARD_COLUMNS_CLASS)이 그만큼 어긋나 6열이 5열로 떨어진다.
  * 그래서 여백을 max-width 위에 더해, content box 가 정확히 --content-max-width 가 되게 한다.
+ *
+ * 가운데 정렬은 align-self 로 하므로 부모는 flex-col 이어야 한다.
  */
 @utility content-shell {
   width: 100%;
   max-width: calc(var(--content-max-width) + 2 * var(--content-margin-x));
-  margin-inline: auto;
+  align-self: center;
   padding-inline: var(--content-margin-x);
 }
 
@@ -152,26 +154,6 @@
  */
 @utility menu-item {
   @apply flex items-center rounded-lg px-2.5 py-2 transition-colors hover:bg-btn-hover;
-}
-
-/*
- * 콘텐츠 셸의 좁은 변형들.
- *
- * 설정(592px)·공지(620px)·내 채팅(860px)·스튜디오(700px)처럼 페이지마다
- * max-w-* 를 따로 달고 있었다. #page-content 가 이미 content-x 로 좌우 여백을
- * 주는 위에 페이지가 또 폭을 잡으니 여백이 두 번 들어가고, 값도 제각각이었다.
- *
- * --content-max-width 만 덮어쓰고 폭 계산은 content-shell 한 곳에 맡긴다.
- * (max-width 에 여백을 더해 content box 를 정확히 맞추는 계산이 거기 있다.)
- */
-@utility content-shell-narrow {
-  --content-max-width: 620px;
-  @apply content-shell;
-}
-
-@utility content-shell-mid {
-  --content-max-width: 860px;
-  @apply content-shell;
 }
 
 /*

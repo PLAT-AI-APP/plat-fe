@@ -2,6 +2,7 @@ import type ko from "./ko";
 
 const vi: typeof ko = {
   characterCreate: {
+    back: "Quay lại",
     pageTitle: "Tạo nhân vật",
     headerTitle: "Tạo nhân vật",
     headerTitleEdit: "Chỉnh sửa nhân vật",
@@ -53,6 +54,7 @@ const vi: typeof ko = {
         "Biểu hiện và hình ảnh bạo lực, thù ghét hoặc tình dục có thể bị hạn chế vĩnh viễn theo quy định.",
     },
     representativeImage: {
+      delete: "Xóa ảnh đại diện",
       label: "Ảnh đại diện",
       guide: "Tối đa 5MB. Chỉ hỗ trợ tệp jpg, png, webp với tỷ lệ 1:1.3.",
       previewAlt: "Xem trước ảnh đại diện",
@@ -63,6 +65,8 @@ const vi: typeof ko = {
       uploadFailed: "Tải ảnh lên thất bại. Vui lòng thử lại.",
     },
     details: {
+      uploadProfileImage: "Tải ảnh hồ sơ nhân vật lên",
+      deleteProfileImage: "Xóa ảnh hồ sơ nhân vật",
       profileImageLabel: "Hồ sơ nhân vật",
       profileImagePreviewAlt: "Xem trước ảnh hồ sơ nhân vật",
       nameLabel: "Tên nhân vật",
@@ -108,6 +112,7 @@ const vi: typeof ko = {
       deleteButton: "Xóa",
     },
     asset: {
+      uploadImage: "Tải ảnh tài nguyên lên",
       header: "Đăng ký tài sản ({count}/50)",
       guide: "Thêm tài sản phù hợp với tình huống, tối đa 5MB.",
       add: "Thêm hình ảnh",
@@ -136,6 +141,7 @@ const vi: typeof ko = {
       uploadFailed: "Tải ảnh asset lên thất bại. Vui lòng thử lại.",
     },
     scenario: {
+      removeScenario: "Xóa {name}",
       title: "Tạo kịch bản",
       guide: "Bạn có thể tạo và quản lý tối đa 5 kịch bản.",
       addLimitAlert: "Bạn có thể thêm tối đa 5 kịch bản.",
@@ -146,10 +152,6 @@ const vi: typeof ko = {
       nameLabel: "Tên kịch bản",
       descriptionLabel: "Mô tả kịch bản",
       descriptionPlaceholder: "Hãy mô tả đây là kịch bản như thế nào",
-      responseFormatLabel: "Kiểu trả lời",
-      responseFormatGuide: "Các kiểu có thể chọn trong phòng chat. Note được trừ theo lượng sử dụng nên kiểu ngắn tốn ít hơn.",
-      defaultResponseFormatLabel: "Kiểu mặc định",
-      responseFormatMinAlert: "Cần giữ ít nhất một kiểu.",
       difficultyLabel: "Độ khó kịch bản",
       difficultyOptions: {
         EASY: {
@@ -206,7 +208,8 @@ const vi: typeof ko = {
     },
     cardPreview: {
       cardPreview: "Xem trước thẻ",
-      openPreview: "Xem bản xem trước",
+      openCardPreview: "Xem trước thẻ",
+      openScenarioEditor: "Viết kịch bản",
       closePreview: "Đóng bản xem trước",
       detailPreview: "Xem trước chi tiết",
       cardOne: "Thẻ nhân vật 1",

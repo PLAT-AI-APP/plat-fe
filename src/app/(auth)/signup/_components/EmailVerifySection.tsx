@@ -217,7 +217,7 @@ const EmailVerifySection = ({
 
   return (
     <section id="email-auth-container" className="flex flex-col">
-      <article className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         <div className="flex items-start gap-2">
           <SmartInput
             {...register("email", {
@@ -291,64 +291,62 @@ const EmailVerifySection = ({
             )}
           </ActiveButton>
         </div>
-      </article>
+      </div>
 
       <AnimatePresence>
         {isOtpSent && !isEmailVerified && (
-          <m.article
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={TRANSITION_COLLAPSE}
             className="overflow-hidden"
           >
-            <div className="mt-5 flex flex-col gap-2">
-              <div className="flex items-start gap-2">
-                <div ref={codeFieldScope} className="min-w-0 flex-1">
-                  <SmartInput
-                    {...register("code", {
-                      onChange: () => {
-                        clearFeedback("email");
-                        clearErrors("code");
-                      },
-                    })}
-                    label="auth.emailVerification.codeLabel"
-                    labelFontSize="title-5"
-                    value={code}
-                    placeholder="000000"
-                    inputMode="numeric"
-                    onEnter={() => {
-                      if ((code?.length ?? 0) >= 6 && timeLeft > 0)
-                        handleVerifyOtp();
-                    }}
-                    onInput={(event) => {
-                      event.currentTarget.value = event.currentTarget.value.slice(
-                        0,
-                        6,
-                      );
-                    }}
-                    inputClassName={cn(
-                      "body-5 h-11 rounded-lg bg-darkest px-4 py-3 pr-16 text-font-1",
-                      "placeholder:text-font-2/50 focus:border-brand transition-colors",
-                      errors.code &&
-                        "border-font-accents focus:border-font-accents",
-                    )}
-                    rightElement={
-                      <span className="body-5 text-font-2">{formatTime()}</span>
-                    }
-                  />
-                </div>
-                <ActiveButton
-                  type="button"
-                  isActive={(code?.length ?? 0) >= 6 && timeLeft > 0}
-                  isPending={isEmailVerifyConfirmPending}
-                  text={t("auth.emailVerification.confirm")}
-                  onClick={handleVerifyOtp}
-                  className="body-5 mt-[29px] max-h-11 w-fit text-nowrap px-4 py-3"
+            <div className="mt-5 flex items-start gap-2">
+              <div ref={codeFieldScope} className="min-w-0 flex-1">
+                <SmartInput
+                  {...register("code", {
+                    onChange: () => {
+                      clearFeedback("email");
+                      clearErrors("code");
+                    },
+                  })}
+                  label="auth.emailVerification.codeLabel"
+                  labelFontSize="title-5"
+                  value={code}
+                  placeholder="000000"
+                  inputMode="numeric"
+                  onEnter={() => {
+                    if ((code?.length ?? 0) >= 6 && timeLeft > 0)
+                      handleVerifyOtp();
+                  }}
+                  onInput={(event) => {
+                    event.currentTarget.value = event.currentTarget.value.slice(
+                      0,
+                      6,
+                    );
+                  }}
+                  inputClassName={cn(
+                    "body-5 h-11 rounded-lg bg-darkest px-4 py-3 pr-16 text-font-1",
+                    "placeholder:text-font-2/50 focus:border-brand transition-colors",
+                    errors.code &&
+                      "border-font-accents focus:border-font-accents",
+                  )}
+                  rightElement={
+                    <span className="body-5 text-font-2">{formatTime()}</span>
+                  }
                 />
               </div>
+              <ActiveButton
+                type="button"
+                isActive={(code?.length ?? 0) >= 6 && timeLeft > 0}
+                isPending={isEmailVerifyConfirmPending}
+                text={t("auth.emailVerification.confirm")}
+                onClick={handleVerifyOtp}
+                className="body-5 mt-[29px] max-h-11 w-fit text-nowrap px-4 py-3"
+              />
             </div>
-          </m.article>
+          </m.div>
         )}
       </AnimatePresence>
 

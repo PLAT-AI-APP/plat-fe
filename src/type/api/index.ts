@@ -4,6 +4,8 @@ export interface ApiErrorResponse {
   code: ApiErrorCode;
   message: string;
   fields?: Record<string, string>;
+  /** 금지어에 걸렸을 때만 온다. */
+  words?: string[];
 }
 
 // 성공 응답은 신규 DTO 직접 응답과 기존 MSW 봉투 응답을 함께 허용합니다.

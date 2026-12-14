@@ -1,5 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { endpoint } from "../utils";
+import { getMockPurchasedCredits } from "./payment";
 import type { WalletBalance } from "@/type/wallet";
 
 const mockWalletBalance: WalletBalance = {
@@ -10,6 +11,13 @@ const mockWalletBalance: WalletBalance = {
 
 export const walletHandlers = [
   http.get(endpoint("/wallet/balance"), () => {
-    return HttpResponse.json(mockWalletBalance);
+    // 목업으로 결제한 만큼 잔액이 늘어난다.
+    const purchased = getMockPurchasedCredits();
+
+    return HttpResponse.json({
+      ...mockWalletBalance,
+      balance: mockWalletBalance.balance + purchased,
+      availableBalance: mockWalletBalance.availableBalance + purchased,
+    });
   }),
 ];

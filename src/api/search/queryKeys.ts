@@ -9,7 +9,6 @@ interface CategorySearchKeyParams {
   tendency: Tendency;
   tagIds: readonly string[];
   sort?: string;
-  page?: number;
   size?: number;
 }
 
@@ -20,16 +19,14 @@ export const searchQueryKeys = {
     authenticated,
     adultMode,
     q,
-    page,
     size,
   }: {
     locale: AppLocale;
     authenticated: boolean;
     adultMode: boolean;
     q: string;
-    page?: number;
     size?: number;
-  }) => ["get-search", locale, authenticated, adultMode, q, page, size] as const,
+  }) => ["get-search", locale, authenticated, adultMode, q, size] as const,
   popularTerms: (size: number, adultMode: boolean) =>
     ["get-popular-search-terms", size, adultMode] as const,
   category: ({
@@ -39,7 +36,6 @@ export const searchQueryKeys = {
     tendency,
     tagIds,
     sort,
-    page,
     size,
   }: CategorySearchKeyParams) =>
     [
@@ -51,7 +47,6 @@ export const searchQueryKeys = {
       // 고른 순서가 달라도 같은 결과라 정렬해서 키를 맞춥니다.
       [...tagIds].sort().join(","),
       sort,
-      page,
       size,
     ] as const,
 };

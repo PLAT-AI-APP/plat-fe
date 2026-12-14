@@ -70,11 +70,11 @@ const MyQnaItem = ({ item }: MyQnaItemProps) => {
         aria-expanded={isOpen}
         className="flex w-full flex-col gap-2 px-5 py-4 text-left"
       >
-        <div className="flex w-full items-center justify-between gap-3">
+        <span className="flex w-full items-center justify-between gap-3">
           <span className="body-7 rounded-md bg-card px-2 py-0.5 text-font-2">
             {t(`categories.${item.category}`)}
           </span>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <span className="flex shrink-0 items-center gap-1.5">
             <span
               className={cn(
                 "title-7 rounded-md px-2 py-0.5",
@@ -90,16 +90,16 @@ const MyQnaItem = ({ item }: MyQnaItemProps) => {
             >
               <ArrowDown className="size-2.5 text-font-2" aria-hidden="true" />
             </m.span>
-          </div>
-        </div>
+          </span>
+        </span>
 
         <strong className="title-5 truncate text-font-1">{item.title}</strong>
 
-        <p className="body-7 text-font-2">
+        <span className="block body-7 text-font-2">
           <time dateTime={item.createdAt}>
             {t("askedAt", { date: dayjs(item.createdAt).format(DATE_FORMAT) })}
           </time>
-        </p>
+        </span>
       </button>
 
       <AnimatePresence initial={false}>
@@ -193,18 +193,16 @@ const MyQnaItem = ({ item }: MyQnaItemProps) => {
               </section>
 
               {isQnaCancellable(item) && (
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={handleCancel}
-                    className={buttonStyles({
-                      variant: "secondary",
-                      size: "sm",
-                    })}
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  className={cn(
+                    buttonStyles({ variant: "secondary", size: "sm" }),
+                    "self-end",
+                  )}
                   >
                     {t("cancel")}
                   </button>
-                </div>
               )}
             </div>
           </m.div>

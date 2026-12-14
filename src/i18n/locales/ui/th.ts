@@ -74,7 +74,6 @@ const th = {
   searchResults: {
     tabAll: "ทั้งหมด",
     tabCharacter: "ตัวละคร",
-    tabWorld: "(เวิลด์บุ๊ก)",
     tabUser: "ผู้ใช้",
     tabCategory: "หมวดหมู่",
     followerCount: "ผู้ติดตาม {count} คน",
@@ -196,6 +195,9 @@ const th = {
     commentEditSave: "บันทึก",
     commentEditCancel: "ยกเลิก",
     replyPlaceholder: "เขียนการตอบกลับ",
+    commentInputLabel: "เขียนความคิดเห็น",
+    commentEditInputLabel: "แก้ไขความคิดเห็น",
+    replyInputLabel: "เขียนคำตอบกลับ",
   },
   popover: {
     shareProfile: "แชร์โปรไฟล์",
@@ -448,7 +450,7 @@ const th = {
       waiting: "รอแปลง",
       waitingTip: "รายได้จากการแชทจะสะสมในวันถัดไป และแลกได้เมื่อหมดช่วงพักรายได้ ดูช่วงพักตามระดับได้ที่แท็บระดับ",
       expiringSoon: "หมดอายุใน 30 วัน",
-      expiringSoonTip: "คะแนนที่ไม่ได้ใช้ 5 ปีหลังสะสมและจะหายไปภายใน 30 วัน",
+      expiringSoonTip: "คะแนนที่ไม่ได้ใช้ 1 ปีหลังสะสมและจะหายไปภายใน 30 วัน",
     },
     calendar: {
       title: "ปฏิทินรายได้",

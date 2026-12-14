@@ -203,6 +203,7 @@ const CommentListItem = ({
 
           {edit.isEditing ? (
             <CommentComposer
+              inputLabel={t("commentEditInputLabel")}
               autoFocus
               value={edit.content}
               onChange={edit.setContent}

@@ -75,7 +75,6 @@ const en = {
   searchResults: {
     tabAll: "All",
     tabCharacter: "Characters",
-    tabWorld: "(Worldbook)",
     tabUser: "Users",
     tabCategory: "Category",
     followerCount: "{count} followers",
@@ -203,6 +202,9 @@ const en = {
     commentEditSave: "Save",
     commentEditCancel: "Cancel",
     replyPlaceholder: "Write a reply",
+    commentInputLabel: "Write a comment",
+    commentEditInputLabel: "Edit comment",
+    replyInputLabel: "Write a reply",
   },
   popover: {
     shareProfile: "Share profile",
@@ -455,7 +457,7 @@ const en = {
       waiting: "Pending",
       waitingTip: "Chat earnings are credited the next day and become exchangeable after the hold period. See the Tier tab for hold periods by tier.",
       expiringSoon: "Expiring in 30 days",
-      expiringSoonTip: "Points left unused for 5 years after crediting that will expire within 30 days.",
+      expiringSoonTip: "Points left unused for 1 year after crediting that will expire within 30 days.",
     },
     calendar: {
       title: "Earnings calendar",

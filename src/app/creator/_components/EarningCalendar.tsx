@@ -13,6 +13,7 @@ import { cn, formatWithCommas } from "@/lib/utils";
 import { useEarningCalendarQuery } from "@/api/earning/getEarningCalendar";
 import { useEarningCalendarDayQuery } from "@/api/earning/getEarningCalendarDay";
 import type { EarningCalendarDay } from "@/type/earning";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import CharacterThumb from "./CharacterThumb";
 
 /** 일요일로 시작하는 한 주. 요일 이름은 화면 언어로 만든다. */
@@ -21,6 +22,7 @@ const SUNDAY = new Date(Date.UTC(2026, 9, 18));
 /** 수익 캘린더. 그 달 수익과 날짜별로 들어온 포인트, 고른 날의 캐릭터별 내역. */
 const EarningCalendar = () => {
   const t = useTranslations("earnings");
+  const fillViewerName = useFillViewerName();
   const locale = useLocale();
   const today = kstToday();
   const [month, setMonth] = useState(today.startOf("month"));
@@ -231,7 +233,7 @@ const EarningCalendar = () => {
                             !row.active && "text-font-2",
                           )}
                         >
-                          {row.title ?? t("characters.deleted")}
+                          {fillViewerName(row.title ?? t("characters.deleted"))}
                         </span>
                         <span className="body-7 text-font-2 tabular-nums">
                           {t("characters.paidChats", {

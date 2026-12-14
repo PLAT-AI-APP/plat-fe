@@ -1,5 +1,6 @@
 const ko = {
   characterCreate: {
+    back: "뒤로 가기",
     pageTitle: "캐릭터 생성",
     headerTitle: "캐릭터 생성",
     headerTitleEdit: "캐릭터 수정",
@@ -51,6 +52,7 @@ const ko = {
         "폭력, 혐오, 성적묘사 등의 표현 및 이미지는 규정에 따라 영구적으로 제재될 수 있어요",
     },
     representativeImage: {
+      delete: "대표 이미지 삭제",
       label: "대표이미지",
       guide:
         "최대 5MB, 1:1.3 비율의 jpg, png, webp 으로 끝나는 파일만 가능해요.",
@@ -62,6 +64,8 @@ const ko = {
       uploadFailed: "이미지 업로드에 실패했습니다. 다시 시도해 주세요.",
     },
     details: {
+      uploadProfileImage: "캐릭터 프로필 이미지 올리기",
+      deleteProfileImage: "캐릭터 프로필 이미지 삭제",
       profileImageLabel: "캐릭터 프로필",
       profileImagePreviewAlt: "캐릭터 프로필 이미지 미리보기",
       nameLabel: "캐릭터 이름",
@@ -106,6 +110,7 @@ const ko = {
       deleteButton: "삭제하기",
     },
     asset: {
+      uploadImage: "에셋 이미지 올리기",
       header: "에셋 등록 ({count}/50)",
       guide: "최대 5MB 크기의 상황에 맞는 에셋을 추가해 보세요.",
       add: "이미지 추가",
@@ -133,6 +138,7 @@ const ko = {
       uploadFailed: "에셋 이미지 업로드에 실패했습니다. 다시 시도해 주세요.",
     },
     scenario: {
+      removeScenario: "{name} 삭제",
       title: "시나리오 제작",
       guide: "시나리오는 최대 5개까지 생성과 관리가 가능해요.",
       addLimitAlert: "최대 5개까지 추가 가능합니다.",
@@ -143,10 +149,6 @@ const ko = {
       nameLabel: "시나리오명",
       descriptionLabel: "시나리오 설명",
       descriptionPlaceholder: "어떤 시나리오인지 설명해 주세요",
-      responseFormatLabel: "응답 형식",
-      responseFormatGuide: "채팅방에서 고를 수 있는 형식이에요. 노트는 쓴 만큼 빠져서 짧은 형식일수록 적게 들어요.",
-      defaultResponseFormatLabel: "기본 형식",
-      responseFormatMinAlert: "형식은 최소 한 개는 있어야 합니다.",
       difficultyLabel: "시나리오 난이도",
       difficultyOptions: {
         EASY: {
@@ -201,7 +203,8 @@ const ko = {
     },
     cardPreview: {
       cardPreview: "카드 미리보기",
-      openPreview: "미리보기 보기",
+      openCardPreview: "카드 미리보기",
+      openScenarioEditor: "시나리오 작성",
       closePreview: "미리보기 닫기",
       detailPreview: "상세 미리보기",
       cardOne: "캐릭터 카드 1",

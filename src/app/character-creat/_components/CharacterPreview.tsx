@@ -6,6 +6,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import CreatePreviewList from "./create-preview-list";
 import ScenarioComposer from "./ScenarioComposer";
 import { useScrollTimeout } from "@/hooks/dom/useScrollTiemout";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import { ArrowLeft, ArrowRight } from "@/icons";
 import { CharacterCreateFormValues } from "@/schema/character.schema";
 import { useScenarioPreviewHistoryStore } from "@/store/useScenarioPreviewHistoryStore";
@@ -30,6 +31,7 @@ const scrollToBottom = (container: HTMLDivElement | null) => {
 
 const CharacterPreview = ({ activeScenarioIndex }: CharacterPreviewProps) => {
   const t = useTranslations("characterCreate.preview");
+  const fillViewerName = useFillViewerName();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { control, setValue, getValues } =
     useFormContext<CharacterCreateFormValues>();
@@ -48,7 +50,7 @@ const CharacterPreview = ({ activeScenarioIndex }: CharacterPreviewProps) => {
     control,
     name: "characterProfileImage",
   });
-  const characterName = name || t("defaultCharacterName");
+  const characterName = fillViewerName(name || t("defaultCharacterName"));
   const characterChipText = name?.trim() || t("characterNameChip");
   const userChipText = t("userNameChip");
   const contents = watchedContents ?? EMPTY_CONTENTS;
@@ -138,7 +140,7 @@ const CharacterPreview = ({ activeScenarioIndex }: CharacterPreviewProps) => {
     <section className="flex h-full min-h-0 w-full max-w-[693px] flex-col rounded-3xl bg-darker p-4">
       <header className="mb-12 flex h-12 shrink-0 items-center justify-between rounded-2xl bg-darkest px-4 py-3">
         <strong className="title-3 truncate text-font-1">
-          {scenarioName ||
+          {fillViewerName(scenarioName ?? "") ||
             t("scenarioFallback", { index: activeScenarioIndex + 1 })}
         </strong>
 

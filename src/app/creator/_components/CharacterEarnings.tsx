@@ -7,6 +7,7 @@ import { cn, formatWithCommas } from "@/lib/utils";
 import { ArrowRight } from "@/icons";
 import { QueryStateBoundary } from "@/components/state";
 import { useEarningUniversesQuery } from "@/api/earning/getEarningUniverses";
+import { useFillViewerName } from "@/hooks/data/useFillViewerName";
 import CharacterThumb from "./CharacterThumb";
 
 /** 수익 탭에는 누적 상위 몇 개만 두고, 나머지는 전체 목록에서 쪽을 넘겨 본다. */
@@ -19,6 +20,7 @@ const ListSkeleton = () => (
 /** 캐릭터별 수익. 누적이 많은 순으로 상위 5개와 전체 목록 링크. */
 const CharacterEarnings = () => {
   const t = useTranslations("earnings");
+  const fillViewerName = useFillViewerName();
   const { data, isPending, isError, error, refetch } = useEarningUniversesQuery(
     { sort: "TOTAL", direction: "DESC", keyword: "", page: 0, size: TOP_COUNT },
   );
@@ -56,7 +58,7 @@ const CharacterEarnings = () => {
                           !row.active && "text-font-2",
                         )}
                       >
-                        {row.title ?? t("characters.deleted")}
+                        {fillViewerName(row.title ?? t("characters.deleted"))}
                       </span>
                       <span className="body-7 text-font-2 tabular-nums">
                         {t("characters.paidChats", {

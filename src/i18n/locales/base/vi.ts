@@ -126,6 +126,10 @@ const vi: typeof ko = {
       cancel: "Hủy",
       confirm: "Bắt đầu lại",
     },
+    chatRoomReviewPending: {
+      title: "Đang kiểm duyệt nên chưa thể trò chuyện",
+      description: "Bạn chưa thể tạo phòng chat cho đến khi kiểm duyệt xong. Hãy thử lại sau khi được duyệt.",
+    },
     chatLeave: {
       title: "Bạn thật sự muốn rời phòng chat?",
       description: "Cuộc trò chuyện với nhân vật này sẽ không thể khôi phục.",
@@ -138,6 +142,10 @@ const vi: typeof ko = {
       cancel: "Hủy",
       confirm: "Bỏ và lưu",
     },
+    bannedWord: {
+      title: "Có từ không được phép sử dụng",
+      description: "Vui lòng sửa các từ dưới đây rồi thử lại.",
+    },
     chatDelete: {
       title: "Bạn thật sự muốn xóa phòng chat này?",
       description: "Cuộc trò chuyện với nhân vật này sẽ không thể khôi phục.",
@@ -146,13 +154,13 @@ const vi: typeof ko = {
     },
     chatTurnDelete: {
       title: "Xóa từ đây?",
-      description: "Đoạn hội thoại này và mọi thứ sau đó sẽ bị xóa, phần hội thoại đã qua cũng quay về trước thời điểm này. Không thể khôi phục và ghi chú đã dùng sẽ không được hoàn lại.",
+      description: "Đoạn hội thoại này và mọi thứ sau đó sẽ bị xóa. Nội dung đã tóm tắt trong Cuộc trò chuyện đã qua vẫn được giữ, hãy tự sửa nếu cần. Không thể khôi phục và ghi chú đã dùng sẽ không được hoàn lại.",
       cancel: "Hủy",
       confirm: "Xóa",
     },
     chatTurnRegenerate: {
       title: "Tạo lại câu trả lời này?",
-      description: "Khi câu trả lời mới hoàn tất, mọi hội thoại sau đó sẽ bị xóa và phần hội thoại đã qua quay về thời điểm này. Không thể khôi phục.",
+      description: "Khi câu trả lời mới hoàn tất, mọi hội thoại sau đó sẽ bị xóa. Nội dung đã tóm tắt trong Cuộc trò chuyện đã qua vẫn được giữ, hãy tự sửa nếu cần. Không thể khôi phục.",
       cancel: "Hủy",
       confirm: "Tạo lại",
     },
@@ -195,6 +203,8 @@ const vi: typeof ko = {
       awaitingAdminDescription: "Kiểm duyệt tự động chưa hoàn tất nên quản trị viên đang trực tiếp kiểm tra. Xong rồi người dùng khác sẽ thấy.",
       rejectedFallback: "Chưa đạt tiêu chuẩn kiểm duyệt nên chưa được công khai. Hãy sửa và lưu lại.",
       findingsTitle: "Cần sửa",
+      appealBody: "Khiếu nại nội dung",
+      appealBodyNotAllowed: "Hiện không thể khiếu nại. Hãy sửa nội dung rồi lưu lại.",
       edit: "Chỉnh sửa",
       close: "Đóng",
       fields: {
@@ -364,12 +374,12 @@ const vi: typeof ko = {
       representativeImageRequired: "Vui lòng đăng ảnh đại diện",
       characterProfileImageRequired: "Vui lòng tải lên ảnh hồ sơ nhân vật",
       characterTitleRequired: "Vui lòng nhập tiêu đề",
-      characterTitleMaxLength: "Tiêu đề có thể dài tối đa 20 ký tự",
+      characterTitleMaxLength: "Tiêu đề có thể dài tối đa 40 ký tự",
       characterNameRequired: "Vui lòng nhập tên nhân vật",
       characterNameMaxLength: "Tên nhân vật có thể dài tối đa 20 ký tự",
       characterIntroduceRequired: "Vui lòng nhập phần giới thiệu nhân vật",
       characterIntroduceMaxLength:
-        "Phần giới thiệu một dòng có thể dài tối đa 20 ký tự",
+        "Phần giới thiệu một dòng có thể dài tối đa 200 ký tự",
       characterDetailSettingRequired:
         "Vui lòng nhập thiết lập chi tiết nhân vật",
       characterDetailSettingMaxLength:

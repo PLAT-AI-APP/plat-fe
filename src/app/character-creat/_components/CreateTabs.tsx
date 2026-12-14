@@ -49,6 +49,8 @@ interface CreateTabsProps {
     "asset",
     "id"
   >;
+  isAssetGuideOpen: boolean;
+  onAssetGuideClose: () => void;
 }
 
 const CreateTabs = ({
@@ -60,6 +62,8 @@ const CreateTabs = ({
   activeScenarioIndex,
   setActiveScenarioIndex,
   assetFieldArray,
+  isAssetGuideOpen,
+  onAssetGuideClose,
 }: CreateTabsProps) => {
   const t = useTranslations("characterCreate.tabs");
   const {
@@ -75,7 +79,13 @@ const CreateTabs = ({
       case "details":
         return <DetailInfo />;
       case "assets":
-        return <Asset assetFieldArray={assetFieldArray} />;
+        return (
+          <Asset
+            assetFieldArray={assetFieldArray}
+            isGuideOpen={isAssetGuideOpen}
+            onGuideClose={onAssetGuideClose}
+          />
+        );
       case "scenario":
         return (
           <Scenario

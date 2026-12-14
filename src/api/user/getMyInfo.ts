@@ -19,6 +19,7 @@ interface UserProfileResponse {
   id: string;
   email: string;
   nickname: string;
+  defaultPersonaName?: string | null;
   bio: string | null;
   profileImageUrl: string | null;
   birth: string | null;
@@ -37,6 +38,7 @@ interface UserProfileResponse {
 const normalizeUserInfo = (user: UserProfileResponse): UserInfo => ({
   id: user.id,
   nickname: user.nickname,
+  defaultPersonaName: user.defaultPersonaName ?? null,
   bio: user.bio ?? "",
   profileImage: user.profileImageUrl ?? "",
   birth: user.birth ?? "",

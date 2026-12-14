@@ -41,9 +41,9 @@ const FollowUserItem = ({
           className="avatar-img size-[45px] shrink-0"
         />
 
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 whitespace-nowrap">
-          <span className="title-5 truncate text-font-1">{user.nickname}</span>
-        </div>
+        <span className="title-5 min-w-0 flex-1 truncate text-font-1">
+          {user.nickname}
+        </span>
       </button>
 
       <FollowButton

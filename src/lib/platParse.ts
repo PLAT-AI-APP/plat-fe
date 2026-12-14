@@ -462,6 +462,50 @@ export function splitInlineImages(blocks: PlatBlock[]): PlatBlock[] {
 const PARTIAL_INLINE_TOKEN_REGEX = /\{\{[^}]*\}?$/;
 const PARTIAL_TAIL_CHAR_REGEX = /[{[\\]$/;
 
+/** 남은 글이 `{{user}}` 의 앞부분(`{{us`)뿐이면 아직 블록 기호인지 이름 자리인지 알 수 없다. */
+const isPartialUserToken = (source: string, index: number) => {
+  const rest = source.slice(index);
+  return rest.length > 1 && rest.length < "{{user}}".length && "{{user}}".startsWith(rest);
+};
+
+/**
+ * 아직 도착 중인 원문에서 **다 온 블록**들의 끝 위치를 앞에서부터 돌려줍니다.
+ * 닫는 기호가 왔거나 다음 블록이 시작됐으면 다 온 것이다. 마지막의 덜 온 블록은 넣지 않으므로,
+ * 응답이 끝나면 호출부가 원문 끝까지를 마지막 블록으로 봅니다.
+ */
+export function findCompleteBlockEnds(source: string): number[] {
+  // 줄 머리말 형식은 다음 머리말이 와야 앞 블록이 끝난다.
+  if (isLabeledSource(source)) {
+    return Array.from(source.matchAll(LABEL_LINE_REGEX), (match) => match.index ?? 0).filter(
+      (index) => source.slice(0, index).trim() !== "",
+    );
+  }
+
+  const ends: number[] = [];
+  let i = 0;
+
+  while (i < source.length) {
+    while (i < source.length && /\s/.test(source[i])) i++;
+    if (i >= source.length || isPartialUserToken(source, i)) break;
+
+    const delimiter = findDelimiterAt(source, i);
+    if (delimiter) {
+      const { end, closed } = findBlockEnd(source, i, delimiter);
+      i = end;
+      if (closed || end < source.length) ends.push(end);
+      continue;
+    }
+
+    // 기호 없는 글은 다음 블록의 여는 기호가 보여야 끝난 것이다.
+    while (i < source.length && !findDelimiterAt(source, i)) {
+      i += isUserTokenAt(source, i) ? "{{user}}".length : 1;
+    }
+    if (i < source.length && !isPartialUserToken(source, i)) ends.push(i);
+  }
+
+  return ends;
+}
+
 /**
  * 아직 도착 중인 원문의 마지막 블록을 미리 닫아 둡니다.
  *

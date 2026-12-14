@@ -22,7 +22,7 @@ const Profile = () => {
   });
 
   return (
-    <section className="flex flex-col">
+    <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-5">
         <RepresentativeImage />
 
@@ -32,11 +32,11 @@ const Profile = () => {
         </div>
       </div>
 
-      <div id="character-basic-info" className="mt-6 flex flex-col gap-6">
+      <div id="character-basic-info" className="flex flex-col gap-6">
         <SmartInput
           label={t("titleLabel")}
           required
-          maxLength={20}
+          maxLength={40}
           placeholder={t("titlePlaceholder")}
           placeholderClassName="placeholder:text-font-2"
           counterClassName="text-font-disabled"
@@ -49,7 +49,10 @@ const Profile = () => {
         <SmartInput
           label={t("introduceLabel")}
           required
-          maxLength={20}
+          maxLength={200}
+          type="textarea"
+          minLine={3}
+          maxLine={5}
           placeholder={t("introducePlaceholder")}
           placeholderClassName="placeholder:text-font-2"
           counterClassName="text-font-disabled"

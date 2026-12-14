@@ -13,7 +13,6 @@ const HOME_UNIVERSE_LIST_ROOTS = new Set<unknown>([
   "get-new-work",
   "get-asset-preview",
   "get-all-characters",
-  "get-official-preview",
   "get-user-recommend",
 ]);
 
@@ -25,7 +24,7 @@ export const invalidateUniverseLists = (
   queryClient: QueryClient,
   universeId?: string,
 ) => {
-  void queryClient.invalidateQueries({ queryKey: ["get-user-universes"] });
+  void queryClient.invalidateQueries({ queryKey: userQueryKeys.allUniverses() });
   void queryClient.invalidateQueries({ queryKey: userQueryKeys.likedUniverses() });
   void queryClient.invalidateQueries({ queryKey: rankingQueryKeys.all() });
   void queryClient.invalidateQueries({

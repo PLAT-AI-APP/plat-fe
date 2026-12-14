@@ -1,9 +1,11 @@
 import { http, HttpResponse, delay } from "msw";
 import { endpoint, pathValue } from "../utils";
+import { chatUrl } from "../apiBase";
 import type {
   ChatAssetGalleryItem,
   ChatAssetGalleryResponse,
   ChatCatalog,
+  ChatRegenerateRequest,
   ChatStartRequest,
 } from "@/type/chat";
 import { rooms, nextMessageId } from "./room";
@@ -35,18 +37,6 @@ const chatAssetGallery: ChatAssetGalleryResponse = {
   visibleCount: 4,
 };
 
-/** 서버 시드와 같은 응답 형식(채팅형·소설형). 이름·설명은 서버가 한국어 한 벌로 준다. */
-export const MOCK_RESPONSE_FORMATS: ChatCatalog["responseFormats"] = [
-  { code: "CHAT", name: "채팅형", description: "메신저처럼 짧게 주고받는 대화" },
-  { code: "NOVEL", name: "소설형", description: "지문과 묘사가 풍부한 서술" },
-];
-
-/** 형식별 한 턴 예상 노트(채팅형, 소설형). 값은 AI 모델 단가표 기준 서버 계산과 같다. */
-const estimates = (chat: number, novel: number) => [
-  { responseFormat: "CHAT", estimatedNotes: chat },
-  { responseFormat: "NOVEL", estimatedNotes: novel },
-];
-
 /** 백엔드 ChatModel enum 중 화면 테스트에 필요한 일부만 추립니다. */
 const CHAT_CATALOG: ChatCatalog = {
   models: [
@@ -56,7 +46,7 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "ANTHROPIC",
       displayName: "Claude Sonnet 5.5",
       description: "자연스럽고 세심한 대화와 균형 잡힌 창작 응답에 적합한 모델.",
-      formatNoteEstimates: estimates(6, 22),
+      estimatedNotes: 22,
     },
     {
       name: "CLAUDE_HAIKU_4_5",
@@ -64,7 +54,7 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "ANTHROPIC",
       displayName: "Claude Haiku 4.5",
       description: "빠른 응답이 필요한 가벼운 일상 대화에 적합한 모델.",
-      formatNoteEstimates: estimates(3, 11),
+      estimatedNotes: 11,
     },
     {
       name: "GEMINI_3_8_FLASH",
@@ -72,7 +62,7 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "GOOGLE",
       displayName: "Gemini 3.8 Flash",
       description: "빠른 속도로 아이디어를 주고받는 경쾌한 대화에 적합한 모델.",
-      formatNoteEstimates: estimates(3, 9),
+      estimatedNotes: 9,
     },
     {
       name: "GPT_6_SOL",
@@ -80,10 +70,9 @@ const CHAT_CATALOG: ChatCatalog = {
       provider: "OPENAI",
       displayName: "GPT-6 Sol",
       description: "복잡한 요청을 이해하고 안정적으로 대화를 이어가는 데 적합한 모델.",
-      formatNoteEstimates: estimates(6, 22),
+      estimatedNotes: 22,
     },
   ],
-  responseFormats: MOCK_RESPONSE_FORMATS,
 };
 
 const SUPPORTED_CHAT_MODELS = new Set(CHAT_CATALOG.models.map((model) => model.name));
@@ -94,6 +83,8 @@ interface MockChatTurn {
   roomId: string;
   /** SSE로 흘려보낼 토큰 조각들. 인덱스가 곧 이벤트 id(Last-Event-ID)입니다. */
   tokens: string[];
+  /** 다시 만들기면 답이 끝난 뒤 바꿔 끼울 옛 답의 id. */
+  replacesMessageId?: string;
 }
 
 /** room.ts 의 MockRoom.messages 뒤에 이어 붙일 다음 메시지를 만듭니다. */
@@ -106,6 +97,12 @@ const buildMessage = (type: MessageSender, content: string): RoomMessage => ({
 /** chatTurnId(클라이언트가 만든 멱등키) → 턴. 서버도 같은 값을 그대로 turnId로 쓴다. */
 const chatTurns = new Map<string, MockChatTurn>();
 
+const MOCK_RECOMMENDATIONS = [
+  "그 말을 듣고 조금 안심했어.",
+  "그래도 네 생각이 궁금해.",
+  "그럼 우리 조금 더 이야기할래?",
+];
+
 /** 유저 메시지를 그대로 되비추는 짧은 캐릭터 답변을 만들어 토큰 단위로 쪼갭니다. */
 const buildReplyTokens = (userMessage: string): string[] => {
   const reply = `"${userMessage.slice(0, 30)}"... 라고 말했구나. 흥미로운걸.`;
@@ -116,9 +113,6 @@ const chatStartError = (code: string, message: string, status: number) =>
   HttpResponse.json({ code, message }, { status });
 
 export const chatHandlers = [
-  // 시나리오에 붙일 수 있는 응답 형식(plat-app-api)
-  http.get(/\/response-formats(?:\?.*)?$/, () => HttpResponse.json(MOCK_RESPONSE_FORMATS)),
-
   http.get(/\/rooms\/([^/]+)\/assets(?:\?.*)?$/, () => {
     return HttpResponse.json(chatAssetGallery);
   }),
@@ -197,6 +191,43 @@ export const chatHandlers = [
     return HttpResponse.json({ turnId: body.chatTurnId });
   }),
 
+  // 마지막 답 다시 만들기. 스트림은 일반 턴과 같고, 끝나면 옛 답이 새 답으로 바뀐다.
+  http.post(chatUrl("/chat/regenerate"), async ({ request }) => {
+    const body = (await request.json()) as Partial<ChatRegenerateRequest>;
+
+    if (!body.chatTurnId) {
+      return chatStartError("CHAT_TURN_ID_REQUIRED", "chatTurnId가 없습니다.", 400);
+    }
+    const room = body.context?.roomId ? rooms.get(body.context.roomId) : undefined;
+    if (!room) {
+      return chatStartError("CHAT_ROOM_NOT_FOUND", "채팅방을 찾을 수 없습니다.", 404);
+    }
+    if (!body.generation?.model || !SUPPORTED_CHAT_MODELS.has(body.generation.model)) {
+      return chatStartError("CHAT_MODEL_UNSUPPORTED", "지원하지 않는 모델입니다.", 400);
+    }
+
+    const index = room.messages.findIndex((message) => message.messageId === body.messageId);
+    if (index < 0) {
+      return chatStartError("CHAT_MESSAGE_NOT_FOUND", "메시지를 찾을 수 없습니다.", 404);
+    }
+    const question = room.messages[index - 1];
+    const isLastAnswer = index === room.messages.length - 1 && room.messages[index].type === "AI";
+    if (!isLastAnswer || question?.type !== "USER") {
+      return chatStartError("CHAT_REGENERATE_NOT_ANSWER", "다시 만들 수 없는 메시지입니다.", 400);
+    }
+    if (chatTurns.has(body.chatTurnId)) {
+      return chatStartError("CHAT_TURN_DUPLICATED", "이미 처리 중이거나 종료된 채팅 턴입니다.", 409);
+    }
+
+    chatTurns.set(body.chatTurnId, {
+      roomId: room.roomId,
+      tokens: buildReplyTokens(`(다시 생각해 보며) ${question.content}`),
+      replacesMessageId: body.messageId,
+    });
+
+    return HttpResponse.json({ turnId: body.chatTurnId });
+  }),
+
   /**
    * 턴 출력 스트림(SSE). msw는 별도 SSE 헬퍼도 제공하지만, 실제 fetch+ReadableStream 클라이언트
    * (chatStream.ts)의 파싱 로직을 그대로 검증할 수 있도록 원시 ReadableStream으로 text/event-stream을
@@ -215,16 +246,35 @@ export const chatHandlers = [
 
     const stream = new ReadableStream({
       async start(controller) {
+        // 서버처럼 콜론 뒤에 공백을 두지 않습니다. 클라이언트가 공백을 값의 일부로 읽습니다.
         for (let index = startIndex; index < turn.tokens.length; index++) {
-          controller.enqueue(encoder.encode(`id: ${index}\ndata: ${turn.tokens[index]}\n\n`));
+          controller.enqueue(encoder.encode(`id:${index}\ndata:${turn.tokens[index]}\n\n`));
           await delay(30);
         }
-        controller.enqueue(
-          encoder.encode(`id: ${turn.tokens.length}\nevent: done\ndata: \n\n`),
-        );
-        // 스트림이 끝났으니 완성된 답변을 방 메시지 목록에 반영하고 턴을 정리합니다.
+        // 실제 서버 순서: 토큰 → answer_done → (추천 ON이면 recommendations) → done.
+        // answer_done 시점에 답변은 이미 저장됐으니 목록에도 먼저 반영합니다.
         const room = rooms.get(turn.roomId);
-        if (room) room.messages.push(buildMessage("AI", turn.tokens.join("")));
+        if (room) {
+          if (turn.replacesMessageId) {
+            room.messages = room.messages.filter(
+              (message) => message.messageId !== turn.replacesMessageId,
+            );
+          }
+          room.messages.push(buildMessage("AI", turn.tokens.join("")));
+        }
+
+        let eventId = turn.tokens.length;
+        controller.enqueue(encoder.encode(`id:${eventId++}\nevent:answer_done\ndata:\n\n`));
+        // 방에서 추천을 켠 경우에만 보냅니다. 별도 생성이라 조금 늦게 옵니다.
+        if (room?.answerRecommendationEnabled ?? true) {
+          await delay(400);
+          controller.enqueue(
+            encoder.encode(
+              `id:${eventId++}\nevent:recommendations\ndata:${JSON.stringify({ items: MOCK_RECOMMENDATIONS })}\n\n`,
+            ),
+          );
+        }
+        controller.enqueue(encoder.encode(`id:${eventId}\nevent:done\ndata:\n\n`));
         if (turnId) chatTurns.delete(turnId);
         controller.close();
       },

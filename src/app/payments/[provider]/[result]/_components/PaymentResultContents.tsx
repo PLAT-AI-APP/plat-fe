@@ -296,7 +296,7 @@ const PaymentResultContents = ({
 
   if (handoff === "done") {
     return (
-      <section className="mx-auto flex w-full max-w-160 flex-col items-center pt-12 pb-16 text-center">
+      <section className="flex w-full max-w-160 self-center flex-col items-center pt-12 pb-16 text-center">
         <PaymentPending
           phase="handedOff"
           actions={
@@ -323,7 +323,7 @@ const PaymentResultContents = ({
 
   if (view.kind === "success" && view.granted) {
     return (
-      <section className="mx-auto flex w-full max-w-160 flex-col items-center pt-12 pb-16 text-center">
+      <section className="flex w-full max-w-160 self-center flex-col items-center pt-12 pb-16 text-center">
         <PaymentSuccess credits={view.credits} />
       </section>
     );
@@ -331,7 +331,7 @@ const PaymentResultContents = ({
 
   if (view.kind === "failed" || view.kind === "cancelled") {
     return (
-      <section className="mx-auto flex w-full max-w-160 flex-col items-center pt-12 pb-16 text-center">
+      <section className="flex w-full max-w-160 self-center flex-col items-center pt-12 pb-16 text-center">
         <PaymentFailure
           variant={view.kind}
           reason={view.kind === "failed" ? view.message : undefined}
@@ -349,7 +349,7 @@ const PaymentResultContents = ({
         : view.kind;
 
   return (
-    <section className="mx-auto flex w-full max-w-160 flex-col items-center pt-12 pb-16 text-center">
+    <section className="flex w-full max-w-160 self-center flex-col items-center pt-12 pb-16 text-center">
       <PaymentPending phase={phase} />
     </section>
   );

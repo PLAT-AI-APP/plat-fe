@@ -123,11 +123,31 @@ export const BirthDateInput = React.forwardRef<
         <span>{translateText("auth.fields.birthLabel")}</span>
       </header>
 
-      <div className="relative">
-        <DateIcon
-          className="absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 cursor-pointer text-font-2 transition-colors hover:text-font-1"
-          onClick={() => setShowCalendar(!showCalendar)}
-        />
+      <div
+        className="relative"
+        onKeyDown={(event) => {
+          // 달력만 닫는다. 그대로 두면 esc 가 바깥 모달까지 닫는다.
+          if (event.key !== "Escape" || !showCalendar) return;
+          event.stopPropagation();
+          setShowCalendar(false);
+        }}
+      >
+        {isEditMode ? (
+          <button
+            type="button"
+            aria-label={translateText("auth.fields.birthLabel")}
+            aria-expanded={showCalendar}
+            onClick={() => setShowCalendar(!showCalendar)}
+            className="absolute left-4 top-1/2 z-10 flex size-5 -translate-y-1/2 items-center justify-center text-font-2 transition-colors hover:text-font-1"
+          >
+            <DateIcon className="h-5 w-5" />
+          </button>
+        ) : (
+          <DateIcon
+            aria-hidden="true"
+            className="absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-font-2"
+          />
+        )}
 
         <input
           {...rest}

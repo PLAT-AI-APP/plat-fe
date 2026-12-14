@@ -36,7 +36,7 @@ const UsageHistoryContents = () => {
   });
 
   return (
-    <section className="max-w-135 w-full mx-auto pt-5">
+    <section className="w-full max-w-135 self-center pt-5">
       <PageTitle messageKey="pageTitles.usageHistory" />
 
       {/*
@@ -70,7 +70,11 @@ const UsageHistoryContents = () => {
             <UsageHistoryItem key={item.ledgerId} item={item} />
           ))}
 
-          {hasNextPage && <div ref={sentinelRef} />}
+          {hasNextPage && (
+            <li aria-hidden="true">
+              <div ref={sentinelRef} />
+            </li>
+          )}
         </ul>
       </InfiniteQueryBoundary>
     </section>

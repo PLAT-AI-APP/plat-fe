@@ -2,6 +2,7 @@ import type ko from "./ko";
 
 const th: typeof ko = {
   characterCreate: {
+    back: "ย้อนกลับ",
     pageTitle: "สร้างตัวละคร",
     headerTitle: "สร้างตัวละคร",
     headerTitleEdit: "แก้ไขตัวละคร",
@@ -53,6 +54,7 @@ const th: typeof ko = {
         "ข้อความหรือรูปภาพที่มีความรุนแรง ความเกลียดชัง หรือเนื้อหาทางเพศอาจถูกจำกัดถาวรตามนโยบาย",
     },
     representativeImage: {
+      delete: "ลบรูปภาพหลัก",
       label: "รูปหลัก",
       guide: "สูงสุด 5MB รองรับเฉพาะไฟล์ jpg, png, webp อัตราส่วน 1:1.3",
       previewAlt: "พรีวิวรูปหลัก",
@@ -63,6 +65,8 @@ const th: typeof ko = {
       uploadFailed: "อัปโหลดรูปภาพไม่สำเร็จ โปรดลองอีกครั้ง",
     },
     details: {
+      uploadProfileImage: "อัปโหลดรูปโปรไฟล์ตัวละคร",
+      deleteProfileImage: "ลบรูปโปรไฟล์ตัวละคร",
       profileImageLabel: "โปรไฟล์ตัวละคร",
       profileImagePreviewAlt: "พรีวิวรูปโปรไฟล์ตัวละคร",
       nameLabel: "ชื่อตัวละคร",
@@ -108,6 +112,7 @@ const th: typeof ko = {
       deleteButton: "ลบ",
     },
     asset: {
+      uploadImage: "อัปโหลดรูปภาพแอสเซท",
       header: "ลงทะเบียนแอสเซ็ต ({count}/50)",
       guide: "เพิ่มแอสเซ็ตที่เหมาะกับสถานการณ์ ขนาดสูงสุด 5MB",
       add: "เพิ่มรูปภาพ",
@@ -135,6 +140,7 @@ const th: typeof ko = {
       uploadFailed: "อัปโหลดรูปภาพแอสเซ็ตไม่สำเร็จ โปรดลองอีกครั้ง",
     },
     scenario: {
+      removeScenario: "ลบ {name}",
       title: "สร้างสถานการณ์",
       guide: "สามารถสร้างและจัดการสถานการณ์ได้สูงสุด 5 รายการ",
       addLimitAlert: "สามารถเพิ่มได้สูงสุด 5 สถานการณ์",
@@ -145,10 +151,6 @@ const th: typeof ko = {
       nameLabel: "ชื่อสถานการณ์",
       descriptionLabel: "คำอธิบายสถานการณ์",
       descriptionPlaceholder: "อธิบายว่านี่เป็นสถานการณ์แบบไหน",
-      responseFormatLabel: "รูปแบบคำตอบ",
-      responseFormatGuide: "รูปแบบที่เลือกได้ในห้องแชต โน้ตถูกหักตามการใช้งานจริง รูปแบบที่สั้นกว่าจึงใช้น้อยกว่า",
-      defaultResponseFormatLabel: "รูปแบบเริ่มต้น",
-      responseFormatMinAlert: "ต้องมีอย่างน้อยหนึ่งรูปแบบ",
       difficultyLabel: "ความยากของสถานการณ์",
       difficultyOptions: {
         EASY: {
@@ -205,7 +207,8 @@ const th: typeof ko = {
     },
     cardPreview: {
       cardPreview: "ตัวอย่างการ์ด",
-      openPreview: "ดูตัวอย่าง",
+      openCardPreview: "ตัวอย่างการ์ด",
+      openScenarioEditor: "เขียนสถานการณ์",
       closePreview: "ปิดตัวอย่าง",
       detailPreview: "ตัวอย่างรายละเอียด",
       cardOne: "การ์ดตัวละคร 1",

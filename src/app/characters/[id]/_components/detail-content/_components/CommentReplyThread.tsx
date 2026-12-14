@@ -115,6 +115,7 @@ const CommentReplyThread = ({
             className="overflow-hidden"
           >
             <CommentComposer
+              inputLabel={t("replyInputLabel")}
               value={replyContent}
               onChange={setReplyContent}
               onSubmit={handleSubmitReply}

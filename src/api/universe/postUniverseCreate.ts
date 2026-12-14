@@ -13,10 +13,6 @@ export interface UniverseCreateScenario {
   name: string;
   description: string;
   content: string;
-  /** 채팅방이 형식을 고르지 않았을 때 쓰는 응답 형식 코드. allowedResponseFormats 와 함께 비우면 NOVEL */
-  defaultResponseFormat?: string;
-  /** 채팅방에서 고를 수 있는 응답 형식 코드(GET /response-formats) */
-  allowedResponseFormats?: string[];
 }
 
 export interface UniverseCreateAsset {
@@ -82,6 +78,7 @@ export const useUniverseCreateMutation = () => {
     UniverseCreateRequest
   >({
     mutationKey: ["post-universe-create"],
+    meta: { bannedWordDialog: true },
     mutationFn: postUniverseCreate,
     // 새 세계관이 내 프로필·홈 목록에 바로 보이게 한다. 초안은 서버가 지웠으니 현재 초안도 다시 본다.
     onSuccess: () => {

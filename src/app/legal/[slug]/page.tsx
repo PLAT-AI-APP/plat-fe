@@ -119,7 +119,7 @@ const LegalDocument = ({ slug }: { slug: LegalSlug }) => {
     replaceQuery({ lang: nextLanguage.toLowerCase() });
 
   return (
-    <article className="mx-auto flex w-full max-w-170 flex-col gap-6 pt-5 pb-16">
+    <article className="flex w-full max-w-170 self-center flex-col gap-6 pt-5 pb-16">
       {isPending && <DocumentSkeleton />}
       {isError && <ErrorState error={error} onRetry={refetch} />}
 

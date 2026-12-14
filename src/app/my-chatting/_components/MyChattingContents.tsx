@@ -12,7 +12,7 @@ const MyChattingContents = () => {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   return (
-    <section className="mx-auto flex w-full max-w-[860px] flex-col gap-8 pt-6">
+    <section className="flex w-full max-w-[860px] self-center flex-col gap-8 pt-6">
       {/* 검색창 폭이 354px 로 고정이라 좁은 화면에서 제목 자리를 다 먹어 "내 채팅" 이
           "내 채 / 팅" 으로 쪼개졌다. 한 줄에 다 안 들어가면 검색창을 아래로 내린다. */}
       <header className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
