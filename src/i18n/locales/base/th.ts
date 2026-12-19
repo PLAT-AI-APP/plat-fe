@@ -267,7 +267,7 @@ const th: typeof ko = {
       agreed: "ยินยอม",
       declined: "ไม่ยินยอม",
       withdrawn: "ถอนความยินยอม",
-      sender: "ผู้ส่ง: PLAT (Orbitlab Co., Ltd.)",
+      sender: "ผู้ส่ง: PLAT (Orbitlab)",
       confirm: "ตกลง",
       items: {
         termsOfService: "ข้อกำหนดการใช้บริการ",

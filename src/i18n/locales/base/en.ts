@@ -271,7 +271,7 @@ const en: typeof ko = {
       agreed: "Agreed",
       declined: "Declined",
       withdrawn: "Withdrawn",
-      sender: "From: PLAT (Orbitlab Co., Ltd.)",
+      sender: "From: PLAT (Orbitlab)",
       confirm: "OK",
       items: {
         termsOfService: "Terms of Service",

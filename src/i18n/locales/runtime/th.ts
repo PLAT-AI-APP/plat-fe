@@ -75,7 +75,7 @@ const th: typeof en = {
     youth: "นโยบายคุ้มครองเยาวชน",
     refund: "นโยบายการคืนเงิน",
     // 사업자 정보 값(회사명·대표·주소)은 서버 사이트 설정을 못 받았을 때의 대체값이다(Footer).
-    companyName: "Orbitlab Co., Ltd.",
+    companyName: "Orbitlab",
     representativeLabel: "ตัวแทน",
     representative: "Kim Seungwoo",
     registrationNumberLabel: "เลขทะเบียนธุรกิจ",
@@ -87,7 +87,7 @@ const th: typeof en = {
     emailLabel: "อีเมล",
     supportHoursLabel: "เวลาทำการ",
     privacyOfficerLabel: "เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล",
-    copyright: "© 2026 Orbitlab Co., Ltd. All rights reserved.",
+    copyright: "© 2026 Orbitlab. All rights reserved.",
   },
   searchBar: {
     placeholder: "กรอกคำค้นหา",

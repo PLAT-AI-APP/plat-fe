@@ -74,7 +74,7 @@ const ja: typeof en = {
     youth: "青少年保護方針",
     refund: "返金ポリシー",
     // 사업자 정보 값(회사명·대표·주소)은 서버 사이트 설정을 못 받았을 때의 대체값이다(Footer).
-    companyName: "Orbitlab Co., Ltd.",
+    companyName: "Orbitlab",
     representativeLabel: "代表",
     representative: "キム・スンウ",
     registrationNumberLabel: "事業者登録番号",
@@ -85,7 +85,7 @@ const ja: typeof en = {
     emailLabel: "メール",
     supportHoursLabel: "営業時間",
     privacyOfficerLabel: "個人情報保護責任者",
-    copyright: "© 2026 Orbitlab Co., Ltd. All rights reserved.",
+    copyright: "© 2026 Orbitlab. All rights reserved.",
   },
   searchBar: {
     placeholder: "検索語を入力してください",

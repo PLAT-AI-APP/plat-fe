@@ -267,7 +267,7 @@ const ko = {
       agreed: "동의",
       declined: "미동의",
       withdrawn: "철회",
-      sender: "보낸 곳: PLAT (주식회사 오비트랩)",
+      sender: "보낸 곳: PLAT (오비트랩)",
       confirm: "확인",
       items: {
         termsOfService: "서비스 이용약관",
