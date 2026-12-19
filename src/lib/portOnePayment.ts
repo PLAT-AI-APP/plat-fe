@@ -21,7 +21,8 @@ const CHANNEL_KEY = process.env.NEXT_PUBLIC_PORTONE_CHANNEL_KEY ?? "";
 const TEST_CHANNEL_KEY = "channel-key-7ac022f7-b78c-4fa0-b2f6-cb7d09be076d";
 
 // shortcut: PG 필수값인 전화번호는 프로필 응답에 없어 고정값이다. 결제창에 보이지 않는다. 본인인증 번호를 내려 주면 바꾼다.
-const BUYER_PHONE = "010-0000-0000";
+// 이지페이(KICC)는 11자 이내만 받아 하이픈을 뺀다.
+const BUYER_PHONE = "01000000000";
 
 /**
  * 결제를 아직 열지 않았는지. 운영에서는 실연동 채널을 넣어야 충전이 열린다.
