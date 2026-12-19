@@ -266,7 +266,7 @@ const ja: typeof ko = {
       agreed: "同意",
       declined: "未同意",
       withdrawn: "撤回",
-      sender: "送信元：PLAT（株式会社オービットラボ）",
+      sender: "送信元：PLAT（オービットラボ）",
       confirm: "確認",
       items: {
         termsOfService: "サービス利用規約",

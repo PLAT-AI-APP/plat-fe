@@ -75,7 +75,7 @@ const zh: typeof en = {
     youth: "青少年保护政策",
     refund: "退款政策",
     // 사업자 정보 값(회사명·대표·주소)은 서버 사이트 설정을 못 받았을 때의 대체값이다(Footer).
-    companyName: "Orbitlab Co., Ltd.",
+    companyName: "Orbitlab",
     representativeLabel: "代表",
     representative: "金承佑",
     registrationNumberLabel: "营业执照号码",
@@ -86,7 +86,7 @@ const zh: typeof en = {
     emailLabel: "邮箱",
     supportHoursLabel: "服务时间",
     privacyOfficerLabel: "个人信息保护负责人",
-    copyright: "© 2026 Orbitlab Co., Ltd. All rights reserved.",
+    copyright: "© 2026 Orbitlab. All rights reserved.",
   },
   searchBar: {
     placeholder: "请输入搜索词",

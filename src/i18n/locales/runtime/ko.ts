@@ -76,7 +76,7 @@ const ko: typeof en = {
     youth: "청소년 보호정책",
     refund: "환불정책",
     // 사업자 정보 값(회사명·대표·주소)은 서버 사이트 설정을 못 받았을 때의 대체값이다(Footer).
-    companyName: "(주)오비트랩",
+    companyName: "오비트랩",
     representativeLabel: "대표",
     representative: "김승우",
     registrationNumberLabel: "사업자등록번호",
@@ -87,7 +87,7 @@ const ko: typeof en = {
     emailLabel: "이메일",
     supportHoursLabel: "운영시간",
     privacyOfficerLabel: "개인정보보호책임자",
-    copyright: "© 2026 Orbitlab Co., Ltd. All rights reserved.",
+    copyright: "© 2026 Orbitlab. All rights reserved.",
   },
   searchBar: {
     placeholder: "검색어를 입력하세요",

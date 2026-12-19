@@ -267,7 +267,7 @@ const vi: typeof ko = {
       agreed: "Đồng ý",
       declined: "Không đồng ý",
       withdrawn: "Đã rút lại",
-      sender: "Người gửi: PLAT (Orbitlab Co., Ltd.)",
+      sender: "Người gửi: PLAT (Orbitlab)",
       confirm: "Xác nhận",
       items: {
         termsOfService: "Điều khoản dịch vụ",
