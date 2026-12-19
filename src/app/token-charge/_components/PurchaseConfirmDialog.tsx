@@ -6,13 +6,14 @@ import { ModalLayout } from "@/components/ModalLayout";
 import CheckboxEmpty from "@/icons/CheckboxEmpty";
 import CheckboxFill from "@/icons/CheckboxFill";
 import { cn, formatWithCommas, toMajorAmount } from "@/lib/utils";
+import { PAY_METHODS, type PayMethod } from "@/lib/portOnePayment";
 import type { Product } from "@/type/product";
 
 interface PurchaseConfirmDialogProps {
   product: Product;
   onClose: () => void;
   /** 결제창은 이 클릭 안에서 열어야 팝업 차단에 걸리지 않으므로 동기로 호출한다. */
-  onConfirm: (product: Product) => void;
+  onConfirm: (product: Product, payMethod: PayMethod) => void;
 }
 
 /** 결제 전에 계약 내용(상품·금액·유효기간·청약철회 조건)을 보여 주고 동의를 받는다. */
@@ -24,6 +25,7 @@ const PurchaseConfirmDialog = ({
   const t = useTranslations("tokenCharge.confirm");
   const tc = useTranslations("tokenCharge");
   const [agreed, setAgreed] = useState(false);
+  const [payMethod, setPayMethod] = useState<PayMethod>("CARD");
   const { credits, price } = product;
   const displayPrice = toMajorAmount(price.amountMinor, price.currency);
 
@@ -51,7 +53,7 @@ const PurchaseConfirmDialog = ({
 
   const handleConfirm = () => {
     if (!agreed) return;
-    onConfirm(product);
+    onConfirm(product, payMethod);
   };
 
   return (
@@ -72,6 +74,33 @@ const PurchaseConfirmDialog = ({
             </div>
           ))}
         </dl>
+
+        <div className="flex flex-col gap-2.5">
+          <span id="purchase-pay-method-label" className="body-5 text-font-2">
+            {t("payMethod")}
+          </span>
+          <div
+            role="radiogroup"
+            aria-labelledby="purchase-pay-method-label"
+            className="grid grid-cols-3 gap-2"
+          >
+            {PAY_METHODS.map((method) => (
+              <button
+                key={method}
+                type="button"
+                role="radio"
+                aria-checked={payMethod === method}
+                onClick={() => setPayMethod(method)}
+                className={cn(
+                  "body-5 flex h-10 items-center justify-center rounded-xl border bg-card px-2 text-font-1 transition-colors hover:bg-card-hover",
+                  payMethod === method ? "border-brand" : "border-transparent",
+                )}
+              >
+                {t(`payMethods.${method}`)}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <p className="body-6 whitespace-pre-line rounded-xl bg-darker px-4 py-3 text-font-2">
           {t("refundNotice")}

@@ -32,7 +32,9 @@ import {
 import {
   isPaymentPreparing,
   isPortOneConfigured,
+  loadSdk,
   requestPortOnePayment,
+  type PayMethod,
 } from "@/lib/portOnePayment";
 import PaymentOpeningOverlay from "./PaymentOpeningOverlay";
 import PageTitle from "@/components/PageTitle";
@@ -202,13 +204,15 @@ const TokenChargeContents = () => {
       openModal("IDENTITY_VERIFICATION", { purpose: "identity" });
       return;
     }
+    // 간편결제는 PC 에서 팝업으로만 열린다. 결제하기 클릭과 팝업 사이를 줄이려고 SDK 를 미리 받아 둔다.
+    if (isPortOneConfigured()) loadSdk().catch(() => {});
     setConfirmingProduct(product);
   };
 
   // 주문을 만들면 서버가 PG 결제 준비까지 마친다. 결제창 주소가 오면(로컬 가짜 PG)
   // PC 는 새 창으로 띄우고 이 화면에서 결과를 기다리며, 휴대폰은 지금 창에서 이동한다.
   // 주소가 없으면(포트원) SDK 로 결제창을 띄운다.
-  const handlePurchase = (product: Product) => {
+  const handlePurchase = (product: Product, payMethod: PayMethod) => {
     setConfirmingProduct(null);
 
     // 포트원: 결제창은 새 창이 아니라 이 창에서 이동한다. 누르는 즉시 대기 화면을 띄우고 주문을 만든다.
@@ -236,6 +240,7 @@ const TokenChargeContents = () => {
             amountMinor: order.amountMinor,
             buyerName: buyer?.nickname ?? "",
             buyerEmail: buyer?.email ?? "",
+            payMethod,
           }).catch(() => {
             setOpening(false);
             showAppToast("error", t("tokenCharge.payment.failed"));
