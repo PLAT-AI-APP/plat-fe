@@ -32,6 +32,19 @@ export const isPaymentPreparing = (host: string | null | undefined) =>
   !isDevToolsEnabledFor(host) &&
   (!CHANNEL_KEY || CHANNEL_KEY === TEST_CHANNEL_KEY);
 
+/**
+ * 고를 수 있는 결제수단. CARD 는 이지페이 카드 결제창을, 나머지는 그 간편결제사의 결제창을 바로 연다.
+ * 각 간편결제사는 PG 계약에서 열려 있어야 결제된다.
+ */
+export const PAY_METHODS = [
+  "CARD",
+  "KAKAOPAY",
+  "NAVERPAY",
+  "TOSSPAY",
+  "PAYCO",
+] as const;
+export type PayMethod = (typeof PAY_METHODS)[number];
+
 /** 채널이 없으면 결제창을 띄울 수 없다(로컬 가짜 PG 는 이동 주소로 간다). */
 export const isPortOneConfigured = () => CHANNEL_KEY.length > 0;
 
@@ -43,7 +56,8 @@ interface PortOneSdk {
     orderName: string;
     totalAmount: number;
     currency: "CURRENCY_KRW";
-    payMethod: "CARD";
+    payMethod: "CARD" | "EASY_PAY";
+    easyPay?: { easyPayProvider: Exclude<PayMethod, "CARD"> };
     customer: { fullName: string; phoneNumber: string; email: string };
     redirectUrl: string;
     forceRedirect: boolean;
@@ -91,12 +105,14 @@ export const requestPortOnePayment = async ({
   amountMinor,
   buyerName,
   buyerEmail,
+  payMethod,
 }: {
   orderUid: string;
   orderName: string;
   amountMinor: number;
   buyerName: string;
   buyerEmail: string;
+  payMethod: PayMethod;
 }) => {
   const PortOne = await loadSdk();
   const response = await PortOne.requestPayment({
@@ -106,7 +122,9 @@ export const requestPortOnePayment = async ({
     orderName,
     totalAmount: amountMinor,
     currency: "CURRENCY_KRW",
-    payMethod: "CARD",
+    ...(payMethod === "CARD"
+      ? { payMethod: "CARD" as const }
+      : { payMethod: "EASY_PAY" as const, easyPay: { easyPayProvider: payMethod } }),
     customer: {
       fullName: buyerName,
       phoneNumber: BUYER_PHONE,
