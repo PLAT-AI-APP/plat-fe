@@ -75,7 +75,7 @@ const vi: typeof en = {
     youth: "Chính sách bảo vệ thanh thiếu niên",
     refund: "Chính sách hoàn tiền",
     // 사업자 정보 값(회사명·대표·주소)은 서버 사이트 설정을 못 받았을 때의 대체값이다(Footer).
-    companyName: "Orbitlab Co., Ltd.",
+    companyName: "Orbitlab",
     representativeLabel: "Đại diện",
     representative: "Kim Seungwoo",
     registrationNumberLabel: "Mã số doanh nghiệp",
@@ -87,7 +87,7 @@ const vi: typeof en = {
     emailLabel: "Email",
     supportHoursLabel: "Giờ làm việc",
     privacyOfficerLabel: "Người phụ trách bảo vệ thông tin cá nhân",
-    copyright: "© 2026 Orbitlab Co., Ltd. All rights reserved.",
+    copyright: "© 2026 Orbitlab. All rights reserved.",
   },
   searchBar: {
     placeholder: "Nhập từ khóa tìm kiếm",

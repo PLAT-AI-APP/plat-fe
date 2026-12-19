@@ -264,7 +264,7 @@ const zh: typeof ko = {
       agreed: "同意",
       declined: "未同意",
       withdrawn: "已撤回",
-      sender: "发送方：PLAT（Orbitlab 株式会社）",
+      sender: "发送方：PLAT（Orbitlab）",
       confirm: "确认",
       items: {
         termsOfService: "服务使用条款",
