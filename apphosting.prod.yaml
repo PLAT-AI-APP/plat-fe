@@ -54,9 +54,10 @@ env:
     value: "true"
     availability: [BUILD, RUNTIME]
 
-  # 포트원 실연동 채널. 저장소의 .env.production 은 테스트 채널이라 여기서 덮어쓴다. 공개값이다.
+  # 이지페이(KICC) 테스트 채널. PG 계약 심사용으로 결제창만 연결해 둔다 — 이 동안은 실제 돈 없이 결제된다.
+  # 계약 뒤 이지페이 실연동 채널로 바꾼다. plat-config application-prod.yaml 의 channel-key 와 같아야 한다. 공개값이다.
   - variable: NEXT_PUBLIC_PORTONE_CHANNEL_KEY
-    value: channel-key-d9ca78d6-7d76-45e0-b57a-0555f724f166
+    value: channel-key-6913b2c2-8098-4eb2-9e2b-f8be7fb8287b
     availability: [BUILD, RUNTIME]
 
   # 포트원 KCP 본인인증 실연동 채널. 저장소의 .env.production 은 테스트 채널이라 여기서 덮어쓴다. 공개값이다.
